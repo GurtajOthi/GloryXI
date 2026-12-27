@@ -24,7 +24,7 @@ The current working brand is GloryXI. Keep the PerfectXI repository and remote u
 
 ## Product
 
-Build an original, mobile-first historical football drafting game. Road to Glory is the primary Champions League mode. Draw clubs and eras, draft a starting XI and compete for the trophy. Restrict historical data to the Premier League, La Liga, Serie A, Bundesliga and Ligue 1 in the 1990s, 2000s, 2010s and 2020s. The domestic 38-0-0 challenge is secondary. See docs/PRODUCT_REQUIREMENTS.md.
+Road to Glory — Modern is the MVP. Draw a current club, pick one eligible footballer from its published active-season squad and repeat to fill a starting XI. Compete in a simulated Champions League campaign. Only the Premier League, La Liga, Serie A, Bundesliga and Ligue 1 are eligible. No random historical eras. Defer All-Time Mode until after the Modern MVP. Keep existing setup controls intact until authorized integration. Section 4 is split into 4A–4G. Work only on the explicitly requested subsection. Check DATA_LICENSING.md before importing. Keep provider data and secrets private. Never call providers during gameplay.
 
 ## Engineering
 

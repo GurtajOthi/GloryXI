@@ -2,6 +2,11 @@
 
 ## Unreleased
 
+### Section 4A
+
+- Prioritized Modern Mode and reviewed five-league data availability and rights.
+- Added PostgreSQL migrations, versioned roster safeguards and provider normalization with synthetic tests.
+
 ### Section 3
 
 - Added eleven interactive formations, player cards, validated placement, swaps and local squad recovery.

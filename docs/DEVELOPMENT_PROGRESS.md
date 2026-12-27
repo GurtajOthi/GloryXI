@@ -24,3 +24,11 @@ Guest reference review complete. Working name changed to GloryXI. Repository and
 - Wired eleven layouts to the existing pitch, card display, local recovery and a development-only roster at /?squad=lab. Initial Chrome review caught and corrected collapsed card grid sizing.
 - Verified all 176 viewport, formation and fill combinations. Fixed overlap for holding midfielders. Production smoke check confirmed that the lab flag is ignored and executable bundles exclude preview controls.
 - Local verification at 570a573 passed frozen installation, strict types, lint, format, 33 unit cases, 20 Playwright cases and production build. Chrome confirmed that the production lab URL exposed no fixture tools. [PR #16](https://github.com/GurtajOthi/PerfectXI/pull/16) tracks delivery to main.
+
+## Section 4A · Modern Mode
+
+- Verified PR #16 and main at e5b6353. Replaced the historical-first roadmap with current squads for Modern. Provider rights and live free-season entitlement remain open.
+- Local PostgreSQL migration tested in PGlite. Twelve synthetic integration cases verified constraints, transfers, snapshot history and publication guards.
+- Provider contracts and normalization tested with synthetic sources. Storage and review rules documented. Research write-up and final checks pending.
+- Counted 96 clubs and 14 promotions. Checked 15 names against five Wikidata queries. No licensed complete roster feed confirmed. See DATA_SOURCES.md and DATA_PROVIDER_COMPARISON.md.
+- Checkpoint 452e48e. Frozen install, typecheck, lint, format, 74 Vitest cases including 15 database cases, 20 Playwright Chrome cases and production build passed locally. [PR #23](https://github.com/GurtajOthi/PerfectXI/pull/23) tracks merge and CI. No 4B import.

@@ -1,0 +1,19 @@
+# Publication decisions · 27 December 2026
+
+Engineering review only. No provider contract or media clearance obtained.
+
+- [OpenFootball](https://github.com/openfootball/football.json) and [Wikidata structured data](https://www.wikidata.org/wiki/Wikidata:Licensing) offer CC0 material for local use, alteration and commercial reuse without mandatory attribution. Keep revision, URL, date and voluntary credits. Limit use to covered facts. Review upstream database, personal data, marks and jurisdiction separately.
+- [API-Football terms](https://www.api-football.com/terms) contemplate applications and games and restrict resale. They do not supply publication rights to underlying content. Confirm third-party permissions, storage periods and continuing replay rights. A paid quota alone resolves none of these.
+- [Sportmonks guidance](https://www.sportmonks.com/integrity-support/) discusses commercial applications and caching. Treat [contract articles 5–6](https://www.sportmonks.com/terms-of-service/) as controlling. Obtain written consent for storage, reproduction, transfer and distribution, clarify the single-domain restriction and identify image owners.
+- [Football-Data.org terms](https://www.football-data.org/about) require “Football data provided by the Football-Data.org API” and restrict display after cancellation. Resolve game and archival rights first.
+- [11footy](https://github.com/fm-devlab/11footy-dataset) requires credit to 11footy, a [CC BY-NC 4.0](https://creativecommons.org/licenses/by-nc/4.0/) link and change notices. Exclude from the commercial pipeline. A repository licence on scraped records does not resolve original database rights. No permission inferred from access to club pages.
+
+## Before any production feed
+
+Request written coverage for the five competitions and seasons, territories, monetized gameplay, normalization, derived ratings, synchronization frequency, backups, server retention, CDN delivery, allowed fields per client, sharing and post-termination saved games. Confirm rights holders, attribution placement, correction and takedown process, fees and permitted archive duration. Keep agreements private, record a reference and decision date. Default both storage and publication to denied. If rights lapse stop new releases and serving affected projections, follow deletion obligations and flag unavailable replays. Never commit restricted responses or expose a bulk feed.
+
+## Portraits and badges
+
+Use original silhouettes and original letter marks on club-colour shapes for launch. Avoid official badges, sponsor details, uniforms, implied endorsement and copied card layouts. Commission original generic illustrations with written commercial rights where useful. A recognizable likeness still needs review.
+
+Wikidata P18 points to files with separate terms. Check [Commons reuse](https://commons.wikimedia.org/wiki/Commons:Reusing_content_outside_Wikimedia) and [identifiable people](https://commons.wikimedia.org/wiki/Commons:Photographs_of_identifiable_people). Prefer clearly documented public-domain or CC0 files. For CC BY record creator, title, file URL, licence version and link, changes and visible credit. For BY-SA meet adaptation share-alike duties. Check personality, privacy, trademarks and territory independently, especially minors. Require express rehosting, resizing, caching and sharing rights or stick to placeholders. Never assume a CDN URL authorizes hotlinking. No image collection imported.

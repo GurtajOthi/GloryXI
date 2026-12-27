@@ -19,3 +19,7 @@ Create each directory with its first implementation or test. These are planned o
 Features call engine functions with validated data and explicit random seeds. Return serializable results. Engine modules must never import React, Next.js, browser globals, databases or analytics. Test a given seed against the same data and rule versions.
 
 Keep Supabase and PostgreSQL access behind server modules. Validate competitive submissions on the server. Motion for React belongs in interactive components with reduced-motion fallbacks. Keep PostHog behind a consent-aware client adapter. Vercel is a future deployment target. No services are provisioned.
+
+## Modern Mode data
+
+The offline [import boundary](DATA_IMPORT_ARCHITECTURE.md) in src/server/data uses Section 3 role definitions. Only reviewed, licensed versions may enter a [published PostgreSQL snapshot](DATABASE.md). The gameplay UI remains disconnected until 4F. Store no provider credentials or provider responses in the client. Reuse pinned versions across challenges. Keep Modern limited to active-season registrations.
