@@ -25,3 +25,4 @@ export default function RootLayout({
     </html>
   );
 }
+import '@/styles/squad.css';

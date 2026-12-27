@@ -1,10 +1,20 @@
 import { useId } from 'react';
-import { shapes, type Formation } from './options';
+import { useState, useRef, useEffect } from 'react';
+import { roles, layout } from '@/engine/formations';
+import { empty, lineup, eligibility, type SquadSlot } from '@/engine/squad';
+import type { Manager } from '../squad/useSquad';
+import { Card } from '../squad/Card';
 import { Plus } from 'lucide-react';
-function Markings() {
+function Markings({ title }: { title: string }) {
   const id = useId();
   return (
-    <svg viewBox="0 0 720 1090" aria-hidden="true" className="grass">
+    <svg
+      viewBox="0 0 720 1090"
+      role="img"
+      aria-label={title}
+      preserveAspectRatio="none"
+      className="grass"
+    >
       <defs>
         <pattern
           id={id + 'mow'}
@@ -52,44 +62,301 @@ function Markings() {
     </svg>
   );
 }
-export function Pitch({ formation }: { formation: Formation }) {
-  const rows = [...shapes[formation], 'GK'];
-  let index = 0;
+export function Pitch({
+  formation,
+  manager,
+  ratings = true,
+}: {
+  formation: string;
+  manager?: Manager;
+  ratings?: boolean;
+}) {
+  const squad = manager?.squad ?? empty(formation);
+  const slots = lineup(squad);
+  const active = slots.find((x) => x.id === squad.selected);
+  const box = useRef<HTMLDialogElement>(null);
+  const [panel, setPanel] = useState<'pick' | 'details' | null>(null);
+  const start = useRef<{ x: number; y: number; id: string } | null>(null);
+  const [drag, setDrag] = useState<{
+    x: number;
+    y: number;
+    slot: SquadSlot;
+  } | null>(null);
+  const suppress = useRef(false);
+  const origin = drag?.slot ?? (squad.moving ? active : undefined);
+  const send = manager?.dispatch;
+  const lab = process.env.NODE_ENV === 'development' ? manager?.lab : undefined;
+  const cancel = () => {
+    setPanel(null);
+    box.current?.close();
+    send?.({ type: 'CANCEL_SELECTION' });
+  };
+  useEffect(() => {
+    if (panel) box.current?.showModal();
+  }, [panel]);
+  useEffect(() => {
+    if (!active && !drag) return;
+    function escape(e: KeyboardEvent) {
+      if (e.key === 'Escape' && !document.querySelector('dialog[open]')) {
+        start.current = null;
+        setDrag(null);
+        send?.({ type: 'CANCEL_SELECTION' });
+      }
+    }
+    window.addEventListener('keydown', escape);
+    return () => window.removeEventListener('keydown', escape);
+  }, [active, drag, send]);
+  function destination(to: SquadSlot) {
+    if (!origin?.player || origin.id === to.id) return;
+    if (to.player && eligibility(to.player, origin) === 'incompatible')
+      return 'incompatible';
+    return eligibility(origin.player, to);
+  }
+  function move(from: string, to: SquadSlot) {
+    if (from === to.id) return cancel();
+    send?.({
+      type: to.player ? 'SWAP_PLAYERS' : 'MOVE_PLAYER',
+      from,
+      to: to.id,
+    });
+  }
+  function select(slot: SquadSlot) {
+    if (origin) return move(origin.id, slot);
+    if (active === slot) return cancel();
+    send?.({ type: 'SELECT_POSITION', slot: slot.id });
+    if (slot.player) setPanel('details');
+  }
   return (
-    <div
-      className="pitch"
-      role="img"
-      aria-label={formation + ' formation preview, 11 empty positions'}
-    >
-      <Markings />
-      {rows.flatMap((row, r) => {
-        const roles = row.split(' ');
-        return roles.map((role, i) => {
-          const y =
-            11 +
-            (73 * r) / (rows.length - 1) +
-            (role === 'CDM' && roles.length > 2
-              ? 5
-              : role === 'LW' || role === 'RW'
-                ? 4
-                : 0);
-          const spread = [0, 0, 17, 27, 21, 16][roles.length] ?? 0;
-          const x =
-            50 + (i - (roles.length - 1) / 2) * spread * (0.78 + 0.0025 * y);
-          return (
-            <span
-              className="position"
-              key={index++}
-              style={{ left: x + '%', top: y + '%' }}
-            >
+    <>
+      <div
+        className="pitch"
+        data-rows={layout(formation).rowCount}
+        data-filled={!!squad.assignments.length}
+      >
+        <Markings
+          title={
+            formation +
+            ' formation preview, ' +
+            (11 - squad.assignments.length) +
+            ' empty positions'
+          }
+        />
+        {slots.map((slot) => {
+          const { player, id, label, x, y } = slot;
+          const style = { left: x * 100 + '%', top: y * 100 + '%' };
+          const content = player ? (
+            <Card player={player} ratings={ratings} role={label} />
+          ) : (
+            <>
               <i>
                 <Plus strokeWidth={2.4} />
               </i>
-              <b>{role}</b>
-            </span>
+              <b>{label}</b>
+            </>
           );
-        });
-      })}
-    </div>
+          if (!manager)
+            return (
+              <span key={id} className="position" style={style}>
+                {content}
+              </span>
+            );
+          const fit = destination(slot);
+          return (
+            <button
+              className="position"
+              key={player?.versionId ?? id}
+              data-slot={id}
+              data-card={!!player}
+              data-fit={fit}
+              aria-label={[
+                id,
+                slot.role,
+                player?.fullName ?? 'empty',
+                ratings ? player?.rating : undefined,
+                fit,
+              ]
+                .filter(Boolean)
+                .join(', ')}
+              title={player?.fullName ?? slot.role}
+              aria-pressed={slot === active || origin?.id === id}
+              style={style}
+              onClick={(e) => {
+                if (!suppress.current || e.detail === 0) select(slot);
+                suppress.current = false;
+              }}
+              onPointerDown={(e) => {
+                suppress.current = false;
+                if (!player || !e.isPrimary || e.button !== 0) return;
+                start.current = { id, x: e.clientX, y: e.clientY };
+                e.currentTarget.setPointerCapture(e.pointerId);
+              }}
+              onPointerMove={(e) => {
+                const p = start.current;
+                if (
+                  !p ||
+                  p.id !== id ||
+                  !e.isPrimary ||
+                  !e.currentTarget.hasPointerCapture(e.pointerId)
+                )
+                  return;
+                if (
+                  Math.hypot(e.clientX - p.x, e.clientY - p.y) > 7 ||
+                  suppress.current
+                ) {
+                  suppress.current = true;
+                  setDrag({ slot, x: e.clientX, y: e.clientY });
+                }
+              }}
+              onPointerCancel={() => {
+                start.current = null;
+                setDrag(null);
+              }}
+              onPointerUp={(e) => {
+                if (!start.current || !e.isPrimary) return;
+                start.current = null;
+                setDrag(null);
+                if (!suppress.current) return;
+                const target = document
+                  .elementFromPoint(e.clientX, e.clientY)
+                  ?.closest<HTMLElement>('[data-slot]');
+                const to = slots.find((t) => t.id === target?.dataset.slot);
+                if (to) move(id, to);
+                else cancel();
+              }}
+            >
+              {content}
+            </button>
+          );
+        })}
+      </div>
+      {manager && (
+        <>
+          {drag?.slot.player && (
+            <span className="ghost" style={{ left: drag.x, top: drag.y }}>
+              <Card player={drag.slot.player} ratings={ratings} />
+            </span>
+          )}
+          {active && !panel && (
+            <div className="context">
+              <div>
+                <strong>
+                  {active.label} · {active.role}
+                </strong>
+                <p>
+                  {squad.moving
+                    ? 'Choose a destination. Solid for natural, dashed for secondary.'
+                    : roles[active.label][1]}
+                </p>
+              </div>
+              {process.env.NODE_ENV === 'development' &&
+                lab &&
+                !active.player && (
+                  <button onClick={() => setPanel('pick')}>Add player</button>
+                )}
+              <button onClick={cancel}>Cancel</button>
+            </div>
+          )}
+          <div className="feedback" role="status">
+            {squad.message || manager.warning}
+          </div>
+          {lab && (
+            <lab.Tools
+              squad={squad}
+              load={(next) =>
+                send?.(
+                  next.assignments.length
+                    ? { type: 'RESTORE_SQUAD', squad: next }
+                    : { type: 'RESET_SQUAD' },
+                )
+              }
+            />
+          )}
+          <dialog
+            className="inspection"
+            ref={box}
+            aria-label={panel === 'pick' ? 'Choose a player' : 'Player details'}
+            onCancel={cancel}
+            onClick={(e) => {
+              if (e.target === e.currentTarget) cancel();
+            }}
+          >
+            {panel && active && (
+              <div className="sheet">
+                <div className="top">
+                  <h2 className="display">
+                    {active.label} · {active.role}
+                  </h2>
+                  <button onClick={cancel}>Close</button>
+                </div>
+                <div className="body">
+                  {process.env.NODE_ENV === 'development' &&
+                    panel === 'pick' &&
+                    lab?.players
+                      .filter((p) => eligibility(p, active) !== 'incompatible')
+                      .map((p) => {
+                        const used = squad.assignments.some(
+                          (a) => a.player.id === p.id,
+                        );
+                        return (
+                          <button
+                            className="candidate"
+                            key={p.versionId}
+                            disabled={used}
+                            onClick={() => {
+                              send?.({
+                                type: 'ASSIGN_PLAYER',
+                                player: p,
+                                slot: active.id,
+                              });
+                              box.current?.close();
+                              setPanel(null);
+                            }}
+                          >
+                            <Card
+                              player={p}
+                              ratings={ratings}
+                              variant="selection"
+                              fit={eligibility(p, active)}
+                            />
+                            {used ? 'In XI' : 'Add'}
+                          </button>
+                        );
+                      })}
+                  {panel === 'details' && active.player && (
+                    <Card
+                      player={active.player}
+                      ratings={ratings}
+                      variant="expanded"
+                      fit={eligibility(active.player, active)}
+                    />
+                  )}
+                </div>
+                {panel === 'details' && (
+                  <button
+                    className="primary done"
+                    onClick={() => {
+                      send?.({
+                        type: 'SELECT_POSITION',
+                        slot: active.id,
+                        moving: true,
+                      });
+                      box.current?.close();
+                      setPanel(null);
+                      document
+                        .querySelector<HTMLButtonElement>(
+                          '[data-slot="' + active.id + '"]',
+                        )
+                        ?.focus();
+                    }}
+                  >
+                    Move or swap
+                  </button>
+                )}
+              </div>
+            )}
+          </dialog>
+        </>
+      )}
+    </>
   );
 }

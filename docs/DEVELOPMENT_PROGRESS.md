@@ -17,3 +17,10 @@ Guest reference review complete. Working name changed to GloryXI. Repository and
 - Connected navigation, Road to Glory, pitch preview, settings and help. First Chrome review identified short-screen and goalkeeper spacing issues.
 - Second review adjusted the keeper, compressed short screens and kept selected options stable. Playwright passed eight cases including 40 formation and viewport combinations.
 - Verified frozen install, typecheck, lint, formatting, eight unit cases and production build on 04f8cbd. [PR #15](https://github.com/GurtajOthi/PerfectXI/pull/15) tracks the standard merge and CI.
+
+## Section 3
+
+- Implemented pure formation definitions, assignment validation, atomic swaps, deterministic matching and versioned recovery. UI integration and browser verification follow.
+- Wired eleven layouts to the existing pitch, card display, local recovery and a development-only roster at /?squad=lab. Initial Chrome review caught and corrected collapsed card grid sizing.
+- Verified all 176 viewport, formation and fill combinations. Fixed overlap for holding midfielders. Production smoke check confirmed that the lab flag is ignored and executable bundles exclude preview controls.
+- Local verification at 570a573 passed frozen installation, strict types, lint, format, 33 unit cases, 20 Playwright cases and production build. Chrome confirmed that the production lab URL exposed no fixture tools. [PR #16](https://github.com/GurtajOthi/PerfectXI/pull/16) tracks delivery to main.

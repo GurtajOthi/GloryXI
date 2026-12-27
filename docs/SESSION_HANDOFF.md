@@ -1,20 +1,20 @@
-# Session handoff · Section 2
+# Session handoff · Section 3
 
-Read AGENTS.md, DEVELOPMENT_PROGRESS.md, ROADMAP.md and DESIGN_SYSTEM.md. GloryXI is the working product name. The repository and remote remain GurtajOthi/PerfectXI.
+Read AGENTS.md, DEVELOPMENT_PROGRESS.md, DESIGN_SYSTEM.md, FORMATION_ENGINE.md and SQUAD_MANAGEMENT.md. Keep the GloryXI working identity and GurtajOthi/PerfectXI remote.
 
 ## Current state
 
-The responsive guest setup and preview are implemented. The latest verified code checkpoint is [04f8cbd](https://github.com/GurtajOthi/PerfectXI/commit/04f8cbdb76238f6b2110a26eb8f28b3e42c09c13). [PR #15](https://github.com/GurtajOthi/PerfectXI/pull/15) records delivery from feature/branding-and-homepage to main. Use main after merge. Check the live merge SHA and latest workflow on resume.
+The interactive squad, recovery and local development preview are implemented. Verified code checkpoint [570a573](https://github.com/GurtajOthi/PerfectXI/commit/570a57391f97272d65470869258948430ef864b8) on feature/interactive-pitch. [PR #16](https://github.com/GurtajOthi/PerfectXI/pull/16) records the standard merge into main. Check the latest main revision and CI on resume.
 
 ```sh
 git status -sb
 git fetch origin
 git rev-parse HEAD origin/main
-gh pr view 15 --json state,mergeCommit
+gh pr view 16 --json state,mergeCommit
 gh run list --branch main --limit 1
 ```
 
-No known release blockers for setup. Ratings are a saved preference only. Rerolls, club draws, players and competitive modes are unavailable. The pitch is an informational preview. Validation used Chrome viewport emulation. Physical devices and other browser engines remain unverified.
+No known blockers for the squad foundation. Chrome checks cover emulated sizes and touch. Physical devices and other browsers remain unverified. The real version catalogue is intentionally empty. Historical data and draw logic are pending.
 
 ## Run
 
@@ -27,6 +27,8 @@ pnpm dev
 
 Visit http://localhost:3000. Stop the server before running browser checks. Run `pnpm typecheck && pnpm lint && pnpm format:check && pnpm test && pnpm build`, then `PLAYWRIGHT_CHANNEL=chrome pnpm test:e2e` with Chrome installed.
 
+Use [the local preview](http://127.0.0.1:3000/?squad=lab) and choose Full XI. If the server is running on port 3000, use `TEST_EXISTING_DEV=1 PLAYWRIGHT_CHANNEL=chrome pnpm test:e2e`.
+
 ## Next
 
-Wait for explicit instruction before [Section 3](https://github.com/GurtajOthi/PerfectXI/issues/3). Extend the existing formation preview with accessible pitch interactions. Leave player data and drawing for later sections.
+Wait for explicit authorization before [Section 4](https://github.com/GurtajOthi/PerfectXI/issues/4), the historical player database. Preserve version-specific eligibility and canonical identity when connecting records. No Section 4 implementation has started.
