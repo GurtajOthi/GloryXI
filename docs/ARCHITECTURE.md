@@ -1,6 +1,6 @@
 # Architecture
 
-The App Router owns routing, metadata and rendering in `src/app`. Global Tailwind styles live in `src/styles`. Prefer server components and isolate interactive controls in small client components. The current screen needs no client state.
+The App Router owns routing, metadata and rendering in `src/app`. Global Tailwind styles live in `src/styles`. Prefer server components and isolate interactive controls in small client components. The interactive homepage owns guest setup state. src/features/setup groups preview geometry, controls, validated preferences and opt-in sound. Browser storage is read after hydration with a fallback for invalid data or blocked writes. No engine or server persistence is present.
 
 ## Growth map
 

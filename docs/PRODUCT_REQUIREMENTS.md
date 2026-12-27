@@ -16,4 +16,6 @@ Road to Glory is the primary mode. Players receive random club and era combinati
 
 Aim for thousands of daily players. Prioritize original visuals, touch usability, keyboard access, legible feedback, reduced motion and fast mobile interactions. Measure performance and retention with privacy-conscious analytics once authorized.
 
-Section 1 delivers a temporary status page and engineering infrastructure only. No gameplay, invented results, player records, accounts, payments or tracking.
+Section 1 delivered a temporary status page and engineering infrastructure only. No gameplay, invented results, player records, accounts, payments or tracking.
+
+Section 2 enables setup only. GloryXI is the working name. Users can preview five shapes, select at least one league and era, and save display and sound preferences without an account.

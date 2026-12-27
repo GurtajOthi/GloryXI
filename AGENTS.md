@@ -20,6 +20,8 @@ Upgrade reminders emitted by this project's installed Next.js CLI during `next d
 
 Read docs/DEVELOPMENT_PROGRESS.md, docs/SESSION_HANDOFF.md, docs/ROADMAP.md and docs/ARCHITECTURE.md first. Inspect the working tree, remotes, active branch, open issues and latest checks. Preserve unrelated work. Only implement the section explicitly authorized by the owner.
 
+The current working brand is GloryXI. Keep the PerfectXI repository and remote unchanged. Read docs/DESIGN_SYSTEM.md before UI work.
+
 ## Product
 
 Build an original, mobile-first historical football drafting game. Road to Glory is the primary Champions League mode. Draw clubs and eras, draft a starting XI and compete for the trophy. Restrict historical data to the Premier League, La Liga, Serie A, Bundesliga and Ligue 1 in the 1990s, 2000s, 2010s and 2020s. The domestic 38-0-0 challenge is secondary. See docs/PRODUCT_REQUIREMENTS.md.

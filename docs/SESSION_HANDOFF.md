@@ -1,25 +1,20 @@
-# Section 2 in progress on feature/branding-and-homepage
+# Session handoff · Section 2
 
-Issue #2. Setup and pitch connected. Finish responsive verification, browser coverage and design documentation before merging. Prior checkpoint follows.
+Read AGENTS.md, DEVELOPMENT_PROGRESS.md, ROADMAP.md and DESIGN_SYSTEM.md. GloryXI is the working product name. The repository and remote remain GurtajOthi/PerfectXI.
 
-# Session handoff · Section 1
+## Current state
 
-Start with AGENTS.md, DEVELOPMENT_PROGRESS.md and ROADMAP.md. The only UI is the temporary title, tagline and development status. No services, data or gameplay are configured.
-
-## Verify the checkout
-
-Current branch: `main`. The latest verified engineering checkpoint is [63c79668cf4997c5898d796b14a0a3d9aa6d78cd](https://github.com/GurtajOthi/PerfectXI/commit/63c79668cf4997c5898d796b14a0a3d9aa6d78cd). [PR #13](https://github.com/GurtajOthi/PerfectXI/pull/13) merged with a standard merge commit and [main CI passed](https://github.com/GurtajOthi/PerfectXI/actions/runs/52067462079). This handoff follows that checkpoint. Resolve the latest [main revision](https://github.com/GurtajOthi/PerfectXI/commits/main/) on resume.
+The responsive guest setup and preview are implemented. The latest verified code checkpoint is [04f8cbd](https://github.com/GurtajOthi/PerfectXI/commit/04f8cbdb76238f6b2110a26eb8f28b3e42c09c13). [PR #15](https://github.com/GurtajOthi/PerfectXI/pull/15) records delivery from feature/branding-and-homepage to main. Use main after merge. Check the live merge SHA and latest workflow on resume.
 
 ```sh
 git status -sb
 git fetch origin
 git rev-parse HEAD origin/main
-gh pr view 13 --json state,mergeCommit
+gh pr view 15 --json state,mergeCommit
 gh run list --branch main --limit 1
-gh api repos/GurtajOthi/PerfectXI/commits/main --jq '[.sha,.author.login]'
 ```
 
-Section 1 is complete. Issue #1 and milestone 1 are closed. No known blockers. Confirm live branch and workflow state before making changes.
+No known release blockers for setup. Ratings are a saved preference only. Rerolls, club draws, players and competitive modes are unavailable. The pitch is an informational preview. Validation used Chrome viewport emulation. Physical devices and other browser engines remain unverified.
 
 ## Run
 
@@ -34,4 +29,4 @@ Visit http://localhost:3000. Stop the server before running browser checks. Run 
 
 ## Next
 
-Wait for explicit authorization for [Section 2](https://github.com/GurtajOthi/PerfectXI/issues/2), covering branding, the design system and homepage. Sections 2–13 remain open.
+Wait for explicit instruction before [Section 3](https://github.com/GurtajOthi/PerfectXI/issues/3). Extend the existing formation preview with accessible pitch interactions. Leave player data and drawing for later sections.

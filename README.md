@@ -13,7 +13,7 @@ pnpm install --frozen-lockfile
 pnpm dev
 ```
 
-Open [localhost:3000](http://localhost:3000). The temporary page shows the title, tagline and development status. Gameplay is planned.
+Open [localhost:3000](http://localhost:3000). Choose a formation or open **Set up draft**. League, era, sound, motion and rating preferences stay in this browser. Draws and player selection are upcoming. The [design system](docs/DESIGN_SYSTEM.md) explains the working identity. The repository name remains PerfectXI.
 
 ## Verify changes
 
@@ -26,7 +26,7 @@ Open [localhost:3000](http://localhost:3000). The temporary page shows the title
 | `pnpm test:e2e`                     | Launch a local server on port 3141 and check mobile and desktop layouts |
 | `pnpm build` / `pnpm start`         | Build and serve the production app                                      |
 
-Before browser tests run `pnpm exec playwright install chromium` once, or use `PLAYWRIGHT_CHANNEL=chrome pnpm test:e2e` with installed Chrome. Stop any existing development server for this checkout first.
+Before browser tests run `pnpm exec playwright install chromium` once, or use `PLAYWRIGHT_CHANNEL=chrome pnpm test:e2e` with installed Chrome. Stop any existing development server for this checkout first or set `TEST_EXISTING_DEV=1` to reuse a server on port 3000.
 
 ## Project guide
 
