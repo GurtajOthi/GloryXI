@@ -28,6 +28,14 @@ Use a filled lime button for the next step, outlined choices for filters and lab
 
 At 920 px and below stack the objective, formation preview and controls, with a compact menu. Tighten spacing on short phones. Above 920 px keep the pitch on the right and setup on the left. Condense navigation through 1100 px. Honor safe areas. Dialog content scrolls independently between its title and Done button.
 
-Keep feedback within 160–250 ms. Respect either operating system or saved reduced motion. No looping animations. The SVG uses a 68 by 105 metre field at ten units per metre, perspective projection, fine grain and alternating cuts. Upright role labels sit above the projected field. Placeholders are informational.
+Keep feedback within 160–250 ms. Respect either operating system or saved reduced motion. No looping animations. The SVG uses a 68 by 105 metre field at ten units per metre, perspective projection, fine grain and alternating cuts. Upright role labels sit above the projected field. Empty positions are selectable on the main pitch. The setup thumbnail remains informational.
 
 Future cards should prioritize the player name and position, allow two lines for long names and reserve room for optional tabular ratings. Confirm data and image rights before use.
+
+## Interactive squad
+
+Pitch buttons retain upright text on the existing projected field. Use at least 44 CSS pixels per touch target. A selected slot gets a lime outline and role explanation. Moving a card reveals solid natural targets and dashed secondary targets. Invalid actions preserve the lineup and report the reason inline.
+
+The Card component in src/features/squad/Card.tsx shares a faceted crest, metallic edge and original kit illustration across compact, selection and expanded views. Compact cards show a short surname and slot label. Narrow cards omit the nationality code. The picker and details restore full names, club, season, nationality and positions. Render optional attributes and historical totals only when present.
+
+Tier thresholds are 95, 90, 85, 80, 75, 70 and below 70. The accents progress from gold to blue, teal and steel. Hidden ratings use one neutral treatment without tier names or attribute scores. These are presentation thresholds only. Player IDs key movement transitions, and both system and saved motion preferences disable them.

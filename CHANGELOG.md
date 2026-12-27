@@ -2,6 +2,11 @@
 
 ## Unreleased
 
+### Section 3
+
+- Added eleven interactive formations, player cards, validated placement, swaps and local squad recovery.
+- Added an isolated synthetic squad preview and responsive browser tests.
+
 ### Section 2
 
 - Introduced the GloryXI working identity, responsive pitch, guest setup, local preferences and help.

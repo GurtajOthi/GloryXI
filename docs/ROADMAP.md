@@ -4,7 +4,7 @@ Each section has a GitHub milestone and one initial issue. Split work only when 
 
 1. **GitHub and project foundation** — Verify authorship, establish the typed app, publish contributor guidance and pass CI on main.
 2. **Branding, design system and homepage** — Establish original visual tokens and a responsive homepage with accessible navigation and visible keyboard focus.
-3. **Interactive football pitch and formations** — Render valid formation slots and verify position changes by touch and keyboard.
+3. **Interactive football pitch and formations** — Implemented eleven layouts, squad recovery, accessible movement and a synthetic preview in [PR #16](https://github.com/GurtajOthi/PerfectXI/pull/16).
 4. **Historical player database** — Review data rights and validate sourced club, season and league eligibility across the four eras.
 5. **Club randomizer and drafting engine** — Reproduce draws from a seed and reject duplicate or ineligible picks.
 6. **Player ratings, chemistry and tactics** — Document rating inputs and test bounded outcomes for contrasting lineups.
