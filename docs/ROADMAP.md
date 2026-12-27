@@ -1,4 +1,4 @@
-# PerfectXI roadmap
+# GloryXI roadmap
 
 Each section has a GitHub milestone and one initial issue. Split work only when independently reviewable. Start each section only on explicit instruction.
 
