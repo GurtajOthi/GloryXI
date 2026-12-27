@@ -5,7 +5,14 @@ Each section has a GitHub milestone and one initial issue. Split work only when 
 1. **GitHub and project foundation** — Verify authorship, establish the typed app, publish contributor guidance and pass CI on main.
 2. **Branding, design system and homepage** — Establish original visual tokens and a responsive homepage with accessible navigation and visible keyboard focus.
 3. **Interactive football pitch and formations** — Implemented eleven layouts, squad recovery, accessible movement and a synthetic preview in [PR #16](https://github.com/GurtajOthi/PerfectXI/pull/16).
-4. **Historical player database** — Review data rights and validate sourced club, season and league eligibility across the four eras.
+4. **Road to Glory — Modern data**. Use current clubs and rosters only. All-Time is deferred until after the MVP.
+   - [4A](https://github.com/GurtajOthi/PerfectXI/issues/4) Data source verification and database foundation. Verify coverage and permissions. Test a provider-independent schema and adapters with synthetic inputs only.
+   - [4B](https://github.com/GurtajOthi/PerfectXI/issues/17) Current leagues and participating clubs. Confirm rights and current-season membership, including promotions and relegations.
+   - [4C](https://github.com/GurtajOthi/PerfectXI/issues/18) Current player squads and player identities. Resolve provider IDs, register active players and review ambiguous positions.
+   - [4D](https://github.com/GurtajOthi/PerfectXI/issues/19) Player performance statistics. Collect permitted season metrics with explicit missing values.
+   - [4E](https://github.com/GurtajOthi/PerfectXI/issues/20) Data quality, validation and normalization. Reconcile conflicts and enforce publication checks.
+   - [4F](https://github.com/GurtajOthi/PerfectXI/issues/21) Integration with the interactive squad builder. Connect approved snapshot versions to the builder. Keep historical era filters out of Modern.
+   - [4G](https://github.com/GurtajOthi/PerfectXI/issues/22) Automated roster and seasonal updates. Schedule permitted updates, validate changes and retain reproducible snapshots.
 5. **Club randomizer and drafting engine** — Reproduce draws from a seed and reject duplicate or ineligible picks.
 6. **Player ratings, chemistry and tactics** — Document rating inputs and test bounded outcomes for contrasting lineups.
 7. **Match simulation engine** — Simulate reproducible matches and measure outcome distributions across representative squads.

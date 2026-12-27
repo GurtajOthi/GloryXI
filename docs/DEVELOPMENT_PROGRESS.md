@@ -24,3 +24,7 @@ Guest reference review complete. Working name changed to GloryXI. Repository and
 - Wired eleven layouts to the existing pitch, card display, local recovery and a development-only roster at /?squad=lab. Initial Chrome review caught and corrected collapsed card grid sizing.
 - Verified all 176 viewport, formation and fill combinations. Fixed overlap for holding midfielders. Production smoke check confirmed that the lab flag is ignored and executable bundles exclude preview controls.
 - Local verification at 570a573 passed frozen installation, strict types, lint, format, 33 unit cases, 20 Playwright cases and production build. Chrome confirmed that the production lab URL exposed no fixture tools. [PR #16](https://github.com/GurtajOthi/PerfectXI/pull/16) tracks delivery to main.
+
+## Section 4A · Modern Mode
+
+- Verified PR #16 and main at e5b6353. Replaced the historical-first roadmap with current squads for Modern. Provider rights and live free-season entitlement remain open.

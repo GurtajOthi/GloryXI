@@ -1,3 +1,7 @@
+# Section 4A in progress · feature/modern-data-foundation
+
+Issue #4. Finish provider and rights research, local migrations, synthetic validation and CI. No bulk imports. Section 4B requires a separate instruction.
+
 # Session handoff · Section 3
 
 Read AGENTS.md, DEVELOPMENT_PROGRESS.md, DESIGN_SYSTEM.md, FORMATION_ENGINE.md and SQUAD_MANAGEMENT.md. Keep the GloryXI working identity and GurtajOthi/PerfectXI remote.
@@ -28,7 +32,3 @@ pnpm dev
 Visit http://localhost:3000. Stop the server before running browser checks. Run `pnpm typecheck && pnpm lint && pnpm format:check && pnpm test && pnpm build`, then `PLAYWRIGHT_CHANNEL=chrome pnpm test:e2e` with Chrome installed.
 
 Use [the local preview](http://127.0.0.1:3000/?squad=lab) and choose Full XI. If the server is running on port 3000, use `TEST_EXISTING_DEV=1 PLAYWRIGHT_CHANNEL=chrome pnpm test:e2e`.
-
-## Next
-
-Wait for explicit authorization before [Section 4](https://github.com/GurtajOthi/PerfectXI/issues/4), the historical player database. Preserve version-specific eligibility and canonical identity when connecting records. No Section 4 implementation has started.
