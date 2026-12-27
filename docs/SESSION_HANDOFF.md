@@ -1,3 +1,7 @@
+# Section 4B underway · feature/current-clubs-and-identities
+
+Issue #17. Modern setup updated. Club catalogue, import, explorer, verification and delivery pending. No player imports.
+
 # Session handoff · Section 4A
 
 Read AGENTS.md, DEVELOPMENT_PROGRESS.md, ROADMAP.md and ARCHITECTURE.md. Preserve the working GloryXI identity, existing Section 3 interface and PerfectXI remote. Branch feature/modern-data-foundation. [PR #23](https://github.com/GurtajOthi/PerfectXI/pull/23) tracks issue #4 and the final merge SHA. Last verified research checkpoint 452e48e, code 0a94c1f. Confirm final main checks before resuming.

@@ -1,14 +1,9 @@
+import { competitions } from '@/data/clubs/leagues';
 import { layouts, type FormationId } from '@/engine/formations';
 export type Formation = FormationId;
 export const formations = layouts.map((f) => f.id);
-export const leagues = [
-  'Premier League',
-  'La Liga',
-  'Serie A',
-  'Bundesliga',
-  'Ligue 1',
-];
-export const countries = ['England', 'Spain', 'Italy', 'Germany', 'France'];
+export const leagues = competitions.map((l) => l.name);
+export const countries = competitions.map((l) => l.country);
 export const eras = ['1990s', '2000s', '2010s', '2020s'];
 export type Preferences = {
   formation: Formation;

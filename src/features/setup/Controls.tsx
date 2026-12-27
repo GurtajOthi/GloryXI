@@ -1,11 +1,5 @@
 import { Check, ChevronDown, Network, Volume2, Eye, Wind } from 'lucide-react';
-import {
-  countries,
-  formations,
-  leagues,
-  eras,
-  type Preferences,
-} from './options';
+import { countries, formations, leagues, type Preferences } from './options';
 export type Update = (patch: Partial<Preferences>) => void;
 type Props = { prefs: Preferences; update: Update };
 export function FormationPicker({ prefs, update }: Props) {
@@ -38,6 +32,7 @@ export function Flag({ index }: { index: number }) {
   );
 }
 export function Options({ prefs, update, setup }: { setup: boolean } & Props) {
+  const selected = prefs.leagues;
   return (
     <>
       <fieldset>
@@ -54,43 +49,37 @@ export function Options({ prefs, update, setup }: { setup: boolean } & Props) {
           ))}
         </div>
       </fieldset>
-      {setup &&
-        (['leagues', 'eras'] as const).map((key) => {
-          const selected = prefs[key];
-          return (
-            <fieldset key={key} className={key}>
-              <legend>
-                {key === 'eras' ? 'Historical eras' : 'League pool'}
-              </legend>
-              <div className="choices">
-                {(key === 'eras' ? eras : leagues).map((item, i) => {
-                  const on = selected.includes(item);
-                  return (
-                    <button
-                      key={item}
-                      disabled={on && selected.length === 1}
-                      aria-pressed={on}
-                      onClick={() =>
-                        update({
-                          [key]: on
-                            ? selected.filter((x) => x !== item)
-                            : [...selected, item],
-                        })
-                      }
-                    >
-                      {key === 'leagues' && <Flag index={i} />}
-                      {item}
-                      <Check
-                        size={13}
-                        style={{ visibility: on ? 'visible' : 'hidden' }}
-                      />
-                    </button>
-                  );
-                })}
-              </div>
-            </fieldset>
-          );
-        })}
+      {setup && (
+        <fieldset className="leagues">
+          <legend>League pool</legend>
+          <div className="choices">
+            {leagues.map((item, i) => {
+              const on = selected.includes(item);
+              return (
+                <button
+                  key={item}
+                  disabled={on && selected.length === 1}
+                  aria-pressed={on}
+                  onClick={() =>
+                    update({
+                      leagues: on
+                        ? selected.filter((x) => x !== item)
+                        : [...selected, item],
+                    })
+                  }
+                >
+                  <Flag index={i} />
+                  {item}
+                  <Check
+                    size={13}
+                    style={{ visibility: on ? 'visible' : 'hidden' }}
+                  />
+                </button>
+              );
+            })}
+          </div>
+        </fieldset>
+      )}
       {(
         [
           ['sound', 'Sound', Volume2],

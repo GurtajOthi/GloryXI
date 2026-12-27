@@ -1,7 +1,7 @@
 const name = 'GloryXI';
 const tagline = 'Build Your XI. Conquer Europe.';
 const description =
-  'Draft a historical starting XI from five European leagues and aim for the Champions League trophy.';
+  'Draft a modern starting XI from five European leagues and aim for the Champions League trophy.';
 export const brand = {
   name,
   shortName: 'GXI',

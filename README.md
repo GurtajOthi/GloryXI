@@ -13,7 +13,7 @@ pnpm install --frozen-lockfile
 pnpm dev
 ```
 
-Open [localhost:3000](http://localhost:3000). Choose a formation or open **Set up draft**. League, era, sound, motion and rating preferences stay in this browser. Select an empty role to inspect it. Try [the development-only synthetic squad](http://127.0.0.1:3000/?squad=lab) to build, move and inspect cards. See [squad management](docs/SQUAD_MANAGEMENT.md). Road to Glory — Modern will use current squads. All-Time Mode follows the MVP. The [design system](docs/DESIGN_SYSTEM.md) explains the working identity. The repository name remains PerfectXI.
+Open [localhost:3000](http://localhost:3000). Choose a formation or open **Set up draft**. League, sound, motion and rating preferences stay in this browser. Select an empty role to inspect it. Try [the development-only synthetic squad](http://127.0.0.1:3000/?squad=lab) to build, move and inspect cards. See [squad management](docs/SQUAD_MANAGEMENT.md). Road to Glory — Modern will use current squads. All-Time Mode follows the MVP. The [design system](docs/DESIGN_SYSTEM.md) explains the working identity. The repository name remains PerfectXI.
 
 ## Verify changes
 

@@ -23,12 +23,15 @@ test('setup changes the lineup, persists choices and supports Escape', async ({
   await page.keyboard.press('Enter');
   const dialog = page.getByRole('dialog');
   await expect(dialog).toBeVisible();
+  await expect(dialog.getByText('Modern')).toBeVisible();
+  await expect(dialog.getByText(/Historical eras|2000s/)).toHaveCount(0);
   await dialog.getByRole('button', { name: '3-5-2' }).click();
   await expect(dialog.getByRole('img', { name: /3-5-2/ })).toBeVisible();
-  for (const name of [/La Liga/, /2000s/])
+  for (const name of [/La Liga/, /Serie A/])
     await dialog.getByRole('button', { name }).click();
   await page.keyboard.press('Escape');
   await expect(button).toBeFocused();
+  await expect(page.locator('.pool')).toContainText('56 clubs');
   await page.getByRole('button', { name: 'Settings' }).click();
   for (const name of ['Sound', 'Reduce motion', 'Show player ratings'])
     await dialog.getByRole('switch', { name }).click();
@@ -44,7 +47,7 @@ test('setup changes the lineup, persists choices and supports Escape', async ({
     '0s',
   );
   await button.click();
-  for (const name of [/La Liga/, /2000s/])
+  for (const name of [/La Liga/, /Serie A/])
     await expect(dialog.getByRole('button', { name })).toHaveAttribute(
       'aria-pressed',
       'false',
