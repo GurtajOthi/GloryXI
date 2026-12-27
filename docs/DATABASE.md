@@ -1,0 +1,18 @@
+# Modern storage
+
+Run `pnpm test tests/integration/database.test.ts` with frozen dependencies. The test applies [001](../db/migrations/001_modern.sql) to a disposable local PostgreSQL engine (PGlite) with synthetic fixtures. No server, key or browser bundle dependency. For a blank private PostgreSQL database run `psql -v ON_ERROR_STOP=1 -f db/migrations/001_modern.sql` once. No hosted migration was run.
+
+PostgreSQL supports cross-table constraints, temporal checks and atomic publication. Use numbered forward migrations, back up before upgrades, test a shadow restore and compare snapshot manifests before switching readers. Keep one serialized import writer and restrict all other roles to approved projections. Rehearse locking and concurrent access on server PostgreSQL before deployment. Supabase is an optional host with the same SQL, subject to private schema permissions and API exposure review. Generated files alone make transfer validation difficult. Use them only as licensed read caches.
+
+## Identity and time
+
+- Internal opaque IDs survive name changes. Map each external key by stable source namespace and kind. Keep provider retrieval metadata and record exact release information in the snapshot source version.
+- Leagues and clubs persist. One domestic membership per club and season captures promotion or withdrawal without rewriting prior years. Season end is inclusive.
+- A player has multiple possible nationalities and zero or more playing registrations. Close the old spell before opening another in one transaction. Dates use [start, end) with open ends bounded by season for overlap checks. Suspend parent registration during loans. Open a fresh spell on return. Outside clubs may have registrations without eligible membership. Hold uncertain dates for review.
+- Versions reference a registration for club and player. Positions attach to a version. Store timestamped statistics by player, club, domestic competition and season, keeping transfers split. Optional advanced metrics require reviewed definitions and units.
+
+## Replays
+
+Reuse unchanged versions via snapshot_members. Freeze approved names, club labels, display attributes and any rating inputs needed for replay in display_data or immutable references. Issue a new version for each changed payload, rating revision, role or spell. Never hydrate old games from mutable profiles or latest statistics.
+
+Stage privately, validate, mark verified, then set published_at in a single transaction. Publication checks membership and rights and freezes the snapshot, links, roles and versions. Resolve the latest approved published snapshot for the active season (published_at descending, ID tie-breaker) once per new game. Pin its ID, version IDs, rules build, seed and decisions for saves, replays and friends. Bind a daily challenge once at its UTC boundary. A Tuesday move or weekly rating revision leaves Monday intact. Correct errors by publishing a successor. Block serving revoked data even for old games. Historical eligibility would need a separate publication policy using the same registrations.

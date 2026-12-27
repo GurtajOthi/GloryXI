@@ -13,6 +13,7 @@ INSERT INTO clubs(id,official_name,short_name,abbreviation,country,active,source
 VALUES ('one','One','One','ONE','A',true,'test'),('two','Two','Two','TWO','B',true,'test'),('out','Outside','Out','OUT','C',true,'test');
 INSERT INTO club_seasons VALUES ('out','old','a','participating','test'),('one','y','a','participating','test'),('two','y','b','participating','test');
 INSERT INTO players(id,full_name,display_name,source_id) VALUES ('p','Test Person','Person','test');
+INSERT INTO external_ids(source_id,kind,external_id,player_id) VALUES ('test','player','77','p');
 INSERT INTO registrations VALUES ('first','p','one','y','2026-08-10',null,true,false,5,'test');
 INSERT INTO player_versions VALUES ('v1','p','first','y',null,true,'{"name":"Person"}');
 INSERT INTO player_positions VALUES ('v1','CM',true,'test','verified');
@@ -23,6 +24,9 @@ UPDATE snapshots SET published_at=now() WHERE id='mon';
 }, 30000);
 afterAll(() => db.close());
 it.each([
+  "INSERT INTO external_ids(source_id,kind,external_id,player_id) VALUES ('test','player','77','p')",
+  "INSERT INTO player_versions VALUES ('bad','p','missing','y',null,true,'{}')",
+  "INSERT INTO snapshots(id,season_id,as_of,source_id,source_version,validation,published_at) VALUES ('empty','y','2027-01-05','test','1','verified',now())",
   "INSERT INTO players(id,full_name,display_name,source_id) VALUES ('p','Duplicate','Copy','test')",
   "INSERT INTO registrations VALUES ('x','p','two','y','2027-01-01',null,true,true,5,'test')",
   "INSERT INTO registrations VALUES ('x','p','two','y','2026-08-11','2026-08-12',false,true,5,'test')",
@@ -56,6 +60,7 @@ UPDATE registrations SET ends='2027-01-20',active=false WHERE id='loan';
 INSERT INTO registrations VALUES ('back','p','one','y','2027-01-20','2027-01-30',false,false,5,'test'),('away','p','out','y','2027-01-30',null,true,false,null,'test');
 INSERT INTO player_versions VALUES ('v3','p','away','y',null,true,'{}');
 INSERT INTO snapshots(id,season_id,as_of,source_id,source_version,validation) VALUES ('later','y','2027-02-01','test','3','verified');
+INSERT INTO player_positions VALUES ('v3','CM',true,'test','verified');
 INSERT INTO snapshot_members VALUES ('later','p','y','v3');`);
   await expect(
     db.exec("UPDATE snapshots SET published_at=now() WHERE id='later'"),

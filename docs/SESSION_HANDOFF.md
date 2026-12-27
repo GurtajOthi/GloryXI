@@ -1,6 +1,6 @@
 # Section 4A in progress · feature/modern-data-foundation
 
-Issue #4. Migration tested. Finish provider contracts, research documentation and CI. No provider keys found. No bulk imports. Section 4B requires a separate instruction.
+Issue #4. Migration tested. Provider contracts tested. Finish research documentation and CI. No provider keys found. No bulk imports. Section 4B requires a separate instruction.
 
 # Session handoff · Section 3
 
