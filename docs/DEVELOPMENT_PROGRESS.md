@@ -37,3 +37,4 @@ Guest reference review complete. Working name changed to GloryXI. Repository and
 
 - Verified main 14f380f. The existing PerfectXI remote resolves to GurtajOthi/GloryXI. No rename or remote edit performed. Rechecked ten pinned fixture files and official promotions. Centralized competitions and updated Modern setup. Asset review tracked in #24.
 - Adapter verified 192 competition memberships over two seasons, 110 distinct identities, 96 current. Reviewed club names and colours individually. PR #25 open.
+- Local clubs-2026-27-v1 committed twice with one snapshot, 110 identities and 192 memberships. Integration test revoked final source permission to verify transaction rollback.
