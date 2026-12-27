@@ -15,3 +15,4 @@ Guest reference review complete. Working name changed to GloryXI. Repository and
 
 - Added formation geometry, setup controls and storage validation. Connect them to the homepage next.
 - Connected navigation, Road to Glory, pitch preview, settings and help. First Chrome review identified short-screen and goalkeeper spacing issues.
+- Second review adjusted the keeper, compressed short screens and kept selected options stable. Playwright passed eight cases including 40 formation and viewport combinations.

@@ -166,15 +166,24 @@ export default function Home() {
           <div className="actions">
             <button
               aria-label="Sound"
+              title={prefs.sound ? 'Mute sound' : 'Enable sound'}
               aria-pressed={prefs.sound}
               onClick={() => update({ sound: !prefs.sound })}
             >
               <Sound />
             </button>
-            <button aria-label="Help" onClick={() => open('help')}>
+            <button
+              aria-label="Help"
+              title="How to play"
+              onClick={() => open('help')}
+            >
               <CircleHelp />
             </button>
-            <button aria-label="Settings" onClick={() => open('settings')}>
+            <button
+              aria-label="Settings"
+              title="Settings"
+              onClick={() => open('settings')}
+            >
               <Settings />
             </button>
             <span className="guest">
@@ -342,7 +351,7 @@ export default function Home() {
                 <>
                   <div className="modeName">
                     <Trophy size={18} />
-                    Road to Glory <small>Only mode</small>
+                    Road to Glory <small>Selected</small>
                   </div>
                   <p>
                     Save your setup now. Club draws and player picks are in

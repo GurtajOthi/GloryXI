@@ -58,7 +58,7 @@ export function Options({ prefs, update, setup }: { setup: boolean } & Props) {
         (['leagues', 'eras'] as const).map((key) => {
           const selected = prefs[key];
           return (
-            <fieldset key={key}>
+            <fieldset key={key} className={key}>
               <legend>
                 {key === 'eras' ? 'Historical eras' : 'League pool'}
               </legend>
@@ -80,7 +80,10 @@ export function Options({ prefs, update, setup }: { setup: boolean } & Props) {
                     >
                       {key === 'leagues' && <Flag index={i} />}
                       {item}
-                      {on && <Check size={13} />}
+                      <Check
+                        size={13}
+                        style={{ visibility: on ? 'visible' : 'hidden' }}
+                      />
                     </button>
                   );
                 })}

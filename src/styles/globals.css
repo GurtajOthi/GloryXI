@@ -889,3 +889,64 @@ fieldset:first-of-type .choices button {
     gap: 4px;
   }
 }
+.leagues .choices,
+.eras .choices {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+}
+.leagues button:last-child {
+  grid-column: 1/-1;
+}
+.leagues button,
+.eras button {
+  padding: 0 4px;
+  font-size: clamp(11px, 3.2vw, 14px);
+  gap: 4px;
+}
+@media (min-width: 390px) {
+  .eras .choices {
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+  }
+}
+@media (max-width: 360px) {
+  .leagues .flag {
+    width: 14px;
+    height: 10px;
+  }
+  .leagues button {
+    gap: 2px;
+  }
+}
+@media (min-width: 921px) and (max-width: 1000px) {
+  .reroll {
+    font-size: 11px;
+    gap: 3px;
+  }
+  .mystery {
+    width: 42px;
+  }
+}
+@media (min-width: 1101px) and (max-width: 1240px) {
+  .mystery {
+    width: 54px;
+  }
+  .reveal {
+    gap: 10px;
+    padding-inline: 12px;
+  }
+}
+@media (hover: hover) {
+  .choices button:hover,
+  .picker:hover,
+  .actions button:hover {
+    background: #233757;
+  }
+  .label button:hover {
+    color: var(--white);
+  }
+}
+@media (max-width: 920px) {
+  .sheet {
+    max-height: min(92dvh, 900px);
+  }
+}

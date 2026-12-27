@@ -1,11 +1,13 @@
+import { useId } from 'react';
 import { shapes, type Formation } from './options';
 import { Plus } from 'lucide-react';
 function Markings() {
+  const id = useId();
   return (
     <svg viewBox="0 0 720 1090" aria-hidden="true" className="grass">
       <defs>
         <pattern
-          id="mow"
+          id={id + 'mow'}
           width="720"
           height="150"
           patternUnits="userSpaceOnUse"
@@ -13,26 +15,26 @@ function Markings() {
           <rect width="720" height="150" fill="var(--grass)" />
           <rect width="720" height="75" fill="#9aef75" opacity=".115" />
         </pattern>
-        <radialGradient id="sun">
+        <radialGradient id={id + 'sun'}>
           <stop stopColor="#7cf58b" stopOpacity=".26" />
           <stop offset="1" stopColor="#002e27" stopOpacity=".36" />
         </radialGradient>
-        <filter id="turf">
+        <filter id={id + 'turf'}>
           <feTurbulence
             type="fractalNoise"
-            baseFrequency=".58"
+            baseFrequency=".4 .65"
             numOctaves="3"
             stitchTiles="stitch"
           />
         </filter>
       </defs>
-      <rect width="720" height="1090" fill="url(#mow)" />
-      <rect width="720" height="1090" fill="url(#sun)" />
+      <rect width="720" height="1090" fill={'url(#' + id + 'mow)'} />
+      <rect width="720" height="1090" fill={'url(#' + id + 'sun)'} />
       <rect
         width="720"
         height="1090"
-        filter="url(#turf)"
-        opacity=".19"
+        filter={'url(#' + id + 'turf)'}
+        opacity=".42"
         style={{ mixBlendMode: 'overlay' }}
       />
       <g stroke="#d4ffe4" strokeWidth="2.6" opacity=".67" fill="none">
