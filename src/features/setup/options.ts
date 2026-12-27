@@ -1,12 +1,6 @@
-export const shapes = {
-  '4-3-3': ['LW ST RW', 'CM CDM CM', 'LB CB CB RB'],
-  '4-4-2': ['ST ST', 'LM CM CM RM', 'LB CB CB RB'],
-  '4-2-3-1': ['ST', 'LAM CAM RAM', 'CDM CDM', 'LB CB CB RB'],
-  '3-5-2': ['ST ST', 'LM CM CDM CM RM', 'CB CB CB'],
-  '3-4-3': ['LW ST RW', 'LM CM CM RM', 'CB CB CB'],
-};
-export type Formation = keyof typeof shapes;
-export const formations = Object.keys(shapes) as Formation[];
+import { layouts, type FormationId } from '@/engine/formations';
+export type Formation = FormationId;
+export const formations = layouts.map((f) => f.id);
 export const leagues = [
   'Premier League',
   'La Liga',

@@ -1,6 +1,6 @@
 # Section 3 in progress · feature/interactive-pitch
 
-Issue #3. Squad engine implemented. Connect the pitch, development fixtures and saved state, then verify browser layouts and production isolation. Prior checkpoint below.
+Issue #3. Squad engine implemented. Pitch, cards and fixtures connected. Finish browser matrix and production isolation checks. Prior checkpoint below.
 
 # Session handoff · Section 2
 

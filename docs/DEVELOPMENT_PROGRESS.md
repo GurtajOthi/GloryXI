@@ -21,3 +21,4 @@ Guest reference review complete. Working name changed to GloryXI. Repository and
 ## Section 3
 
 - Implemented pure formation definitions, assignment validation, atomic swaps, deterministic matching and versioned recovery. UI integration and browser verification follow.
+- Wired eleven layouts to the existing pitch, card display, local recovery and a development-only roster at /?squad=lab. Initial Chrome review caught and corrected collapsed card grid sizing.

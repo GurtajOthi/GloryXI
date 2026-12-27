@@ -36,12 +36,12 @@ const back: Position[] = ['LB', 'CB', 'CB', 'RB'],
   pair: Position[] = ['ST', 'ST'],
   three: Position[] = ['CB', 'CB', 'CB'],
   wide: Position[] = ['LM', 'CM', 'CM', 'RM'];
-function shape(
-  name: string,
+function shape<T extends string>(
+  name: T,
   description: string,
   characteristics: string[],
   ...rows: Position[][]
-): Formation {
+): Formation & { id: T } {
   rows.push(['GK']);
   const slots = rows.flatMap((line, r) =>
     line.map((label, i) => {
@@ -166,7 +166,8 @@ export const layouts = [
     back,
   ),
 ];
-export const formations = layouts.map((f) => f.id);
+export type FormationId = (typeof layouts)[number]['id'];
+export const formations: string[] = layouts.map((f) => f.id);
 export function layout(id: string) {
   return layouts.find((f) => f.id === id)!;
 }

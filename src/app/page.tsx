@@ -22,6 +22,7 @@ import {
 } from 'lucide-react';
 import { brand } from '@/lib/brand';
 import { BrandLogo } from '@/components/BrandLogo';
+import { useSquad } from '@/features/squad/useSquad';
 import { Pitch } from '@/features/setup/Pitch';
 import {
   FormationPicker,
@@ -126,7 +127,12 @@ function Mystery() {
   );
 }
 export default function Home() {
-  const [prefs, setPrefs] = useState(defaults);
+  const [settings, setPrefs] = useState(defaults);
+  const manager = useSquad(settings.sound);
+  const prefs = {
+    ...settings,
+    formation: manager.squad.formation as typeof defaults.formation,
+  };
   const [panel, setPanel] = useState<Panel | null>(null);
   const [localOnly, setLocalOnly] = useState(false);
   const box = useRef<HTMLDialogElement>(null);
@@ -137,6 +143,13 @@ export default function Home() {
     if (panel) box.current?.showModal();
   }, [panel]);
   const update: Update = (patch) => {
+    if (patch.formation) {
+      const result = manager.dispatch({
+        type: 'CHANGE_FORMATION',
+        formation: patch.formation,
+      });
+      if (result.formation !== patch.formation) return;
+    }
     const next = { ...prefs, ...patch };
     setPrefs(next);
     try {
@@ -145,7 +158,7 @@ export default function Home() {
     } catch {
       setLocalOnly(true);
     }
-    if (next.sound) clickSound();
+    if (next.sound && !patch.formation) clickSound();
   };
   function open(key: Panel) {
     if (prefs.sound) clickSound();
@@ -216,18 +229,22 @@ export default function Home() {
             <div className="score">
               <FormationPicker {...controls} />
               <div className="count">
-                Draft progress{' '}
+                {manager.complete ? 'XI complete' : 'Draft progress'}{' '}
                 <strong>
-                  0 <span>/ 11</span>
+                  {manager.count} <span>/ 11</span>
                 </strong>
                 <div className="ticks">
                   {Array.from({ length: 11 }, (_, i) => (
-                    <i key={i} />
+                    <i key={i} data-active={i < manager.count} />
                   ))}
                 </div>
               </div>
             </div>
-            <Pitch formation={prefs.formation} />
+            <Pitch
+              formation={prefs.formation}
+              manager={manager}
+              ratings={prefs.ratings}
+            />
           </div>
           <section className="draft" aria-label="Draft controls">
             <div className="reveal">
@@ -364,6 +381,9 @@ export default function Home() {
               )}
               {(panel === 'settings' || panel === 'setup') && (
                 <>
+                  {manager.squad.message.startsWith('Cannot fit') && (
+                    <p role="alert">{manager.squad.message}</p>
+                  )}
                   <Options {...controls} setup={panel === 'setup'} />
                   <p role="status">
                     {localOnly

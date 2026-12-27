@@ -10,7 +10,7 @@ export type Update = (patch: Partial<Preferences>) => void;
 type Props = { prefs: Preferences; update: Update };
 export function FormationPicker({ prefs, update }: Props) {
   return (
-    <label className="picker">
+    <label className="picker" data-wide={prefs.formation.includes(' ')}>
       <Network size={18} />
       <select
         aria-label="Formation"
