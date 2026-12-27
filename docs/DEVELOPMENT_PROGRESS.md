@@ -1,0 +1,10 @@
+# Development progress
+
+## Section 1 · 2026-12-27
+
+- Created public GurtajOthi/PerfectXI on main. GitHub confirmed the verified noreply identity on the initial commit 8ea792d.
+- Added the application shell, toolchain and lockfile in b512a4f. Added unit and browser smoke tests and CI in 5bc21ec. [Initial CI](https://github.com/GurtajOthi/PerfectXI/actions/runs/52067064637) passed.
+- Published the roadmap, architecture, product requirements and contribution guidance in 18abf0f. All 13 sections have milestones and issues. The owner project has a six-column board.
+- Verified frozen install, type generation, strict type checking, lint, format, Vitest, production build and both Chrome viewport tests. Reviewed tracked files and scanned history for common credential patterns. GitHub reported zero secret alerts at the checkpoint.
+- [PR #13](https://github.com/GurtajOthi/PerfectXI/pull/13) tracks the merge. [Main CI](https://github.com/GurtajOthi/PerfectXI/actions/workflows/ci.yml?query=branch%3Amain) records the post-merge result. No Section 2 implementation.
+- Fixed Vitest module loading in 23c8c22. PR #13 merged as 63c7966. Main CI passed and the production server returned HTTP 200 with all expected text. Section 1 is closed.
