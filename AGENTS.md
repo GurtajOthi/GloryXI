@@ -16,7 +16,7 @@ Upgrade reminders emitted by this project's installed Next.js CLI during `next d
 
 <!-- END:nextjs-agent-upgrade -->
 
-# PerfectXI standing instructions
+# GloryXI standing instructions
 
 Read docs/DEVELOPMENT_PROGRESS.md, docs/SESSION_HANDOFF.md, docs/ROADMAP.md and docs/ARCHITECTURE.md first. Inspect the working tree, remotes, active branch, open issues and latest checks. Preserve unrelated work. Only implement the section explicitly authorized by the owner.
 

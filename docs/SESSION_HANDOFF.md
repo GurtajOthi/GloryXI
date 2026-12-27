@@ -1,3 +1,7 @@
+# Section 2 in progress on feature/branding-and-homepage
+
+Issue #2. Branding and research underway. Finish setup, responsive pitch, visual review and tests before merging. Prior checkpoint follows.
+
 # Session handoff · Section 1
 
 Start with AGENTS.md, DEVELOPMENT_PROGRESS.md and ROADMAP.md. The only UI is the temporary title, tagline and development status. No services, data or gameplay are configured.
