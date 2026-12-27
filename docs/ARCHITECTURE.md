@@ -1,0 +1,21 @@
+# Architecture
+
+The App Router owns routing, metadata and rendering in `src/app`. Global Tailwind styles live in `src/styles`. Prefer server components and isolate interactive controls in small client components. The current screen needs no client state.
+
+## Growth map
+
+Create each directory with its first implementation or test. These are planned ownership boundaries.
+
+| Path                                                       | Responsibility                                                                                                       |
+| ---------------------------------------------------------- | -------------------------------------------------------------------------------------------------------------------- |
+| src/components, src/hooks                                  | Shared accessible controls and reusable React behaviour                                                              |
+| src/features                                               | Draft, formations, players, simulation, tournament, penalties, results, daily, leaderboards, challenges and profiles |
+| src/engine                                                 | Pure ratings, chemistry, randomization, eligibility, simulation, tournaments, fixtures, penalties and balancing      |
+| src/types, src/data                                        | Shared contracts and validated versioned data                                                                        |
+| src/lib, src/server                                        | Shared utilities and isolated server-only integrations                                                               |
+| tests/unit, tests/integration, tests/e2e, tests/simulation | Component and rule checks, boundary checks, browser journeys and seeded distribution checks                          |
+| scripts/import, scripts/validation, scripts/balancing      | Offline data preparation and balance analysis                                                                        |
+
+Features call engine functions with validated data and explicit random seeds. Return serializable results. Engine modules must never import React, Next.js, browser globals, databases or analytics. Test a given seed against the same data and rule versions.
+
+Keep Supabase and PostgreSQL access behind server modules. Validate competitive submissions on the server. Motion for React belongs in interactive components with reduced-motion fallbacks. Keep PostHog behind a consent-aware client adapter. Vercel is a future deployment target. No services are provisioned.
