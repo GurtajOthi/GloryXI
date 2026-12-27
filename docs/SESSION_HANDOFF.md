@@ -1,6 +1,6 @@
 # Section 2 in progress on feature/branding-and-homepage
 
-Issue #2. Branding and research underway. Finish setup, responsive pitch, visual review and tests before merging. Prior checkpoint follows.
+Issue #2. Setup and pitch connected. Finish responsive verification, browser coverage and design documentation before merging. Prior checkpoint follows.
 
 # Session handoff · Section 1
 

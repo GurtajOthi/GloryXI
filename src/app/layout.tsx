@@ -2,7 +2,7 @@ import type { Metadata } from 'next';
 import type { CSSProperties } from 'react';
 import '@fontsource/barlow-condensed/latin-800-italic.css';
 import '@fontsource/barlow-condensed/latin-700.css';
-import '@fontsource-variable/inter/latin.css';
+import '@fontsource-variable/inter/index.css';
 import '@/styles/globals.css';
 import { brand } from '@/lib/brand';
 export const metadata: Metadata = {

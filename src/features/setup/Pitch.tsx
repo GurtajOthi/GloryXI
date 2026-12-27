@@ -64,8 +64,8 @@ export function Pitch({ formation }: { formation: Formation }) {
         const roles = row.split(' ');
         return roles.map((role, i) => {
           const y =
-            10 +
-            (79 * r) / (rows.length - 1) +
+            11 +
+            (73 * r) / (rows.length - 1) +
             (role === 'CDM' && roles.length > 2
               ? 5
               : role === 'LW' || role === 'RW'
