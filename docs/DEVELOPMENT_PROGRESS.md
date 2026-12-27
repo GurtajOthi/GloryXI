@@ -30,3 +30,4 @@ Guest reference review complete. Working name changed to GloryXI. Repository and
 - Verified PR #16 and main at e5b6353. Replaced the historical-first roadmap with current squads for Modern. Provider rights and live free-season entitlement remain open.
 - Local PostgreSQL migration tested in PGlite. Twelve synthetic integration cases verified constraints, transfers, snapshot history and publication guards.
 - Provider contracts and normalization tested with synthetic sources. Storage and review rules documented. Research write-up and final checks pending.
+- Counted 96 clubs and 14 promotions. Checked 15 names against five Wikidata queries. No licensed complete roster feed confirmed. See DATA_SOURCES.md and DATA_PROVIDER_COMPARISON.md.
