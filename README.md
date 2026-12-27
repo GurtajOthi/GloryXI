@@ -31,3 +31,7 @@ Before browser tests run `pnpm exec playwright install chromium` once, or use `P
 ## Project guide
 
 Read the [requirements](docs/PRODUCT_REQUIREMENTS.md), [architecture](docs/ARCHITECTURE.md), [roadmap](docs/ROADMAP.md) and [contributing guide](CONTRIBUTING.md). The [handoff](docs/SESSION_HANDOFF.md) records the last checkpoint. Track work in [milestones](https://github.com/GurtajOthi/PerfectXI/milestones).
+
+## Modern Mode data
+
+The [source review](docs/DATA_SOURCES.md), [provider comparison](docs/DATA_PROVIDER_COMPARISON.md) and [licensing decisions](docs/DATA_LICENSING.md) explain the 2026/27 baseline and evidence gaps. See [offline imports](docs/DATA_IMPORT_ARCHITECTURE.md), [validation](docs/DATA_QUALITY.md) and [PostgreSQL storage](docs/DATABASE.md). The test suite runs the migration locally with synthetic records. No production roster is shipped.

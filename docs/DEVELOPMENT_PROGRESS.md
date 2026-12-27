@@ -31,3 +31,4 @@ Guest reference review complete. Working name changed to GloryXI. Repository and
 - Local PostgreSQL migration tested in PGlite. Twelve synthetic integration cases verified constraints, transfers, snapshot history and publication guards.
 - Provider contracts and normalization tested with synthetic sources. Storage and review rules documented. Research write-up and final checks pending.
 - Counted 96 clubs and 14 promotions. Checked 15 names against five Wikidata queries. No licensed complete roster feed confirmed. See DATA_SOURCES.md and DATA_PROVIDER_COMPARISON.md.
+- Checkpoint 452e48e. Frozen install, typecheck, lint, format, 74 Vitest cases including 15 database cases, 20 Playwright Chrome cases and production build passed locally. [PR #23](https://github.com/GurtajOthi/PerfectXI/pull/23) tracks merge and CI. No 4B import.

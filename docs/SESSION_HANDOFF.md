@@ -1,24 +1,20 @@
-# Section 4A in progress · feature/modern-data-foundation
+# Session handoff · Section 4A
 
-Issue #4. Migration tested. Provider contracts tested. Finish research documentation and CI. No provider keys found. No bulk imports. Section 4B requires a separate instruction.
-
-# Session handoff · Section 3
-
-Read AGENTS.md, DEVELOPMENT_PROGRESS.md, DESIGN_SYSTEM.md, FORMATION_ENGINE.md and SQUAD_MANAGEMENT.md. Keep the GloryXI working identity and GurtajOthi/PerfectXI remote.
-
-## Current state
-
-The interactive squad, recovery and local development preview are implemented. Verified code checkpoint [570a573](https://github.com/GurtajOthi/PerfectXI/commit/570a57391f97272d65470869258948430ef864b8) on feature/interactive-pitch. [PR #16](https://github.com/GurtajOthi/PerfectXI/pull/16) records the standard merge into main. Check the latest main revision and CI on resume.
+Read AGENTS.md, DEVELOPMENT_PROGRESS.md, ROADMAP.md and ARCHITECTURE.md. Preserve the working GloryXI identity, existing Section 3 interface and PerfectXI remote. Branch feature/modern-data-foundation. [PR #23](https://github.com/GurtajOthi/PerfectXI/pull/23) tracks issue #4 and the final merge SHA. Last verified research checkpoint 452e48e, code 0a94c1f. Confirm final main checks before resuming.
 
 ```sh
 git status -sb
 git fetch origin
 git rev-parse HEAD origin/main
-gh pr view 16 --json state,mergeCommit
+gh pr view 23 --json state,mergeCommit
 gh run list --branch main --limit 1
 ```
 
-No known blockers for the squad foundation. Chrome checks cover emulated sizes and touch. Physical devices and other browsers remain unverified. The real version catalogue is intentionally empty. Historical data and draw logic are pending.
+## Stop here
+
+No 4B implementation. Await explicit instruction for [#17](https://github.com/GurtajOthi/PerfectXI/issues/17). For the free route recheck [2026/27 evidence](DATA_SOURCES.md), pin OpenFootball CC0 facts and manually confirm membership. No vendor key needed. No accounts, paid resources or raw production imports. Keep historical work deferred.
+
+Before 4C resolve [roster coverage](DATA_PROVIDER_COMPARISON.md) and [publication rights](DATA_LICENSING.md). No complete free source verified. No authorized API key found. Test vendor samples privately only with authorized access. Keep ambiguous positions for review. No production snapshot exists. See [import costs](DATA_IMPORT_ARCHITECTURE.md), [local migration](DATABASE.md) and [review rules](DATA_QUALITY.md). Browser checks used Chrome emulation. Concurrent server database behavior and live vendor entitlements remain untested.
 
 ## Run
 
