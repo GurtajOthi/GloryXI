@@ -28,3 +28,4 @@ Guest reference review complete. Working name changed to GloryXI. Repository and
 ## Section 4A · Modern Mode
 
 - Verified PR #16 and main at e5b6353. Replaced the historical-first roadmap with current squads for Modern. Provider rights and live free-season entitlement remain open.
+- Local PostgreSQL migration tested in PGlite. Twelve synthetic integration cases verified constraints, transfers, snapshot history and publication guards.
