@@ -3,3 +3,31 @@
 Build Your XI. Conquer Europe.
 
 PerfectXI is a mobile-first historical football drafting game in development. Road to Glory will challenge players to draft a starting XI and win a simulated Champions League campaign.
+
+## Run locally
+
+Use Node 24.14 or newer on the 24.x line and pnpm 11.25.0. Install pnpm with `npm install --global pnpm@11.25.0` if needed. No keys or external services are required.
+
+```sh
+pnpm install --frozen-lockfile
+pnpm dev
+```
+
+Open [localhost:3000](http://localhost:3000). The temporary page shows the title, tagline and development status. Gameplay is planned.
+
+## Verify changes
+
+| Command                             | Purpose                                                                 |
+| ----------------------------------- | ----------------------------------------------------------------------- |
+| `pnpm typecheck`                    | Generate route types and check strict TypeScript                        |
+| `pnpm lint`                         | Run ESLint with zero warnings                                           |
+| `pnpm format` / `pnpm format:check` | Apply or verify Prettier formatting                                     |
+| `pnpm test`                         | Run Vitest and React Testing Library                                    |
+| `pnpm test:e2e`                     | Launch a local server on port 3141 and check mobile and desktop layouts |
+| `pnpm build` / `pnpm start`         | Build and serve the production app                                      |
+
+Before browser tests run `pnpm exec playwright install chromium` once, or use `PLAYWRIGHT_CHANNEL=chrome pnpm test:e2e` with installed Chrome. Stop any existing development server for this checkout first.
+
+## Project guide
+
+Read the [requirements](docs/PRODUCT_REQUIREMENTS.md), [architecture](docs/ARCHITECTURE.md), [roadmap](docs/ROADMAP.md) and [contributing guide](CONTRIBUTING.md). The [handoff](docs/SESSION_HANDOFF.md) records the last checkpoint. Track work in [milestones](https://github.com/GurtajOthi/PerfectXI/milestones).
