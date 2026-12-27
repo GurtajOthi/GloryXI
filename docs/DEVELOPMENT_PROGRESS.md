@@ -12,3 +12,5 @@
 ## Section 2
 
 Guest reference review complete. Working name changed to GloryXI. Repository and remote remain PerfectXI.
+
+- Added formation geometry, setup controls and storage validation. Connect them to the homepage next.
