@@ -143,3 +143,25 @@ it('round trips version IDs and refuses invalid saves', () => {
   ])
     expect(recover(raw, [a, b])).toBeNull();
 });
+it('survives selection and rejects invalid restore, movement and formation requests', () => {
+  const selected = apply(partial, {
+    type: 'SELECT_POSITION',
+    slot: 'LCM',
+    moving: true,
+  });
+  expect(selected.selected).toBe('LCM');
+  expect(validate(selected).count).toBe(2);
+  expect(apply(selected, { type: 'CANCEL_SELECTION' }).selected).toBeNull();
+  for (const next of [
+    apply(partial, { type: 'MOVE_PLAYER', from: 'LCM', to: 'CM' }),
+    apply(partial, { type: 'CHANGE_FORMATION', formation: 'not a formation' }),
+    apply(partial, {
+      type: 'RESTORE_SQUAD',
+      squad: {
+        ...partial,
+        assignments: [...partial.assignments, ...partial.assignments],
+      },
+    }),
+  ])
+    expect(next.assignments).toBe(partial.assignments);
+});

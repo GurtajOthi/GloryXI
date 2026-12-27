@@ -70,7 +70,11 @@ export function Card({
         <span className="nation">
           {p.nationality.slice(0, 3).toUpperCase()}
         </span>
-        <span className="surname">{p.displayName}</span>
+        <span className="surname">
+          {p.displayName.length > 10
+            ? p.displayName.split(' ').at(-1)
+            : p.displayName}
+        </span>
       </span>
       {!compact && (
         <span className="bio">

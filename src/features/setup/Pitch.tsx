@@ -1,6 +1,6 @@
 import { useId } from 'react';
 import { useState, useRef, useEffect } from 'react';
-import { roles } from '@/engine/formations';
+import { roles, layout } from '@/engine/formations';
 import { empty, lineup, eligibility, type SquadSlot } from '@/engine/squad';
 import type { Manager } from '../squad/useSquad';
 import { Card } from '../squad/Card';
@@ -85,7 +85,7 @@ export function Pitch({
   const suppress = useRef(false);
   const origin = drag?.slot ?? (squad.moving ? active : undefined);
   const send = manager?.dispatch;
-  const lab = manager?.lab;
+  const lab = process.env.NODE_ENV === 'development' ? manager?.lab : undefined;
   const cancel = () => {
     setPanel(null);
     box.current?.close();
@@ -130,7 +130,7 @@ export function Pitch({
     <>
       <div
         className="pitch"
-        data-rows={formation === '4-1-2-1-2' ? 6 : slots[5]!.y > 0.45 ? 5 : 4}
+        data-rows={layout(formation).rowCount}
         data-filled={!!squad.assignments.length}
       >
         <Markings
@@ -168,9 +168,16 @@ export function Pitch({
               data-slot={id}
               data-card={!!player}
               data-fit={fit}
-              aria-label={[id, slot.role, player?.fullName ?? 'empty', fit]
+              aria-label={[
+                id,
+                slot.role,
+                player?.fullName ?? 'empty',
+                ratings ? player?.rating : undefined,
+                fit,
+              ]
                 .filter(Boolean)
                 .join(', ')}
+              title={player?.fullName ?? slot.role}
               aria-pressed={slot === active || origin?.id === id}
               style={style}
               onClick={(e) => {
@@ -241,9 +248,11 @@ export function Pitch({
                     : roles[active.label][1]}
                 </p>
               </div>
-              {lab && !active.player && (
-                <button onClick={() => setPanel('pick')}>Add player</button>
-              )}
+              {process.env.NODE_ENV === 'development' &&
+                lab &&
+                !active.player && (
+                  <button onClick={() => setPanel('pick')}>Add player</button>
+                )}
               <button onClick={cancel}>Cancel</button>
             </div>
           )}
@@ -280,7 +289,8 @@ export function Pitch({
                   <button onClick={cancel}>Close</button>
                 </div>
                 <div className="body">
-                  {panel === 'pick' &&
+                  {process.env.NODE_ENV === 'development' &&
+                    panel === 'pick' &&
                     lab?.players
                       .filter((p) => eligibility(p, active) !== 'incompatible')
                       .map((p) => {

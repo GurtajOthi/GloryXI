@@ -30,6 +30,7 @@ export interface Formation {
   description: string;
   characteristics: string[];
   slots: FormationSlot[];
+  rowCount: number;
 }
 const back: Position[] = ['LB', 'CB', 'CB', 'RB'],
   front: Position[] = ['LW', 'ST', 'RW'],
@@ -63,11 +64,20 @@ function shape<T extends string>(
         role: roles[label][0],
         eligible: [label],
         x: 0.5 + (i - (line.length - 1) / 2) * gap,
-        y: y + (label === 'LW' || label === 'RW' ? 0.035 : 0),
+        y:
+          y +
+          (rows.length === 4 && (label === 'LW' || label === 'RW') ? 0.035 : 0),
       };
     }),
   );
-  return { id: name, name, description, characteristics, slots };
+  return {
+    id: name,
+    name,
+    description,
+    characteristics,
+    slots,
+    rowCount: rows.length,
+  };
 }
 export const layouts = [
   shape(

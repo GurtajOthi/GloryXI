@@ -360,3 +360,28 @@ button.position[data-fit='incompatible'] {
 button.position[data-card='true'] {
   display: block;
 }
+@media (min-width: 921px) {
+  .squad .pitch[data-filled='true'][data-rows='4'] {
+    aspect-ratio: 1.22;
+  }
+  .squad .pitch[data-filled='true'][data-rows='6'] {
+    max-width: 560px;
+    margin: auto;
+  }
+}
+@media (max-width: 560px) {
+  .squad .pitch[data-filled='true'][data-rows='4'] {
+    aspect-ratio: 1.13;
+  }
+}
+.inspection .candidate:focus-visible {
+  outline-offset: -3px;
+}
+.squad .pitch:has([data-card='true']) + .feedback {
+  margin-top: 2px;
+}
+@media (prefers-reduced-motion: no-preference) {
+  [data-reduced='false'] .inspection[open] {
+    animation: appear 0.16s ease-out;
+  }
+}
