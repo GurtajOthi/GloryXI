@@ -45,3 +45,4 @@ Guest reference review complete. Working name changed to GloryXI. Repository and
 
 - Verified PR #25 and 11d209b. All five clubs found by permanent ID. No authorized football key found. Zero private API requests. Issue #26 is the pilot under #18. No expansion.
 - Acquired five first-team tables covering 137 candidates. Linked biography lookups checkpoint individually in ignored storage. Detailed position labels normalized without broad defaults.
+- Reviewed five live official lists and 135 Wikidata links. 137 rows, 135 identities, 131 listing checks, 85 matched roles at first pass. Repeated pilot import and isolated ARS and SERIEA dry runs passed. No game publication.

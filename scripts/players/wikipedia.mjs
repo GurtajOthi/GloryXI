@@ -133,10 +133,57 @@ export async function acquire(codes, refresh = false) {
     const file = folder + '/' + code + '.json',
       data = await cached(file);
     for (const row of data.rows) {
-      if (!row.link || row.bio) continue;
-      row.bio = await bio(row.link);
+      if (!row.link || row.bio || row.link.includes('?') || row.unavailable)
+        continue;
+      try {
+        row.bio = await bio(row.link);
+      } catch (e) {
+        if (e.message !== 'Wikipedia HTTP 404') throw e;
+        row.unavailable = true;
+      }
       await save(file, data);
     }
     console.log(code, 'profile pass finished');
+  }
+}
+
+// Identity and career role hints only. Never infer membership from P54.
+export async function supplement(codes, refresh = false) {
+  for (const code of codes) {
+    const path = folder + '/' + code + '.wd.json';
+    if (!refresh && (await cached(path))) continue;
+    const data = await cached(folder + '/' + code + '.json');
+    const ids = data.rows
+      .map((r) => r.bio?.qid)
+      .filter((id) => /^Q[1-9]\d*$/.test(id));
+    if (!ids.length) throw Error('No linked identities');
+    const url = new URL('https://query.wikidata.org/sparql');
+    url.searchParams.set('format', 'json');
+    url.searchParams.set(
+      'query',
+      'SELECT DISTINCT ?p ?posLabel ?born WHERE {VALUES ?p { ' +
+        ids.map((id) => 'wd:' + id).join(' ') +
+        ' } OPTIONAL{?p wdt:P413 ?pos} OPTIONAL{?p wdt:P569 ?born} SERVICE wikibase:label{bd:serviceParam wikibase:language "en".}}',
+    );
+    await pause(1100);
+    const res = await fetch(url, {
+      headers: {
+        'User-Agent':
+          'GloryXIResearch/1.0 (https://github.com/GurtajOthi/GloryXI)',
+      },
+      signal: AbortSignal.timeout(45000),
+    });
+    if (!res.ok)
+      throw Error('Wikidata ' + res.status + '. Retry later with --fetch');
+    const out = {};
+    for (const row of (await res.json()).results.bindings) {
+      const id = row.p.value.split('/').pop();
+      if (!ids.includes(id)) throw Error('Unexpected Wikidata identity');
+      (out[id] ??= []).push([
+        row.posLabel?.value ?? null,
+        row.born?.value.slice(0, 10) ?? '',
+      ]);
+    }
+    await save(path, out);
   }
 }

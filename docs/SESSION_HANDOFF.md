@@ -1,6 +1,6 @@
 # 4C.1 in progress · feature/current-player-pilot
 
-Issue #26 under #18. Resume from .private-data/pilot, never commit private inputs. Five lists retrieved. Biography checks, reconciliation, storage, explorer and tests pending. 4C.2 outside scope.
+Issue #26 under #18. Resume from .private-data/pilot, never commit private inputs. Five lists retrieved. Private evidence and database staged. Run `pnpm players --validate` offline. Explorer, synthetic tests and final review pending. 4C.2 outside scope.
 
 # Session handoff · Section 4B
 
