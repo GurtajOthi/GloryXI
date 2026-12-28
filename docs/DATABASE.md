@@ -20,3 +20,7 @@ Stage privately, validate, mark verified, then set published_at in a single tran
 ## Club release
 
 [Club import](CLUB_DATABASE.md) uses migration 002. league_seasons records capacity by year, club_seasons records promotion and participation and club_snapshots holds the frozen identity manifest. This separate release requires no players. The local data uses July through June as accounting boundaries, independent of individual fixture dates. Previous membership uses the same permanent key. The importer never overwrites a published manifest. Production write privileges and concurrent database deployment remain future work.
+
+## Local squad observations
+
+[Migration 003](../db/migrations/003_pilot.sql) adds local candidate batches, observations and active review pointers. See [pilot recovery](PLAYER_PILOT.md) for transactional updates. These records do not supply registration dates or authorize gameplay.

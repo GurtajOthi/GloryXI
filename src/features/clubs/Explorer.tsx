@@ -11,6 +11,7 @@ import {
   Maximize2,
   ArrowUpCircle,
 } from 'lucide-react';
+import Link from 'next/link';
 import { BrandLogo } from '@/components/BrandLogo';
 import { Flag } from '@/features/setup/Controls';
 import { competitions } from '@/data/clubs/leagues';
@@ -68,9 +69,9 @@ export default function Explorer() {
       <header>
         <div className="shell">
           <BrandLogo />
-          <span>
-            MODERN <b>/</b> 2026–27
-          </span>
+          <Link href="/dev/players">
+            Player squads <ArrowRight size={16} />
+          </Link>
         </div>
       </header>
       <div className="shell">

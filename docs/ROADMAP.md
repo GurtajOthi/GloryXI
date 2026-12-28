@@ -9,6 +9,8 @@ Each section has a GitHub milestone and one initial issue. Split work only when 
    - [4A](https://github.com/GurtajOthi/PerfectXI/issues/4) Data source verification and database foundation. Verify coverage and permissions. Test a provider-independent schema and adapters with synthetic inputs only.
    - [4B](https://github.com/GurtajOthi/PerfectXI/issues/17) Current leagues and participating clubs. Delivered the verified 96-club pool and original identities in [PR #25](https://github.com/GurtajOthi/GloryXI/pull/25).
    - [4C](https://github.com/GurtajOthi/PerfectXI/issues/18) Current player squads and player identities. Resolve provider IDs, register active players and review ambiguous positions.
+     - [4C.1](https://github.com/GurtajOthi/GloryXI/issues/26) Five-club pilot. Compare evidence, normalize identities, test positions and inspect local candidates.
+     - 4C.2 Expand to all 96 clubs only after separate authorization and access, quality and publication review.
    - [4D](https://github.com/GurtajOthi/PerfectXI/issues/19) Player performance statistics. Collect permitted season metrics with explicit missing values.
    - [4E](https://github.com/GurtajOthi/PerfectXI/issues/20) Data quality, validation and normalization. Reconcile conflicts and enforce publication checks.
    - [4F](https://github.com/GurtajOthi/PerfectXI/issues/21) Integration with the interactive squad builder. Connect approved snapshot versions to the builder. Keep historical era filters out of Modern.

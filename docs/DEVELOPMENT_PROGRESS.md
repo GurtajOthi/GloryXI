@@ -40,3 +40,11 @@ Guest reference review complete. Working name changed to GloryXI. Repository and
 - Local clubs-2026-27-v1 committed twice with one snapshot, 110 identities and 192 memberships. Integration test revoked final source permission to verify transaction rollback.
 - Built original shirts, marks, fallback resolver and dev-only /dev/clubs. Reviewed Chrome screenshots of five collections and refined mobile controls and typography. Passed 98 Vitest and 22 Chrome tests and production bundle check.
 - Verified code c012393 and green PR checks. Production Chrome returned 200 on / and 404 on /dev/clubs. Four explorer views checked at 11 widths from 320 to 1440 px. See [PR #25](https://github.com/GurtajOthi/GloryXI/pull/25) for merge and final checks. Stop before 4C.
+
+## Section 4C.1 · 28 December 2026 UTC
+
+- Verified PR #25 and 11d209b. All five clubs found by permanent ID. No authorized football key found. Zero private API requests. Issue #26 is the pilot under #18. No expansion.
+- Acquired five first-team tables covering 137 candidates. Linked biography lookups checkpoint individually in ignored storage. Detailed position labels normalized without broad defaults.
+- Reviewed five live official lists and 135 Wikidata links. 137 rows, 135 identities, 131 listing checks, 85 matched roles at first pass. Repeated pilot import and isolated ARS and SERIEA dry runs passed. No game publication.
+- Two independently keyed profiles now have birth evidence. Repeated imports confirmed 137 current observations, 137 canonical IDs, 133 membership checks and 86 position-qualified candidates. No dated registrations. Five current batches and two retained revisions. Chrome screenshots checked across nine widths. 126 Vitest tests passed. Two concurrent browser tests timed out, serial rerun pending.
+- Final local verification at 5c53727 passed frozen install, type checks, lint, format, 126 Vitest tests, build and production isolation. Serial Chrome rerun passed all 24 tests with one worker and a 90s timeout. Production served / with 200 and both development explorers with 404. Local evidence report checked for five groups and 137 rows. [PR #27](https://github.com/GurtajOthi/GloryXI/pull/27) tracks the merge. See [remaining review](PLAYER_PILOT.md). Do not expand.

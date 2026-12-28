@@ -1,7 +1,7 @@
 import { readFile, readdir } from 'node:fs/promises';
 import { join } from 'node:path';
 const routes = await readFile('.next/server/app-paths-manifest.json', 'utf8');
-if (routes.includes('/dev/clubs'))
+if (routes.includes('/dev/clubs') || routes.includes('/dev/players'))
   throw Error('Development route in production');
 for (const path of ['.next/static', '.next/server']) {
   for (const name of await readdir(path, { recursive: true })) {
@@ -10,6 +10,10 @@ for (const path of ['.next/static', '.next/server']) {
     if (
       [
         'Search clubs',
+        'Squad room',
+        'pilot/explorer.json',
+        'Search players',
+        'pilot_observations',
         'Newly promoted',
         'c080","leagueId',
         '2026-27.json',

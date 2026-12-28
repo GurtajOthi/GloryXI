@@ -1,4 +1,4 @@
-import { roles, type Position } from '@/engine/formations';
+import { roles, type Position } from '../../engine/formations.ts';
 import {
   metrics,
   type Candidate,
@@ -6,7 +6,7 @@ import {
   type Person,
   type ReferenceMap,
   type Totals,
-} from './provider';
+} from './provider.ts';
 
 function required(value: unknown, field: string) {
   if (typeof value !== 'string' || !value.trim())
@@ -47,14 +47,30 @@ export function checkSource(source: Source) {
 }
 const aliases = new Map<string, Position>([
   ['GOALKEEPER', 'GK'],
-  ['CENTRE-BACK', 'CB'],
+  ['CENTRE BACK', 'CB'],
+  ['CENTER BACK', 'CB'],
+  ['RIGHT WING BACK', 'RWB'],
+  ['LEFT WING BACK', 'LWB'],
+  ['DEFENSIVE MIDFIELDER', 'CDM'],
+  ['CENTRAL MIDFIELDER', 'CM'],
+  ['ATTACKING MIDFIELDER', 'CAM'],
+  ['RIGHT MIDFIELDER', 'RM'],
+  ['LEFT MIDFIELDER', 'LM'],
+  ['RIGHT WINGER', 'RW'],
+  ['LEFT WINGER', 'LW'],
+  ['SECOND STRIKER', 'CF'],
+  ['CENTRE FORWARD', 'CF'],
+  ['CENTER FORWARD', 'CF'],
   ['RIGHT BACK', 'RB'],
   ['LEFT BACK', 'LB'],
   ['STRIKER', 'ST'],
 ]);
 export function position(raw: unknown): Position | null {
   if (typeof raw !== 'string') return null;
-  const key = raw.trim().toUpperCase();
+  const key = raw
+    .trim()
+    .toUpperCase()
+    .replace(/[\s‐‑–-]+/g, ' ');
   return Object.hasOwn(roles, key)
     ? (key as Position)
     : (aliases.get(key) ?? null);

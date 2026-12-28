@@ -37,3 +37,7 @@ Read the [requirements](docs/PRODUCT_REQUIREMENTS.md), [architecture](docs/ARCHI
 The [source review](docs/DATA_SOURCES.md), [provider comparison](docs/DATA_PROVIDER_COMPARISON.md) and [licensing decisions](docs/DATA_LICENSING.md) explain the 2026/27 baseline and evidence gaps. See [offline imports](docs/DATA_IMPORT_ARCHITECTURE.md), [validation](docs/DATA_QUALITY.md) and [PostgreSQL storage](docs/DATABASE.md). The test suite runs the migration locally with synthetic records. No production roster is shipped.
 
 Inspect the [96-club explorer](http://127.0.0.1:3000/dev/clubs) in development. See [club import commands](docs/CLUB_DATABASE.md) and [original artwork](docs/CLUB_VISUAL_IDENTITIES.md). Run `pnpm check:production` after building to verify preview isolation.
+
+## Local player review
+
+See [the five-club pilot](docs/PLAYER_PILOT.md) for offline import commands, evidence and coverage limits. The [development explorer](http://127.0.0.1:3000/dev/players) uses ignored local data. No player dataset is bundled.
