@@ -12,3 +12,7 @@ The [TypeScript boundary](../src/server/data/normalize.ts) and [database](DATABA
 | Unverified source, role or inactive membership                             | Block publication. Missing imagery uses original art.                                                                                                                                                       |
 
 Before setting verified, independently reconcile expected clubs and senior squads against dated evidence, confirm missing players, promotions, departures and youth eligibility, compare deltas, check role combinations, minutes against match context and advanced metric ranges. Inspect each display field and statistic for rights and attribution. These coverage, cross-source deduplication and semantic checks remain manual until 4E. SQL cannot detect an entirely omitted player, an incorrect source assertion or arbitrary data hidden in JSON.
+
+## Club release gate
+
+Run `pnpm clubs --fetch --dry-run` before approving a new revision. Validate both fixture sets, domestic counts, season names, promotion totals, unique keys, country mapping, searchable aliases, unique three-letter codes, original colours, pattern vocabulary and references. Check evidence links and rights manually. Offline reruns trust the checked-in release. Integration coverage includes repeated writes and rollback after revoking permission on the final source. Reject unexpected participants even when totals still match.

@@ -6,7 +6,7 @@ Road to Glory — Modern is the MVP. Draw a current club, pick one eligible foot
 
 ## Boundaries
 
-- The existing era selector is legacy preview UI. It must not influence Modern eligibility.
+- Saved era preferences remain dormant. Modern uses the current season only.
 - Establish sources, reuse rights, duplicate-player treatment and minimum appearance rules before shipping a dataset.
 - The primary journey includes the league phase, knockouts, interactive shootouts and trophy celebrations. The 38-0-0 domestic mode comes later.
 - Daily Champions League challenges, friends, leaderboards, trophy cabinets and shareable results extend replayability.
@@ -17,4 +17,4 @@ Aim for thousands of daily players. Prioritize original visuals, touch usability
 
 Section 1 delivered a temporary status page and engineering infrastructure only. No gameplay, invented results, player records, accounts, payments or tracking.
 
-Section 2 introduced guest setup. GloryXI is the working name. Users can preview eleven shapes, select at least one league and era, and save display and sound preferences without an account.
+Section 2 introduced guest setup. GloryXI is the working name. Users can preview eleven shapes, select at least one league, and save display and sound preferences without an account.

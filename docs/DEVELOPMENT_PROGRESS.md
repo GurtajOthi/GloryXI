@@ -32,3 +32,11 @@ Guest reference review complete. Working name changed to GloryXI. Repository and
 - Provider contracts and normalization tested with synthetic sources. Storage and review rules documented. Research write-up and final checks pending.
 - Counted 96 clubs and 14 promotions. Checked 15 names against five Wikidata queries. No licensed complete roster feed confirmed. See DATA_SOURCES.md and DATA_PROVIDER_COMPARISON.md.
 - Checkpoint 452e48e. Frozen install, typecheck, lint, format, 74 Vitest cases including 15 database cases, 20 Playwright Chrome cases and production build passed locally. [PR #23](https://github.com/GurtajOthi/PerfectXI/pull/23) tracks merge and CI. No 4B import.
+
+## Section 4B · 27 December 2026
+
+- Verified main 14f380f. The existing PerfectXI remote resolves to GurtajOthi/GloryXI. No rename or remote edit performed. Rechecked ten pinned fixture files and official promotions. Centralized competitions and updated Modern setup. Asset review tracked in #24.
+- Adapter verified 192 competition memberships over two seasons, 110 distinct identities, 96 current. Reviewed club names and colours individually. PR #25 open.
+- Local clubs-2026-27-v1 committed twice with one snapshot, 110 identities and 192 memberships. Integration test revoked final source permission to verify transaction rollback.
+- Built original shirts, marks, fallback resolver and dev-only /dev/clubs. Reviewed Chrome screenshots of five collections and refined mobile controls and typography. Passed 98 Vitest and 22 Chrome tests and production bundle check.
+- Verified code c012393 and green PR checks. Production Chrome returned 200 on / and 404 on /dev/clubs. Four explorer views checked at 11 widths from 320 to 1440 px. See [PR #25](https://github.com/GurtajOthi/GloryXI/pull/25) for merge and final checks. Stop before 4C.

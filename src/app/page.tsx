@@ -20,6 +20,7 @@ import {
   ShieldHalf,
   ChartNoAxesColumn,
 } from 'lucide-react';
+import { competitions } from '@/data/clubs/leagues';
 import { brand } from '@/lib/brand';
 import { BrandLogo } from '@/components/BrandLogo';
 import { useSquad } from '@/features/squad/useSquad';
@@ -250,7 +251,7 @@ export default function Home() {
             <div className="reveal">
               <Mystery />
               <div>
-                <small>Club &amp; era</small>
+                <small>Club draw</small>
                 <h2>Draw coming soon</h2>
               </div>
               <span className="reroll" title="Available when drafting launches">
@@ -271,7 +272,10 @@ export default function Home() {
               <span>
                 {prefs.leagues.length}{' '}
                 {prefs.leagues.length === 1 ? 'league' : 'leagues'} <b>·</b>{' '}
-                {prefs.eras.length} {prefs.eras.length === 1 ? 'era' : 'eras'}
+                {competitions
+                  .filter((l) => prefs.leagues.includes(l.name))
+                  .reduce((sum, l) => sum + l.count, 0)}{' '}
+                clubs
               </span>
             </div>
           </section>
@@ -326,14 +330,14 @@ export default function Home() {
               {panel === 'help' && (
                 <>
                   <p>
-                    Setup is available now. Here’s how Road to Glory will work
-                    when drafting launches.
+                    Setup is available now. Here’s how Road to Glory — Modern
+                    will work when drafting launches.
                   </p>
                   <ol>
                     {[
                       'Choose your formation.',
-                      'Draw a historical European club.',
-                      'Select one eligible player.',
+                      'Draw a current club from your selected leagues.',
+                      'Pick one eligible player from its current squad.',
                       'Complete your starting XI.',
                       'Enter the Champions League.',
                       'Survive the knockout rounds.',
@@ -368,7 +372,7 @@ export default function Home() {
                 <>
                   <div className="modeName">
                     <Trophy size={18} />
-                    Road to Glory <small>Selected</small>
+                    Road to Glory <small>Modern</small>
                   </div>
                   <p>
                     Save your setup now. Club draws and player picks are in

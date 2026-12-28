@@ -20,11 +20,11 @@ Upgrade reminders emitted by this project's installed Next.js CLI during `next d
 
 Read docs/DEVELOPMENT_PROGRESS.md, docs/SESSION_HANDOFF.md, docs/ROADMAP.md and docs/ARCHITECTURE.md first. Inspect the working tree, remotes, active branch, open issues and latest checks. Preserve unrelated work. Only implement the section explicitly authorized by the owner.
 
-The current working brand is GloryXI. Keep the PerfectXI repository and remote unchanged. Read docs/DESIGN_SYSTEM.md before UI work.
+The current working brand is GloryXI. Keep the existing repository and remote unchanged. The PerfectXI URL redirects to GloryXI. Read docs/DESIGN_SYSTEM.md before UI work.
 
 ## Product
 
-Road to Glory — Modern is the MVP. Draw a current club, pick one eligible footballer from its published active-season squad and repeat to fill a starting XI. Compete in a simulated Champions League campaign. Only the Premier League, La Liga, Serie A, Bundesliga and Ligue 1 are eligible. No random historical eras. Defer All-Time Mode until after the Modern MVP. Keep existing setup controls intact until authorized integration. Section 4 is split into 4A–4G. Work only on the explicitly requested subsection. Check DATA_LICENSING.md before importing. Keep provider data and secrets private. Never call providers during gameplay.
+Road to Glory — Modern is the MVP. Draw a current club, pick one eligible footballer from its published active-season squad and repeat to fill a starting XI. Compete in a simulated Champions League campaign. Only the Premier League, La Liga, Serie A, Bundesliga and Ligue 1 are eligible. No random historical eras. Defer All-Time Mode until after the Modern MVP. Keep the Modern setup free of historical era controls. Preserve dormant preferences. Section 4 is split into 4A–4G. Work only on the explicitly requested subsection. Check DATA_LICENSING.md before importing. Keep provider data and secrets private. Never call providers during gameplay.
 
 ## Engineering
 

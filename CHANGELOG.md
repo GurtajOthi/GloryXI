@@ -2,6 +2,12 @@
 
 ## Unreleased
 
+### Section 4B
+
+- Verified all 96 active clubs and archived the 14 outgoing identities.
+- Added repeatable local club imports, original jerseys, monograms and a development explorer.
+- Switched setup to current league counts and removed historical era controls from Modern.
+
 ### Section 4A
 
 - Prioritized Modern Mode and reviewed five-league data availability and rights.
