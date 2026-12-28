@@ -13,7 +13,7 @@ pnpm install --frozen-lockfile
 pnpm dev
 ```
 
-Open [localhost:3000](http://localhost:3000). Choose a formation or open **Set up draft**. League, sound, motion and rating preferences stay in this browser. Select an empty role to inspect it. Try [the development-only synthetic squad](http://127.0.0.1:3000/?squad=lab) to build, move and inspect cards. See [squad management](docs/SQUAD_MANAGEMENT.md). Road to Glory — Modern will use current squads. All-Time Mode follows the MVP. The [design system](docs/DESIGN_SYSTEM.md) explains the working identity. The repository name remains PerfectXI.
+Open [localhost:3000](http://localhost:3000). Choose a formation or open **Set up draft**. League, sound, motion and rating preferences stay in this browser. Select an empty role to inspect it. Try [the development-only synthetic squad](http://127.0.0.1:3000/?squad=lab) to build, move and inspect cards. See [squad management](docs/SQUAD_MANAGEMENT.md). Road to Glory — Modern will use current squads. All-Time Mode follows the MVP. The [design system](docs/DESIGN_SYSTEM.md) explains the working identity. The existing PerfectXI remote redirects to GloryXI.
 
 ## Verify changes
 
@@ -35,3 +35,5 @@ Read the [requirements](docs/PRODUCT_REQUIREMENTS.md), [architecture](docs/ARCHI
 ## Modern Mode data
 
 The [source review](docs/DATA_SOURCES.md), [provider comparison](docs/DATA_PROVIDER_COMPARISON.md) and [licensing decisions](docs/DATA_LICENSING.md) explain the 2026/27 baseline and evidence gaps. See [offline imports](docs/DATA_IMPORT_ARCHITECTURE.md), [validation](docs/DATA_QUALITY.md) and [PostgreSQL storage](docs/DATABASE.md). The test suite runs the migration locally with synthetic records. No production roster is shipped.
+
+Inspect the [96-club explorer](http://127.0.0.1:3000/dev/clubs) in development. See [club import commands](docs/CLUB_DATABASE.md) and [original artwork](docs/CLUB_VISUAL_IDENTITIES.md). Run `pnpm check:production` after building to verify preview isolation.

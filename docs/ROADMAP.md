@@ -7,7 +7,7 @@ Each section has a GitHub milestone and one initial issue. Split work only when 
 3. **Interactive football pitch and formations** — Implemented eleven layouts, squad recovery, accessible movement and a synthetic preview in [PR #16](https://github.com/GurtajOthi/PerfectXI/pull/16).
 4. **Road to Glory — Modern data**. Use current clubs and rosters only. All-Time is deferred until after the MVP.
    - [4A](https://github.com/GurtajOthi/PerfectXI/issues/4) Data source verification and database foundation. Verify coverage and permissions. Test a provider-independent schema and adapters with synthetic inputs only.
-   - [4B](https://github.com/GurtajOthi/PerfectXI/issues/17) Current leagues and participating clubs. Confirm rights and current-season membership, including promotions and relegations.
+   - [4B](https://github.com/GurtajOthi/PerfectXI/issues/17) Current leagues and participating clubs. Delivered the verified 96-club pool and original identities in [PR #25](https://github.com/GurtajOthi/GloryXI/pull/25).
    - [4C](https://github.com/GurtajOthi/PerfectXI/issues/18) Current player squads and player identities. Resolve provider IDs, register active players and review ambiguous positions.
    - [4D](https://github.com/GurtajOthi/PerfectXI/issues/19) Player performance statistics. Collect permitted season metrics with explicit missing values.
    - [4E](https://github.com/GurtajOthi/PerfectXI/issues/20) Data quality, validation and normalization. Reconcile conflicts and enforce publication checks.
@@ -22,3 +22,5 @@ Each section has a GitHub milestone and one initial issue. Split work only when 
 11. **Leaderboards and social sharing** — Validate submitted results and support friend challenges, rankings and privacy-safe result sharing.
 12. **Additional game modes** — Add the secondary 38-0-0 domestic challenge with isolated standings and completion rules.
 13. **Analytics, optimization and deployment** — Review consent and data minimization, measure mobile performance and rehearse deployment and rollback.
+
+Future asset review [#24](https://github.com/GurtajOthi/GloryXI/issues/24) tracks authorized player portraits and official crests separately from Sections 4C–4G.

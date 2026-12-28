@@ -39,3 +39,7 @@ Pitch buttons retain upright text on the existing projected field. Use at least 
 The Card component in src/features/squad/Card.tsx shares a faceted crest, metallic edge and original kit illustration across compact, selection and expanded views. Compact cards show a short surname and slot label. Narrow cards omit the nationality code. The picker and details restore full names, club, season, nationality and positions. Render optional attributes and historical totals only when present.
 
 Tier thresholds are 95, 90, 85, 80, 75, 70 and below 70. The accents progress from gold to blue, teal and steel. Hidden ratings use one neutral treatment without tier names or attribute scores. These are presentation thresholds only. Player IDs key movement transitions, and both system and saved motion preferences disable them.
+
+## Modern clubs
+
+The setup displays the number of clubs across selected leagues. Era preferences remain dormant. Original [club marks and jerseys](CLUB_VISUAL_IDENTITIES.md) use the existing typography and stadium lighting. Pair colours with text codes. Keep the explorer out of production. Only the development build accepts the JSX route shim. TypeScript owns the components and behaviour.

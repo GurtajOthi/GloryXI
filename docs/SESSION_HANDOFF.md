@@ -1,24 +1,22 @@
-# Section 4B underway · feature/current-clubs-and-identities
+# Session handoff · Section 4B
 
-Issue #17. Modern setup updated. Club mapping and live verification complete. Local import verified twice. Explorer and local verification complete. Documentation and GitHub checks pending. No player imports.
-
-# Session handoff · Section 4A
-
-Read AGENTS.md, DEVELOPMENT_PROGRESS.md, ROADMAP.md and ARCHITECTURE.md. Preserve the working GloryXI identity, existing Section 3 interface and PerfectXI remote. Branch feature/modern-data-foundation. [PR #23](https://github.com/GurtajOthi/PerfectXI/pull/23) tracks issue #4 and the final merge SHA. Last verified research checkpoint 452e48e, code 0a94c1f. Confirm final main checks before resuming.
+Read AGENTS.md, DEVELOPMENT_PROGRESS.md, ROADMAP.md and ARCHITECTURE.md. Branch feature/current-clubs-and-identities, [PR #25](https://github.com/GurtajOthi/GloryXI/pull/25), issue #17. Existing PerfectXI remote redirects to GurtajOthi/GloryXI. No remote edits. Last verified code c012393, [green checks](https://github.com/GurtajOthi/GloryXI/actions/runs/52209059950). Confirm the merged SHA and latest checks on resume.
 
 ```sh
 git status -sb
 git fetch origin
 git rev-parse HEAD origin/main
-gh pr view 23 --json state,mergeCommit
+gh pr view 25 --json state,mergeCommit
 gh run list --branch main --limit 1
 ```
 
+## Current state
+
+[Club database](CLUB_DATABASE.md) describes 96 active 2026/27 clubs, 14 archived identities, 192 memberships, local snapshots and repeatable commands. [Original jerseys](CLUB_VISUAL_IDENTITIES.md) and marks are visible at http://127.0.0.1:3000/dev/clubs during development only. No credentials needed. Reproduce with `pnpm clubs --fetch --dry-run` then `pnpm clubs`. Check the built release with `pnpm check:production`. Tests used desktop Chrome and mobile emulation. Hosted database concurrency, physical devices and other browsers remain unverified.
+
 ## Stop here
 
-No 4B implementation. Await explicit instruction for [#17](https://github.com/GurtajOthi/PerfectXI/issues/17). For the free route recheck [2026/27 evidence](DATA_SOURCES.md), pin OpenFootball CC0 facts and manually confirm membership. No vendor key needed. No accounts, paid resources or raw production imports. Keep historical work deferred.
-
-Before 4C resolve [roster coverage](DATA_PROVIDER_COMPARISON.md) and [publication rights](DATA_LICENSING.md). No complete free source verified. No authorized API key found. Test vendor samples privately only with authorized access. Keep ambiguous positions for review. No production snapshot exists. See [import costs](DATA_IMPORT_ARCHITECTURE.md), [local migration](DATABASE.md) and [review rules](DATA_QUALITY.md). Browser checks used Chrome emulation. Concurrent server database behavior and live vendor entitlements remain untested.
+Await explicit authorization for [4C](https://github.com/GurtajOthi/GloryXI/issues/18). No players imported. Resolve [current squad coverage](DATA_PROVIDER_COMPARISON.md), authorized access and [storage and publication rights](DATA_LICENSING.md). Keep uncertain positions for manual review. Do not rely on open-ended Wikidata membership. No official media authorized. Review [#24](https://github.com/GurtajOthi/GloryXI/issues/24) separately. No spinner, squad integration or historical imports.
 
 ## Run
 

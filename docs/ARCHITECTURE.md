@@ -23,3 +23,5 @@ Keep Supabase and PostgreSQL access behind server modules. Validate competitive 
 ## Modern Mode data
 
 The offline [import boundary](DATA_IMPORT_ARCHITECTURE.md) in src/server/data uses Section 3 role definitions. Only reviewed, licensed versions may enter a [published PostgreSQL snapshot](DATABASE.md). The gameplay UI remains disconnected until 4F. Store no provider credentials or provider responses in the client. Reuse pinned versions across challenges. Keep Modern limited to active-season registrations.
+
+The [club catalogue](CLUB_DATABASE.md) and offline importer share a reviewed release. Production setup reads competition totals only. The development explorer reads the local catalogue without external access. Gameplay roster integration remains scheduled for 4F.
