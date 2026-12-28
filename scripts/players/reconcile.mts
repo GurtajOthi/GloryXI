@@ -76,7 +76,17 @@ export function reconcile(
       if (bio) evidence(bio.source);
       const q = bio?.qid;
       if (q && !/^Q[1-9]\d*$/.test(q)) throw Error('Invalid identity');
-      const external = q || review?.identities[name] || null;
+      const local = review?.identities[name];
+      if (
+        local &&
+        (q ||
+          !/^local-[a-f0-9-]{36}$/.test(local) ||
+          !review?.corrections[name]?.born)
+      )
+        throw Error(
+          'Curated identity requires an independent key and dated evidence',
+        );
+      const external = q || local || null;
       if (external && seen.has(external)) {
         duplicates++;
         throw Error('Duplicate external ID');
@@ -121,6 +131,7 @@ export function reconcile(
         if (!correction?.born) issues.push('Conflicting birth dates');
       }
       if (correction?.born) born = date(correction.born);
+      if (born && born >= asOf) throw Error('Invalid corrected birth date');
       if (correction) notes.push(correction.reason);
       const member = issues.length === 0;
       if (exception) issues.push(exception);
@@ -139,7 +150,8 @@ export function reconcile(
       )
         throw Error('Contradictory role');
       const short = name.split(' ').at(-1)!;
-      const id = external ? 'candidate-' + external : 'unresolved-' + index;
+      const id =
+        local ?? (external ? 'candidate-' + external : 'unresolved-' + index);
       players.push({
         id,
         name,
@@ -152,7 +164,7 @@ export function reconcile(
         group: r.group,
         nations,
         born,
-        external,
+        external: q ?? null,
         profile: bio?.source ?? null,
         positionLabel: label,
         positionSource: correction?.evidence ?? bio?.source.url ?? source.url,

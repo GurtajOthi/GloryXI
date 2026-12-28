@@ -1,0 +1,39 @@
+import { expect, test } from '@playwright/test';
+test('browses and filters a private pilot without rating cues', async ({
+  page,
+}) => {
+  await page.goto('/dev/clubs');
+  await page.getByRole('link', { name: 'Player squads' }).click();
+  await expect(page.getByRole('heading', { name: 'Squad room' })).toBeVisible();
+  if (await page.getByText(/Run pnpm players/).count()) {
+    await expect(page.locator('.person')).toHaveCount(0);
+    return;
+  }
+  const cards = page.locator('.person');
+  await expect(cards.first()).toBeVisible();
+  for (const width of [320, 390, 768, 1440]) {
+    await page.setViewportSize({ width, height: 844 });
+    expect(
+      await page.evaluate(
+        () => document.documentElement.scrollWidth <= innerWidth,
+      ),
+    ).toBe(true);
+  }
+  await page.getByRole('button', { name: 'All clubs' }).click();
+  await page.getByLabel('League', { exact: true }).selectOption('esp-1');
+  await expect(cards.first()).toContainText('BAR');
+  await page.getByLabel('Position', { exact: true }).selectOption('GK');
+  await expect(cards.first()).toContainText('GK');
+  await page.getByLabel('Nationality', { exact: true }).selectOption('ESP');
+  await expect(cards.first()).toContainText('Spain');
+  await page.getByLabel('Sort players').selectOption('name');
+  const name = await cards.first().locator('strong').innerText();
+  await page
+    .getByRole('searchbox')
+    .fill(name.normalize('NFD').replace(/\p{M}/gu, ''));
+  await cards.first().click();
+  await expect(page.getByRole('dialog')).toBeVisible();
+  await expect(page.getByRole('dialog')).not.toContainText(/Rating|Overall/);
+  await page.keyboard.press('Escape');
+  await expect(page.getByRole('dialog')).not.toBeVisible();
+});

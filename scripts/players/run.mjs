@@ -80,7 +80,8 @@ for (const code of codes) {
   const { players, ...summary } = report;
   console.log({
     ...summary,
-    unique: players.filter((p) => p.external).length,
+    unique: players.filter((p) => p.external || p.id.startsWith('local-'))
+      .length,
     matched: players.filter((p) => p.member).length,
     roleChecks: players.filter((p) => p.ready).length,
     review: players.filter((p) => !p.ready).length,

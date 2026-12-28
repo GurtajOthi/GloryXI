@@ -135,20 +135,27 @@ export async function stage(
           p.leagueId !== club.leagueId
         )
           throw Error('Mismatched registration');
-        if (!p.external) {
+        const local = p.id.startsWith('local-');
+        if (!p.external && !local) {
           if (p.ready || p.member) throw Error('Missing identity');
           continue;
         }
-        if (!/^Q[1-9]\d*$/.test(p.external))
+        if (
+          local
+            ? !p.born || p.external || !/^local-[a-f0-9-]{36}$/.test(p.id)
+            : !/^Q[1-9]\d*$/.test(p.external ?? '')
+        )
           throw Error('Unrecognized identifier');
         const map = await tx.query<{ player_id: string; born: string | null }>(
-          "select player_id,born::text from external_ids join players on players.id=player_id where external_ids.source_id='wikidata' and kind='player' and external_id=$1",
-          [p.external],
+          local
+            ? 'select id player_id,born::text from players where id=$1'
+            : "select player_id,born::text from external_ids join players on players.id=player_id where external_ids.source_id='wikidata' and kind='player' and external_id=$1",
+          [local ? p.id : p.external],
         );
         const known = map.rows[0];
         if (known?.born && p.born && known.born !== p.born)
           throw Error('Conflicting canonical birth date');
-        p.id = known?.player_id ?? randomUUID();
+        p.id = known?.player_id ?? (local ? p.id : randomUUID());
         if (!known) {
           await tx.query(
             'insert into players(id,full_name,display_name,short_name,nationalities,born,source_id) values($1,$2,$3,$4,$5,$6,$7)',
@@ -162,10 +169,11 @@ export async function stage(
               source,
             ],
           );
-          await tx.query(
-            "insert into external_ids(source_id,kind,external_id,player_id) values ('wikidata','player',$1,$2)",
-            [p.external, p.id],
-          );
+          if (!local)
+            await tx.query(
+              "insert into external_ids(source_id,kind,external_id,player_id) values ('wikidata','player',$1,$2)",
+              [p.external, p.id],
+            );
         }
       }
       await tx.query(
@@ -181,7 +189,7 @@ export async function stage(
         ],
       );
       for (const p of r.players)
-        if (p.external)
+        if (p.external || p.id.startsWith('local-'))
           await tx.query(
             'insert into pilot_observations values($1,$2,$3,$4,$5,$6,$7,$8::text[]::position_code[],$9) on conflict do nothing',
             [
