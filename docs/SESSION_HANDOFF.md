@@ -1,3 +1,7 @@
+# 4C.1 in progress · feature/current-player-pilot
+
+Issue #26 under #18. Resume from .private-data/pilot, never commit private inputs. Five lists retrieved. Biography checks, reconciliation, storage, explorer and tests pending. 4C.2 outside scope.
+
 # Session handoff · Section 4B
 
 Read AGENTS.md, DEVELOPMENT_PROGRESS.md, ROADMAP.md and ARCHITECTURE.md. Branch feature/current-clubs-and-identities, [PR #25](https://github.com/GurtajOthi/GloryXI/pull/25), issue #17. Existing PerfectXI remote redirects to GurtajOthi/GloryXI. No remote edits. Last verified code c012393, [green checks](https://github.com/GurtajOthi/GloryXI/actions/runs/52209059950). Confirm the merged SHA and latest checks on resume.
