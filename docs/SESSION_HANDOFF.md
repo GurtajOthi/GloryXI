@@ -1,6 +1,6 @@
 # Section 4B underway · feature/current-clubs-and-identities
 
-Issue #17. Modern setup updated. Club mapping and live verification complete. Local import verified twice. Explorer, verification and delivery pending. No player imports.
+Issue #17. Modern setup updated. Club mapping and live verification complete. Local import verified twice. Explorer and local verification complete. Documentation and GitHub checks pending. No player imports.
 
 # Session handoff · Section 4A
 
