@@ -16,3 +16,7 @@ Before setting verified, independently reconcile expected clubs and senior squad
 ## Club release gate
 
 Run `pnpm clubs --fetch --dry-run` before approving a new revision. Validate both fixture sets, domestic counts, season names, promotion totals, unique keys, country mapping, searchable aliases, unique three-letter codes, original colours, pattern vocabulary and references. Check evidence links and rights manually. Offline reruns trust the checked-in release. Integration coverage includes repeated writes and rollback after revoking permission on the final source. Reject unexpected participants even when totals still match.
+
+## Candidate review
+
+Use [the pilot comparison](PLAYER_PILOT.md) to distinguish listed players, role checks and formal registrations. Check private reports for missing shirt numbers, conflicts and unresolved roles. Publication remains blocked for all pilot batches.

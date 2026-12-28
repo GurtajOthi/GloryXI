@@ -1,26 +1,10 @@
-# 4C.1 in progress · feature/current-player-pilot
+# Session handoff · Section 4C.1
 
-Issue #26 under #18. Resume from .private-data/pilot, never commit private inputs. Five lists retrieved. Private evidence and database staged. Run `pnpm players --validate` offline. Explorer, synthetic tests and final review pending. 4C.2 outside scope.
+Branch feature/current-player-pilot from 11d209b. [PR #27](https://github.com/GurtajOthi/GloryXI/pull/27) tracks checks and the merge. Code checkpoint 5c53727. Remote PerfectXI redirects to GloryXI. Keep #18 and #26 open for remaining coverage. Confirm git status, origin/main and main CI on resume.
 
-# Session handoff · Section 4B
+Read [pilot results and recovery](PLAYER_PILOT.md) first. ARS, BAR, UDI, BVB and LMS staged privately. No other clubs attempted. Run `pnpm players --validate` then `pnpm players --pilot` offline to restore the explorer. Keep .private-data/pilot and .private-data/club-db private. Do not refresh the reviewed checkpoint casually. No API-Football credential found, quota unknown, no authenticated calls.
 
-Read AGENTS.md, DEVELOPMENT_PROGRESS.md, ROADMAP.md and ARCHITECTURE.md. Branch feature/current-clubs-and-identities, [PR #25](https://github.com/GurtajOthi/GloryXI/pull/25), issue #17. Existing PerfectXI remote redirects to GurtajOthi/GloryXI. No remote edits. Last verified code c012393, [green checks](https://github.com/GurtajOthi/GloryXI/actions/runs/52209059950). Confirm the merged SHA and latest checks on resume.
-
-```sh
-git status -sb
-git fetch origin
-git rev-parse HEAD origin/main
-gh pr view 25 --json state,mergeCommit
-gh run list --branch main --limit 1
-```
-
-## Current state
-
-[Club database](CLUB_DATABASE.md) describes 96 active 2026/27 clubs, 14 archived identities, 192 memberships, local snapshots and repeatable commands. [Original jerseys](CLUB_VISUAL_IDENTITIES.md) and marks are visible at http://127.0.0.1:3000/dev/clubs during development only. No credentials needed. Reproduce with `pnpm clubs --fetch --dry-run` then `pnpm clubs`. Check the built release with `pnpm check:production`. Tests used desktop Chrome and mobile emulation. Hosted database concurrency, physical devices and other browsers remain unverified.
-
-## Stop here
-
-Await explicit authorization for [4C](https://github.com/GurtajOthi/GloryXI/issues/18). No players imported. Resolve [current squad coverage](DATA_PROVIDER_COMPARISON.md), authorized access and [storage and publication rights](DATA_LICENSING.md). Keep uncertain positions for manual review. Do not rely on open-ended Wikidata membership. No official media authorized. Review [#24](https://github.com/GurtajOthi/GloryXI/issues/24) separately. No spinner, squad integration or historical imports.
+Partial data only. 137 identities, 133 accepted listings, 86 role checks. Review 51 held records and 13 additional official listings. Verify transfers and usage rights before publication. No photos or game integration. Do not expand to 4C.2 without separate authorization.
 
 ## Run
 

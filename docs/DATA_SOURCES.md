@@ -47,3 +47,7 @@ Use QIDs with redirect resolution, aliases and dated P54 evidence as leads. Chec
 ## Section 4B recheck · 27 December 2026
 
 Both fixture sets were fetched again at the pinned revision. The exact 20/20/20/18/18 matches were checked against [Premier League fixtures](https://www.premierleague.com/en/news/4675097/all-380-fixtures-for-season-2026-27), [Spanish opening round](https://www.laliga.com/laliga-easports/resultados/2026-27/jornada-1), [Serie A calendar](https://images.legaseriea.it/image/private/fl_attachment/prd/blpfycdm1ozusg4otblb.pdf), [Bundesliga table](https://www.bundesliga.com/en/bundesliga/table) and the LFP opening round linked above. [La Liga also confirmed the three promoted clubs](https://www.laliga.com/noticias/laliga-da-la-bienvenida-a-los-siete-clubes-ascendidos-para-la-temporada-2026-27). No participation differences. Fixture labels and participation facts come from [OpenFootball](https://github.com/openfootball/football.json) under CC0. Official pages were consulted for manual verification only. [Club records](../src/data/clubs/2026-27.json) carry individual reference URLs for factual name and colour research. No media or page text imported.
+
+## Five-club follow-up
+
+[28 December 2026 UTC review](PLAYER_PILOT.md) records live first-team comparisons, article evidence and Wikidata identity coverage. No private API calls. No bulk use of official pages.
