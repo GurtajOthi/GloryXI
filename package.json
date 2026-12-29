@@ -18,6 +18,7 @@
     "test:e2e": "playwright test",
     "clubs": "node scripts/clubs.mts",
     "check:production": "node scripts/check-production.mts",
+    "pitch": "node --env-file-if-exists=.env.local scripts/pitch/run.mts",
     "players": "node scripts/players/run.mjs"
   },
   "dependencies": {

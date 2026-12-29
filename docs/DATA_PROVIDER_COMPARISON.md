@@ -31,3 +31,12 @@
 - [Transfermarkt datasets](https://github.com/dcaribou/transfermarkt-datasets) include club and player IDs, citizenship, birth dates, positions, transfer and appearance history. [Maintainer pause](https://github.com/dcaribou/transfermarkt-datasets/discussions/383) in July 2026 excludes current squads. No verified complete keeper feed. Repository CC0 cannot settle third-party rights.
 - [StatsBomb](https://github.com/hudl/open-data) supplies selective competition, team and player IDs, lineups and event detail including goalkeeper actions. No 2026 season string in the sampled competition index. No verified current registrations, transfer cadence, complete DOB, nationalities, secondary roles or media coverage.
 - Public GitHub files can be read without accounts. [REST](https://docs.github.com/en/rest/using-the-rest-api/rate-limits-for-the-rest-api) typically allows 60 anonymous requests/hour per IP, separate from raw file delivery. Pin revisions. [Official pages](DATA_SOURCES.md) supplied examples across all five leagues, with variable fields, local IDs, date labels and update schedules. No common licensed API, bulk quota or cost established.
+
+## 29 December follow-up
+
+[PitchAPI live results](PITCH_VALIDATION.md) make it the strongest tested $0 performance research option, conditional on [rights](DATA_LICENSING.md). Use independent dated roster checks. Its team endpoint does not provide squads. Keep identity mappings portable.
+
+- [API-Football](https://www.api-football.com/pricing) has a useful squad interface but 100 daily calls and seasonal limits. Free current access and publication rights unverified.
+- [Sportmonks](https://www.sportmonks.com/football-api/free-plan/) offers two fixed and two rotating free competitions, insufficient for continuous coverage.
+- [Football-Data.org](https://www.football-data.org/pricing) is a fixture comparison candidate. Explicit squads feature on a paid tier.
+- [Wikidata](https://www.wikidata.org/wiki/Wikidata:Licensing) helps resolve identity. [OpenFootball](https://github.com/openfootball/football.json) supports membership and scores. [StatsBomb Open Data](https://github.com/statsbomb/open-data) is useful for selective research. None establishes complete current player performance and registration coverage for all five.

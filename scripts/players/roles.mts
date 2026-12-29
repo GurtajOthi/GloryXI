@@ -25,34 +25,41 @@ export function rolesFromLabel(label: string | null) {
   return { primary, secondary: [...new Set(secondary)] };
 }
 // Augmenting paths let a versatile player move if a specialist needs a slot.
-export function fillable(players: PlayerRow[]) {
+export function diagnose(players: PlayerRow[]) {
   const pool = players.filter((p) => p.ready);
-  return layouts
-    .filter(({ slots }) => {
-      const assigned = new Map<string, number>();
-      function place(i: number, seen: Set<string>): boolean {
-        const slot = slots[i]!;
-        for (const p of pool) {
-          if (
-            seen.has(p.id) ||
-            ![p.primary, ...p.secondary].some(
-              (r) =>
-                r &&
-                slot.eligible.includes(r) &&
-                (r === 'GK') === (slot.label === 'GK'),
-            )
+  return layouts.map(({ id, slots }) => {
+    const assigned = new Map<string, number>();
+    function place(i: number, seen: Set<string>): boolean {
+      const slot = slots[i]!;
+      for (const p of pool) {
+        if (
+          seen.has(p.id) ||
+          ![p.primary, ...p.secondary].some(
+            (r) =>
+              r &&
+              slot.eligible.includes(r) &&
+              (r === 'GK') === (slot.label === 'GK'),
           )
-            continue;
-          seen.add(p.id);
-          const old = assigned.get(p.id);
-          if (old === undefined || place(old, seen)) {
-            assigned.set(p.id, i);
-            return true;
-          }
+        )
+          continue;
+        seen.add(p.id);
+        const old = assigned.get(p.id);
+        if (old === undefined || place(old, seen)) {
+          assigned.set(p.id, i);
+          return true;
         }
-        return false;
       }
-      return slots.every((_, i) => place(i, new Set()));
-    })
+      return false;
+    }
+    return {
+      id,
+      gaps: slots.filter((_, i) => !place(i, new Set())).map((s) => s.label),
+    };
+  });
+}
+
+export function fillable(players: PlayerRow[]) {
+  return diagnose(players)
+    .filter((f) => !f.gaps.length)
     .map((f) => f.id);
 }

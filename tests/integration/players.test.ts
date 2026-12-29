@@ -1,4 +1,5 @@
 // @vitest-environment node
+import { linkReviewed } from '../../scripts/pitch/link.mts';
 import { PGlite } from '@electric-sql/pglite';
 import { it, expect } from 'vitest';
 import { prepare, stage, register } from '../../scripts/players/store.mts';
@@ -117,6 +118,29 @@ it('reuses IDs, protects history and rolls back a conflicting second club', asyn
     expect(await counts()).toEqual([
       { people: 2, batches: 1, observations: 2 },
     ]);
+    const mapping = {
+      external: 'p_ABC123',
+      player: first.players[0]!.id,
+      club: first.players[0]!.clubId,
+      shirt: 1,
+    };
+    await expect(
+      linkReviewed(
+        db,
+        [mapping, { ...mapping, external: 'p_QWE123' }],
+        source.at,
+      ),
+    ).rejects.toThrow('Conflicting mapping');
+    const links = async () =>
+      (
+        await db.query(
+          "select player_id from external_ids where source_id='pitchapi'",
+        )
+      ).rows;
+    expect(await links()).toEqual([]);
+    await linkReviewed(db, [mapping], source.at);
+    await linkReviewed(db, [mapping], source.at);
+    expect(await links()).toEqual([{ player_id: mapping.player }]);
     const away = person('Q1');
     away.bio!.team = 'Barcelona';
     const conflict = fixture([away], 'BAR');
