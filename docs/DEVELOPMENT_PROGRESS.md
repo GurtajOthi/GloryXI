@@ -53,3 +53,4 @@ Guest reference review complete. Working name changed to GloryXI. Repository and
 
 - Confirmed 8502330 and main CI. Backed up both ignored pilot and database under .private-data/pre-1b. Compared both copies. No refresh.
 - #28 covers five clubs only. Public PitchAPI catalogue returned 77 leagues. The played match list required authentication. Added conservative role suggestions, formation gaps and nullable sample aggregation. 128 tests passed.
+- Authorized key loaded privately. Authenticated sample completed across all five leagues and both seasons. 20 full and 15 additional lineup/stat checks. 150 cached resources after one parser retry. Last observed quota 14,849/15,000. Replay via `pnpm pitch --positions --dry-run` offline. No permissions inferred. Working PR #29. 131 tests passed.
