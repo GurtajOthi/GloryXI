@@ -1,10 +1,8 @@
-# Session handoff · Section 4C.1
+# Session handoff · Section 4C.1B
 
-Branch feature/current-player-pilot from 11d209b. [PR #27](https://github.com/GurtajOthi/GloryXI/pull/27) tracks checks and the merge. Code checkpoint 5c53727. Remote PerfectXI redirects to GloryXI. Keep #18 and #26 open for remaining coverage. Confirm git status, origin/main and main CI on resume.
+[PR #29](https://github.com/GurtajOthi/GloryXI/pull/29) from feature/free-data-validation, base 8502330, code checkpoint 745e646. Check main CI and git status. Keep #28, #26 and #18 open. Read [coverage](PITCH_VALIDATION.md), [updated roles](PLAYER_PILOT.md), [permissions](DATA_LICENSING.md) and [GXR](GXR_PROPOSAL.md).
 
-Read [pilot results and recovery](PLAYER_PILOT.md) first. ARS, BAR, UDI, BVB and LMS staged privately. No other clubs attempted. Run `pnpm players --validate` then `pnpm players --pilot` offline to restore the explorer. Keep .private-data/pilot and .private-data/club-db private. Do not refresh the reviewed checkpoint casually. No API-Football credential found, quota unknown, no authenticated calls.
-
-Partial data only. 137 identities, 133 accepted listings, 86 role checks. Review 51 held records and 13 additional official listings. Verify transfers and usage rights before publication. No photos or game integration. Do not expand to 4C.2 without separate authorization.
+The original pilot and club-db were backed up in ignored .private-data/pre-1b. Keep all ignored checkpoints and .env.local private. No new key needed on this machine. Do not refresh. Run the offline commands in PITCH_VALIDATION.md. Last quota observation 14,844 of 15,000. 137 people, 135 listings, 132 role decisions, five holds and 13 extras outside the sample. 20 identities linked privately. No formal registration feed. Resolve reserve and youth criteria, remaining conflicts, minutes and rights before any proposed expansion. Await explicit authorization. No 4C.2 or 4D work.
 
 ## Run
 

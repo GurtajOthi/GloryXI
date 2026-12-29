@@ -41,3 +41,5 @@ Inspect the [96-club explorer](http://127.0.0.1:3000/dev/clubs) in development. 
 ## Local player review
 
 See [the five-club pilot](docs/PLAYER_PILOT.md) for offline import commands, evidence and coverage limits. The [development explorer](http://127.0.0.1:3000/dev/players) uses ignored local data. No player dataset is bundled.
+
+[Free match-data pilot](docs/PITCH_VALIDATION.md) covers offline replay and limits. See [GXR proposal](docs/GXR_PROPOSAL.md) for future rating research. No production player feed is enabled.

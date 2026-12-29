@@ -46,3 +46,23 @@ Use attributed [Wikipedia revisions](https://foundation.wikimedia.org/wiki/Legal
 No configured authorized API-Football connection found. No authenticated calls. Account quota, current squads and season entitlement remain unknown. [Free plan](https://www.api-football.com/pricing) advertises 100 requests per day with seasonal limits. Use as a conditional backup only after a limited entitlement test and [storage and publication clearance](https://www.api-football.com/terms). A future server-only test can use API_FOOTBALL_KEY in ignored .env.local. No key is read by this importer.
 
 [Football-Data.org](https://www.football-data.org/pricing) advertises squads on a paid tier. [TheSportsDB terms](https://api.thesportsdb.com/docs_terms_of_use.php) limit free use. [OpenFootball players](https://github.com/openfootball/players) does not establish complete current registrations. No evidence that one free source covers all 96 reliably. Keep manual review and seek reusable dated registrations before any rollout.
+
+## 4C.1B follow-up · 29 December 2026 UTC
+
+[Live validation](PITCH_VALIDATION.md) supplements the preserved 28 December squad observation. No membership refresh. All decisions remain private research, including those supported only by profiles. The saved review preserves links and reasons. See [GXR proposal](GXR_PROPOSAL.md).
+
+| Club | Membership before → after | Role before → after | Held now | Formations before → after | Example unmatched slots across layouts |
+| ---- | ------------------------- | ------------------- | -------- | ------------------------- | -------------------------------------- |
+| ARS  | 23 → 23                   | 18 → 23             | 0        | 4 → 5                     | LM RM LWB RWB CF                       |
+| BAR  | 25 → 25                   | 18 → 25             | 2        | 0 → 6                     | LM RM LWB RWB                          |
+| UDI  | 28 → 28                   | 19 → 28             | 0        | 0 → 1                     | RW CDM LM RM CF                        |
+| BVB  | 30 → 30                   | 18 → 29             | 1        | 0 → 5                     | LM RM RWB CF                           |
+| LMS  | 27 → 29                   | 13 → 27             | 2        | 0 → 0                     | ST CAM                                 |
+
+137 identities, 135 accepted listings and 132 reviewed roles. Resolved 46 holds. Reconciled two birth dates using additional profiles. No formal registrations inferred. The diagnostic reports unmatched slots in one maximum matching. Other allocations may expose different gaps. Never broaden CF into ST merely to fill a layout.
+
+Six recent domestic lineups per pilot. Only confirmed starts count. Require at least three distinct dates in 90 days relative to latest sampled match, each with 45+ observed basic minutes. This generated 35 recurring-role suggestions across five teams, including already known roles. These are review hints. Match grid slots differ from bench categories. Keep double pivots, mixed sides and ambiguous wingbacks for manual interpretation. Profile evidence can independently establish precise roles. Distinguish reviewed eligibility from an official designation. No minutes at a position inferred from the total minutes played.
+
+- Barcelona's [two development players](https://www.fcbarcelona.com/en/news/4570894/202627-first-team-jersey-numbers-confirmed) remain held pending a reserve-team eligibility rule. Dortmund has one conflicting forward and wide role. Le Mans has two unsettled midfield versus defence or attack classifications.
+- All ten additional Arsenal listings appear in the [Under-21 registration section](https://www.premierleague.com/en/news/4706139/consulta-todos-los-planteles-de-la-premier-league-202627/). One appeared in four samples, including a start. Under-21 eligibility does not prove permanent senior membership.
+- Dortmund evidence points to [U19](https://www.bvb.de/de/de/aktuelles/news/news.html/2026/10/25/BVB-verlaengert-langfristig-mit-Miguel-Adje.html), [U23 loan](https://www.bvb.de/de/en/news/news-overview/news.html/2026/7/7/U23-Signs-Takato-Yamamoto-on-Loan.html) and an [earlier U23 contract](https://www.bvb.de/de/de/aktuelles/news/news.html/2025/6/18/Vertragsverlaengerung-und-drei-Neuzugaenge-fuer-die-U23.html). Confirm current senior inclusion separately. No additions from the 13.
