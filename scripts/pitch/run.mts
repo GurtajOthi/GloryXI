@@ -1,13 +1,7 @@
 import { statLine, statRows, lineup } from './measure.mts';
 import { completed } from './fixtures.mts';
 import { client, folder, id, list, record, save } from './client.mts';
-const targets = [
-  ['ARS', 'l_4WFCIZ', 't_1gkhxH'],
-  ['BAR', 'l_0ErfuF', 't_32jSEF'],
-  ['UDI', 'l_0ALvwF', 't_2ur07g'],
-  ['BVB', 'l_1Isor4', 't_386iz1'],
-  ['LMS', 'l_3FJFUl', 't_0GDAiO'],
-] as const;
+import { targets } from './targets.mts';
 const get = client(Number(process.env.PITCH_BUDGET ?? 0));
 const index: { club: string; league: string; season: string; match: string }[] =
   [];
