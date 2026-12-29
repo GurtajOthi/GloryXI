@@ -69,3 +69,12 @@ it('reads inner keys and preserves unknowns', () => {
   expect(() => statRows({ players: [row, row] }, [row.team_id])).toThrow();
   expect(() => statRows({ players: [row] }, [])).toThrow();
 });
+
+it('limits starter grid interpretation to reviewed formation slots', async () => {
+  const { gridRole } = await import('../../scripts/pitch/measure.mts');
+  expect(gridRole('4-3-3', 32)).toBe('RB');
+  expect(gridRole('3-1-4-2', 72)).toBe('RM');
+  expect(gridRole('3-5-2', 71)).toBeNull();
+  expect(gridRole('4-2-3-1', 1)).toBeNull();
+  expect(gridRole('4-2-3-1', 64)).toBeNull();
+});

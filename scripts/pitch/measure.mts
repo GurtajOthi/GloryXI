@@ -65,3 +65,39 @@ export function statRows(data: RecordData, teams: string[]) {
   }
   return rows;
 }
+
+// Observed starter grid only. Never call for substitutes or publish directly.
+export function gridRole(
+  shape: string,
+  slot: unknown,
+): import('../../src/engine/formations.ts').Position | null {
+  if (slot === 11) return 'GK';
+  if (shape === '4-3-3' || shape === '4-2-3-1' || shape === '4-1-2-3') {
+    if (slot === 32) return 'RB';
+    if (slot === 38) return 'LB';
+    if (slot === 34 || slot === 36) return 'CB';
+    if (slot === 103) return 'RW';
+    if (slot === 107) return 'LW';
+    if (shape === '4-2-3-1' && slot === 85) return 'CAM';
+  }
+  if (
+    shape === '3-5-2' ||
+    shape === '3-5-1-1' ||
+    shape === '3-1-4-2' ||
+    shape === '3-4-3' ||
+    shape === '3-4-2-1'
+  ) {
+    if (slot === 33 || slot === 35 || slot === 37) return 'CB';
+    if (shape === '3-1-4-2') {
+      if (slot === 72) return 'RM';
+      if (slot === 78) return 'LM';
+      if (slot === 74 || slot === 76) return 'CM';
+    }
+    if (
+      (shape === '3-5-2' || shape === '3-5-1-1') &&
+      (slot === 73 || slot === 75 || slot === 77)
+    )
+      return 'CM';
+  }
+  return null;
+}
