@@ -48,3 +48,8 @@ Guest reference review complete. Working name changed to GloryXI. Repository and
 - Reviewed five live official lists and 135 Wikidata links. 137 rows, 135 identities, 131 listing checks, 85 matched roles at first pass. Repeated pilot import and isolated ARS and SERIEA dry runs passed. No game publication.
 - Two independently keyed profiles now have birth evidence. Repeated imports confirmed 137 current observations, 137 canonical IDs, 133 membership checks and 86 position-qualified candidates. No dated registrations. Five current batches and two retained revisions. Chrome screenshots checked across nine widths. 126 Vitest tests passed. Two concurrent browser tests timed out, serial rerun pending.
 - Final local verification at 5c53727 passed frozen install, type checks, lint, format, 126 Vitest tests, build and production isolation. Serial Chrome rerun passed all 24 tests with one worker and a 90s timeout. Production served / with 200 and both development explorers with 404. Local evidence report checked for five groups and 137 rows. [PR #27](https://github.com/GurtajOthi/GloryXI/pull/27) tracks the merge. See [remaining review](PLAYER_PILOT.md). Do not expand.
+
+## Section 4C.1B · 29 December 2026 UTC
+
+- Confirmed 8502330 and main CI. Backed up both ignored pilot and database under .private-data/pre-1b. Compared both copies. No refresh.
+- #28 covers five clubs only. Public PitchAPI catalogue returned 77 leagues. The played match list required authentication. Added conservative role suggestions, formation gaps and nullable sample aggregation. 128 tests passed.
