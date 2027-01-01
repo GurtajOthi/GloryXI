@@ -32,3 +32,7 @@ Stage privately, validate, mark verified, then set published_at in a single tran
 ## Performance evidence
 
 [Migration 005](../db/migrations/005_performance.sql) applies in the isolated private performance PGlite store. A content digest pins source timestamps, reviewed roster, normalized lines and calculation revision. Composite foreign keys bind lines to player-competition seasons. One line per person and provider identity per fixture. Preserve local text IDs and match-time club. Transactional inserts, duplicate constraints and update/delete triggers protect prior revisions. SQL commits precede atomic file export. See [recovery](PERFORMANCE.md).
+
+## Domestic season · 4D.2
+
+[Season replay](SEASON_PERFORMANCE.md) uses a separate PGlite store, migration 005 plus idempotent 006 indexes and bounded inserts in one transaction. Match evidence retains provider, club, player, competition, date, role and flags. Join the immutable roster pin for membership. Digest inputs include batch hashes, rows, version, cutoff and competition summaries. The development route reads individual projections only.

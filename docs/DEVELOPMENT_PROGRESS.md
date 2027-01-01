@@ -88,3 +88,7 @@ Batch D · deu-1 · eee6cdb9de · 514 observations, 462 supported memberships, 3
 Batch E · fra-1 · 97f53ecca7 · 481 observations, 435 supported memberships, 362 local role matches, 119 excluded or pending. Private only.
 
 Local verification · frozen install, types, lint, formatting, 141 Vitest and 24 Playwright tests passed. Production build and isolation passed. Both dev routes returned 404 in production.
+
+## Domestic season · 4D.2
+
+[4D.2 runbook](SEASON_PERFORMANCE.md) covers all five private batches. Restored the pre-overlay revision and reproduced the final head offline. Local checks passed including 155 tests and 28 browser cases. Keep #19, #34 and #36 open for evidence and permission follow-up.

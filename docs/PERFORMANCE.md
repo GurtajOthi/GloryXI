@@ -53,3 +53,7 @@ Count a confirmed starter or documented entry once. Exclude 440 unused listings.
 Allow five endpoints per match plus schedules and retries. For the 764-fixture cutoff 3,820 reads cold, 1,617 additional across the 539 remaining fixtures with cached sheets and events. Verify actual cache keys first. A complete 1,752-match previous season needs 8,760 cold. Both workloads fit nominal free quota before retries but schedule across days and preserve reserve. Weekly 48-match round about 240 reads, daily five schedule checks plus five per new match. Transfers primarily require mapping review, plus missing prior fixtures at five apiece. A hypothetical 189 European games add 945 requests in a separate competition.
 
 At observed payload mix approximately 0.11 GiB for 764 matches and 0.26 GiB for 1,752 at five reads per game. A 31-player average per match at observed snapshot density suggests about 105 MiB and 240 MiB of normalized archives before indexes, backups and corrections. Network mix, storage compression and hosting costs vary. Local provider, database and hosting expenditure zero. No production hosting, bandwidth or licence quote. No external requests during gameplay.
+
+## Domestic season · 4D.2
+
+Use the [season runbook](SEASON_PERFORMANCE.md) for all five leagues. Open /dev/players and select Season stats, then inspect one player and pin to compare with another. Compare like scopes and complete fields only. The pilot remains available independently.

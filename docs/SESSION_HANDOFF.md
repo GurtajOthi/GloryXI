@@ -1,3 +1,7 @@
+# Active handoff · Section 4D.2
+
+All five leagues processed. Start with `pnpm season --validate` and [recovery instructions](SEASON_PERFORMANCE.md). Active 616eb42b00113ac7e9ac351abbaa00d303ec1d1f3888dd7814604be118e21dbe. Rollback tested to 715ad29f75e72744a8e7c70ad51424dad2871b74503640d518dbf1ece4886b4b and back. All 3,820 match resources present. Zero additional requests needed for this window. Remaining 988 fixtures were unplayed. Preserve private links and reports. Review 119 unmatched IDs, 17 clocks and shot discrepancies before extending evidence. No publication or 4D.3 authorized. Earlier acquisition notes below are historical.
+
 # 4D.2 · current domestic season · #36
 
 feature/season-performance from c0727d8. Frozen 07:00 UTC January 1. Live played and upcoming recheck matched 764 completed fixtures. Preserved roster and pilot under .private-data/season. Review batches.log and access.ndjson. Run pnpm season:fetch offline, then PITCH_BUDGET=140 pnpm season:fetch eng-1 (or esp-1, ita-1, deu-1, fra-1) for remaining resources, one command at a time. No prior season reads.
