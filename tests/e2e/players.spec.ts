@@ -97,3 +97,21 @@ test('filters exposure and compares two privately loaded profiles', async ({
       .evaluate((el) => el.scrollWidth <= el.clientWidth),
   ).toBe(true);
 });
+test('isolates prior evidence and appearance windows on narrow screens', async ({
+  page,
+}) => {
+  await page.goto('/dev/players');
+  const filter = page.getByLabel('Evidence filter');
+  if (!(await filter.locator('option[value=historical]').count())) return;
+  await filter.selectOption('historical');
+  await page.locator('.person').first().click();
+  const d = page.getByRole('dialog');
+  for (const name of ['2025/26', 'Seasons', 'Recent form']) {
+    await d.getByRole('button', { name, exact: true }).click();
+    expect(await d.evaluate((el) => el.scrollWidth <= el.clientWidth)).toBe(
+      true,
+    );
+  }
+  await d.getByLabel('Performance period').selectOption('last3');
+  expect(await d.locator('.recentLog time').count()).toBeLessThanOrEqual(3);
+});

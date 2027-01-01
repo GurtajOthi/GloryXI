@@ -126,3 +126,44 @@ it('separates unused, dismissed, late-entry and resumed-match clocks', () => {
     ).per90,
   ).toBeNull();
 });
+it('retains a relegated club with no linked players and rejects double counting', async () => {
+  const db = new PGlite();
+  try {
+    const held = {
+      ...game({}),
+      id: null,
+      pid: 'p_prior',
+      match: 'm_prior',
+      club: 'c107',
+      season: '2025/2026',
+    };
+    const data = {
+      pin: 'test',
+      version: 'prior',
+      rows: [],
+      sums: [],
+      held: [held],
+    };
+    await stage(db, data, true);
+    expect(
+      (await db.query('select * from historical_observation')).rows,
+    ).toHaveLength(0);
+    expect(await stage(db, data)).toEqual(await stage(db, data));
+    await expect(stage(db, { ...data, held: [held, held] })).rejects.toThrow();
+    await expect(
+      db.exec("update historical_observation set club='bad'"),
+    ).rejects.toThrow();
+    expect(
+      (await db.query('select * from historical_observation')).rows,
+    ).toHaveLength(1);
+    const row = { ...held, id: 'verified' };
+    await expect(
+      stage(db, { ...data, rows: [row], sums: [row] }),
+    ).rejects.toThrow('Unlinked evidence mismatch');
+    expect(
+      (await db.query('select * from performance_match')).rows,
+    ).toHaveLength(0);
+  } finally {
+    await db.close();
+  }
+}, 15000);

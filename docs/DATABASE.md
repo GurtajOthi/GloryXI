@@ -36,3 +36,7 @@ Stage privately, validate, mark verified, then set published_at in a single tran
 ## Domestic season · 4D.2
 
 [Season replay](SEASON_PERFORMANCE.md) uses a separate PGlite store, migration 005 plus idempotent 006 indexes and bounded inserts in one transaction. Match evidence retains provider, club, player, competition, date, role and flags. Join the immutable roster pin for membership. Digest inputs include batch hashes, rows, version, cutoff and competition summaries. The development route reads individual projections only.
+
+## 4D.3 · [Historical domestic evidence](HISTORICAL_PERFORMANCE.md)
+
+A second PGlite store keeps previous history independently recoverable. Migration 007 indexes player and competition dates. Migration 008 keeps unmatched observations by provider and match without a canonical player key. The linked and held partitions are inserted together and must be disjoint. Use the immutable pair of digests to join histories by permanent player ID.

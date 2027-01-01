@@ -109,6 +109,7 @@ export default function Explorer({
   profiles: initial = {},
   index = {},
   revision,
+  previous,
 }: {
   reports: SquadReport[];
   profiles?: Record<string, Game[]>;
@@ -117,7 +118,9 @@ export default function Explorer({
     { apps: number; minutes: number | null; complete: boolean }
   >;
   revision?: string;
+  previous?: { key: string; ids: string[] };
 }) {
+  const historic = new Set(previous?.ids);
   const [profiles, setProfiles] = useState(initial);
   const [failure, fail] = useState('');
   const [pinned, pin] = useState<PlayerRow>();
@@ -128,16 +131,21 @@ export default function Explorer({
     compare(false);
     fail('');
     modal.current?.showModal();
-    if (!index[p.id] || profiles[p.id]) return;
+    if ((!index[p.id] && !historic.has(p.id)) || profiles[p.id]) return;
     try {
-      const res = await fetch(
-        '/dev/players/stats?revision=' +
-          revision +
-          '&player=' +
-          encodeURIComponent(p.id),
-      );
-      if (!res.ok) throw Error();
-      const data = await res.json();
+      async function read(key: string, season: string): Promise<Game[]> {
+        const res = await fetch(
+          '/dev/players/stats?' +
+            new URLSearchParams({ revision: key, player: p.id, season }),
+        );
+        if (!res.ok) throw Error();
+        return res.json();
+      }
+      const [now, old] = await Promise.all([
+        index[p.id] && revision ? read(revision, 'current') : [],
+        previous && historic.has(p.id) ? read(previous.key, 'prior') : [],
+      ]);
+      const data = [...now, ...old];
       setProfiles((current) => ({ ...current, [p.id]: data }));
     } catch {
       fail(p.id);
@@ -183,14 +191,16 @@ export default function Explorer({
     })
     .filter((p) => {
       switch (quality) {
+        case 'historical':
+          return historic.has(p.id);
         case 'stats':
-          return !!index[p.id] || !!profiles[p.id];
+          return !!index[p.id] || !!initial[p.id];
         case 'complete':
           return index[p.id]?.complete;
         case 'partial':
           return index[p.id] && !index[p.id]?.complete;
         case 'absent':
-          return !index[p.id] && !profiles[p.id];
+          return !index[p.id] && !initial[p.id];
         case 'multi':
           return p.ready && p.secondary.length > 0;
         case 'pending':
@@ -408,7 +418,7 @@ export default function Explorer({
                   }}
                 >
                   Season stats ·{' '}
-                  {players.filter((p) => index[p.id] || profiles[p.id]).length}
+                  {players.filter((p) => index[p.id] || initial[p.id]).length}
                 </button>
               )}
               <select
@@ -420,6 +430,9 @@ export default function Explorer({
                 }}
               >
                 <option value="">All records</option>
+                {previous && (
+                  <option value="historical">2025/26 evidence</option>
+                )}
                 <option value="stats">Season stats</option>
                 <option value="complete">Core checks passed</option>
                 <option value="partial">Partial or flagged</option>
@@ -610,7 +623,7 @@ export default function Explorer({
                               (c) => c.id === findClub(player.clubId)?.leagueId,
                             )?.name
                           }{' '}
-                          · 26/27
+                          · Current club
                         </b>
                         <h2 id="person" className="display">
                           {player.name}
@@ -635,7 +648,7 @@ export default function Explorer({
                 <p>
                   {failure === player.id
                     ? 'Could not load this revision. Refresh and retry.'
-                    : index[player.id]
+                    : index[player.id] || historic.has(player.id)
                       ? 'Loading match history…'
                       : player.providerLinked
                         ? 'No confirmed appearance in this snapshot.'

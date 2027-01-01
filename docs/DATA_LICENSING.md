@@ -31,3 +31,7 @@ Underlying competition, player, name, database, image and trademark rights are e
 ## Domestic season · 4D.2
 
 Keep matches, overlays, screenshots and report archives in private storage. Provider access alone does not resolve upstream rights, retention, attribution, public display or commercial reuse of derived metrics. No production clearance granted.
+
+## 4D.3 · [Historical domestic evidence](HISTORICAL_PERFORMANCE.md)
+
+Private retention for this research workspace does not establish permanent archival rights. Keep historical storage, internal processing, derived ratings, attribution, redistribution, public display and commercial game clearance as separate decisions. No new permission obtained.

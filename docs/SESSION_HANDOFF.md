@@ -1,3 +1,11 @@
+# Active handoff · 4D.3 · #38
+
+All five historical leagues complete. Start with `pnpm prior --validate` and `pnpm season --validate`. No further requests required. Final private history 501ce42273a9587212b81c39c39f2a9dd2ef925136105f63d0dfc2c9fe3aa80d. Tested rollback to 5dc8409a6a3a29647dc961348acd5842989fe4e92342c40a5a8d83eac7f63095 and replay. Preserve .private-data/prior including aliases.json, original caches, roster and current revision. [Report and replay](HISTORICAL_PERFORMANCE.md). Last quota 2,536. Resolve unmatched identities only with new evidence. Issues #19, #34, #36 and #38 remain open. No publication, scoring or 4E authorized. Earlier batch entries below are historical.
+
+# 4D.3 · feature/historical-form · #38
+
+Current revision verified against ccc9aca and copied alongside the reviewed roster under .private-data/prior. All five previous schedules agree with the club catalogue and ordered pairs. 140 match resources cached, 8,620 initially missing. Check fetch.log and access.ndjson before resuming. Run pnpm prior:fetch offline, then PITCH_BUDGET=150 pnpm prior:fetch eng-1 for outstanding items in one league at a time. No parallel jobs. Stop on quota or invalid cache warnings. Pending identity links, replay, form, UI and validation.
+
 # Active handoff · Section 4D.2
 
 All five leagues processed. Start with `pnpm season --validate` and [recovery instructions](SEASON_PERFORMANCE.md). Active 616eb42b00113ac7e9ac351abbaa00d303ec1d1f3888dd7814604be118e21dbe. Rollback tested to 715ad29f75e72744a8e7c70ad51424dad2871b74503640d518dbf1ece4886b4b and back. All 3,820 match resources present. Zero additional requests needed for this window. Remaining 988 fixtures were unplayed. Preserve private links and reports. Review 119 unmatched IDs, 17 clocks and shot discrepancies before extending evidence. No publication or 4D.3 authorized. Earlier acquisition notes below are historical.
@@ -92,3 +100,25 @@ Private performance snapshot b6c733a28dfa, 253 fixtures including prior-season e
 ### F/G · all five leagues
 
 Offline checkpoint 715ad29f75e7. 23,541 linked appearances and 383 held observations. Verified dry run and profile replay. Use pnpm season --validate. All 28 local browser tests passed. Preserve the separate earlier pilot and season stores.
+
+4D.3 eng-1 · 380 finals, 1900 resources, 11492 appearances, 9331 linked, 11438 advanced lines, 3697 unused and 37 shot holds. Private batch 0fd2e86769d6. Last quota 9273. Resume with pnpm prior:fetch, then pnpm prior:batch for fully cached leagues.
+
+4D.3 eng-1 · 380 finals, 1900 resources, 11492 appearances, 9379 linked, 11438 advanced lines, 3697 unused and 37 shot holds. Private batch 33dc5abca701. Last quota 8175. Resume with pnpm prior:fetch, then pnpm prior:batch for fully cached leagues.
+
+4D.3 eng-1 · 380 finals, 1900 resources, 11492 appearances, 9433 linked, 11438 advanced lines, 3697 unused and 37 shot holds. Private batch 3207fe1cd3e5. Last quota 7637. Resume with pnpm prior:fetch, then pnpm prior:batch for fully cached leagues.
+
+4D.3 esp-1 · 380 finals, 1900 resources, 11952 appearances, 8859 linked, 11915 advanced lines, 4989 unused and 24 shot holds. Private batch 997c559972c8. Last quota 7405. Resume with pnpm prior:fetch, then pnpm prior:batch for fully cached leagues.
+
+4D.3 ita-1 · 380 finals, 1900 resources, 11928 appearances, 8917 linked, 11886 advanced lines, 5844 unused and 23 shot holds. Private batch 15cae35289c0. Last quota 5514. Resume with pnpm prior:fetch, then pnpm prior:batch for fully cached leagues.
+
+4D.3 ita-1 · 380 finals, 1900 resources, 11928 appearances, 8938 linked, 11886 advanced lines, 5844 unused and 23 shot holds. Private batch cd851d6c9574. Last quota 5236. Resume with pnpm prior:fetch, then pnpm prior:batch for fully cached leagues.
+
+4D.3 deu-1 · 306 finals, 1530 resources, 9555 appearances, 7014 linked, 9498 advanced lines, 2663 unused and 21 shot holds. Private batch a5181befe06c. Last quota 3987. Resume with pnpm prior:fetch, then pnpm prior:batch for fully cached leagues.
+
+4D.3 deu-1 · 306 finals, 1530 resources, 9555 appearances, 7084 linked, 9498 advanced lines, 2663 unused and 21 shot holds. Private batch a6c4f30ea158. Last quota 3843. Resume with pnpm prior:fetch, then pnpm prior:batch for fully cached leagues.
+
+4D.3 fra-1 · 306 finals, 1530 resources, 9409 appearances, 6602 linked, 9356 advanced lines, 2796 unused and 31 shot holds. Private batch 32fc565c380c. Last quota 2536. Resume with pnpm prior:fetch, then pnpm prior:batch for fully cached leagues.
+
+4D.3 fra-1 · 306 finals, 1530 resources, 9409 appearances, 6616 linked, 9356 advanced lines, 2796 unused and 31 shot holds. Private batch 673f5999c3c7. Last quota 2536. Resume with pnpm prior:fetch, then pnpm prior:batch for fully cached leagues.
+
+4D.3 fra-1 · 306 finals, 1530 resources, 9409 appearances, 6616 linked, 9334 advanced lines, 2796 unused and 31 shot holds. Private batch 7dba9f75b7eb. Last quota 2536. Resume with pnpm prior:fetch, then pnpm prior:batch for fully cached leagues.

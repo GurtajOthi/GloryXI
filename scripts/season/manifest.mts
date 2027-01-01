@@ -49,11 +49,11 @@ export function fixtures(i: number, updated = false) {
   const all = list(d.matches);
   return all.filter((m) => completed(m, season, updated ? Date.now() : cutoff));
 }
-export function inspect(path: string) {
-  const f = locate(path);
+export function inspect(path: string, dir?: string) {
+  const f = locate(path, dir);
   if (!f) return { path, status: 'missing' };
   try {
-    const { at, data } = load(path);
+    const { at, data } = load(path, dir);
     const [, , match, ...parts] = path.split('/');
     const key = parts.join('/');
     if (key !== 'players' && data.match_id !== match) throw Error();
@@ -80,12 +80,12 @@ export function paths(i: number, updated = false) {
     ),
   ];
 }
-export async function batch(paths: string[], budget: number) {
-  mkdirSync(root + '/cache', { recursive: true, mode: 0o700 });
+export async function batch(paths: string[], budget: number, workspace = root) {
+  mkdirSync(workspace + '/cache', { recursive: true, mode: 0o700 });
   let attempts = 0,
     stop = false,
     next = 0;
-  const get = client(budget, root + '/cache', async (input, init) => {
+  const get = client(budget, workspace + '/cache', async (input, init) => {
     const at = Math.max(next, Date.now());
     next = at + 140;
     await sleep(at - Date.now());
@@ -93,10 +93,14 @@ export async function batch(paths: string[], budget: number) {
     attempts++;
     const response = await fetch(input, init);
     const left = Number(response.headers.get('x-quota-remaining'));
-    if (left < 2500 || response.headers.get('x-quota-limit') !== '15000')
+    if (
+      !Number.isInteger(left) ||
+      left < 2500 ||
+      response.headers.get('x-quota-limit') !== '15000'
+    )
       stop = true;
     appendFileSync(
-      root + '/access.ndjson',
+      workspace + '/access.ndjson',
       JSON.stringify({
         at: new Date(),
         path: String(input).split('/v1')[1],
@@ -115,7 +119,7 @@ export async function batch(paths: string[], budget: number) {
           await get(p);
         } catch {
           appendFileSync(
-            root + '/failures.ndjson',
+            workspace + '/failures.ndjson',
             JSON.stringify({ at: new Date(), path: p }) + '\n',
           );
         }

@@ -10,3 +10,7 @@ Use python3 scripts/performance/report.py to generate the private dictionary.csv
 ## Domestic season · 4D.2
 
 The [expanded audit](SEASON_PERFORMANCE.md) inventories 149 numeric keys observed in the new sample alongside the pilot reference. Use coverage.csv by role and league. Specialist keeper metrics exclude emergency outfield involvement. linkedPenalties counts explicitly attributed penalty events. Absence stays unknown. Corroborated zero applies only to attempts and shots on target. Do not extend it to expected goals, dribbles or tackles. Retain model and fantasy fields only as private evidence, never as ratings.
+
+## 4D.3 · [Historical domestic evidence](HISTORICAL_PERFORMANCE.md)
+
+139 historical numeric keys also appear in the 149 current fields. Current-only keys include physical tracking, line-breaking passes, fantasy assists and errors leading to shots. Key overlap does not establish semantic stability. Compare regulation minutes, counts and matched attempts under shared parsing and domain checks. Advanced values retain model uncertainty. Non-penalty shot pricing and tactical starting slots live in separate diagnostic exports.

@@ -64,3 +64,43 @@ it('keeps earlier spells out of current club totals', () => {
   fireEvent.click(screen.getByRole('button', { name: 'old' }));
   expect(screen.getByText('64')).toBeDefined();
 });
+it('separates historical totals, recent exposure and empty preceding windows', () => {
+  const row = {
+    starter: true,
+    season: '2025/2026',
+    date: '2026-03-14',
+    fixture: 'Test',
+    club: 'c097',
+    match: 'prior',
+    league: 'eng-1',
+    stats: { minutes_played: 78, goals: 1 },
+  };
+  render(
+    <Profile
+      games={[
+        row,
+        {
+          ...row,
+          match: 'now',
+          season: '2026/2027',
+          date: '2026-12-14',
+          club: 'c002',
+          stats: { minutes_played: 68, goals: 0 },
+        },
+      ]}
+      keeper={false}
+      hero="Test"
+      details="Test"
+    />,
+  );
+  fireEvent.click(screen.getByRole('button', { name: '2025/26' }));
+  expect(screen.getByText('78')).toBeDefined();
+  expect(screen.getByText('Burnley FC')).toBeDefined();
+  fireEvent.click(screen.getByText('Seasons'));
+  expect(screen.getByText(/68′ timed/)).toBeDefined();
+  fireEvent.click(screen.getByText('Recent form'));
+  fireEvent.change(screen.getByLabelText('Performance period'), {
+    target: { value: 'preceding' },
+  });
+  expect(screen.getByText(/No linked appearances/)).toBeDefined();
+});

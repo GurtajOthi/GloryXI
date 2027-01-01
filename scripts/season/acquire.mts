@@ -38,7 +38,7 @@ if (league === 'schedules') {
   for (const [i, l] of leagues.entries()) {
     if (league && league !== l) continue;
     const items = paths(i, process.argv.includes('--updated'));
-    const rows = items.map(inspect),
+    const rows = items.map((path) => inspect(path)),
       missing = rows.filter((r) => r.status === 'missing');
     console.log(
       l,
@@ -55,6 +55,9 @@ if (league === 'schedules') {
         missing.map((r) => r.path),
         budget,
       );
-    await save(root + '/' + l + '-manifest.json', items.map(inspect));
+    await save(
+      root + '/' + l + '-manifest.json',
+      items.map((path) => inspect(path)),
+    );
   }
 }

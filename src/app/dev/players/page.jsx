@@ -21,7 +21,29 @@ export default async function Page() {
     const { index } = JSON.parse(
       await readFile(root + key + '/revision.json', 'utf8'),
     );
-    return <Explorer reports={reports} index={index} revision={key} />;
+    let previous;
+    try {
+      const prior = '.private-data/prior/';
+      const { key: history } = JSON.parse(
+        await readFile(prior + 'head.json', 'utf8'),
+      );
+      if (!/^[a-f0-9]{64}$/.test(history)) throw Error('Invalid history');
+      const revision = JSON.parse(
+        await readFile(prior + history + '/revision.json', 'utf8'),
+      );
+      if (revision.baseline === key)
+        previous = { key: history, ids: Object.keys(revision.index) };
+    } catch (error) {
+      if (error.code !== 'ENOENT') throw error;
+    }
+    return (
+      <Explorer
+        reports={reports}
+        index={index}
+        revision={key}
+        previous={previous}
+      />
+    );
   } catch (error) {
     if (error.code !== 'ENOENT') throw error;
   }

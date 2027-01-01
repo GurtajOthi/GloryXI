@@ -1,3 +1,6 @@
+import { selectWindow, type WindowKey } from './form';
+import { WindowPicker, matchClub } from './Trend';
+import { competitions } from '@/data/clubs/leagues';
 import { useState } from 'react';
 import type { PlayerRow } from './model';
 import { summarize, ratios, type Game } from './performance';
@@ -6,8 +9,8 @@ import { ClubJersey } from '../clubs/Art';
 export function Comparison({
   a,
   b,
-  first,
-  second,
+  first: left,
+  second: right,
   back,
 }: {
   a: PlayerRow;
@@ -17,6 +20,12 @@ export function Comparison({
   back: () => void;
 }) {
   const [rate, toggle] = useState(false);
+  const [period, setPeriod] = useState<WindowKey>('current');
+  const [clubs, changeClubs] = useState(['', '']);
+  const scopes = [left, right].map((g) => selectWindow(g, period));
+  const [first = [], second = []] = scopes.map((games, i) =>
+    games.filter((g) => !clubs[i] || clubs[i] === g.club),
+  );
   const both = a.primary === 'GK' && b.primary === 'GK';
   const mixed = (a.primary === 'GK') !== (b.primary === 'GK');
   const metrics: Record<string, string> = {
@@ -31,6 +40,12 @@ export function Comparison({
           }
         : {
             goals: 'Goals',
+            expected_goals: 'xG',
+            expected_assists: 'xA',
+            conversion: 'Conversion',
+            takeOns: 'Take-ons',
+            ground: 'Ground duels',
+            defensive_actions: 'Defensive actions',
             assists: 'Assists',
             total_shots: 'Shots',
             interceptions: 'Interceptions',
@@ -50,7 +65,7 @@ export function Comparison({
         Player comparison
       </h2>
       <div className="duoTop">
-        {[a, b].map((p) => {
+        {[a, b].map((p, i) => {
           const club = findClub(p.clubId)!;
           return (
             <div key={p.id}>
@@ -63,14 +78,41 @@ export function Comparison({
               />
               <strong className="display">{p.name}</strong>
               <span>
-                {club.name} · {p.primary ?? 'Role pending'}
+                {club.name} ·{' '}
+                {competitions.find((c) => c.id === club.leagueId)?.name} ·{' '}
+                {p.primary ?? 'Role pending'}
               </span>
+              <select
+                aria-label={p.name + ' match club'}
+                className="period"
+                value={clubs[i]}
+                onChange={(e) =>
+                  changeClubs(
+                    clubs.map((v, j) => (i === j ? e.target.value : v)),
+                  )
+                }
+              >
+                <option value="">
+                  {scopes[i]?.length ? 'All spells' : 'No evidence'}
+                </option>
+                {[...new Set(scopes[i]?.map((g) => g.club))].map((id) => (
+                  <option key={id} value={id}>
+                    {matchClub(id)}
+                  </option>
+                ))}
+              </select>
             </div>
           );
         })}
       </div>
       <div className="statSwitch">
-        <b>Domestic · 26/27</b>
+        <WindowPicker
+          value={period}
+          change={(k) => {
+            setPeriod(k);
+            changeClubs(['', '']);
+          }}
+        />
         {['Totals', 'Per 90'].map((k, i) => (
           <button
             key={k}
@@ -104,6 +146,9 @@ export function Comparison({
                     (pct ? '%' : '')}
                 <small>
                   {m.count}/{games.length} games
+                  {m.opportunities != null
+                    ? ' · ' + m.opportunities + ' opp.'
+                    : ''}
                 </small>
               </div>
             );
@@ -118,8 +163,9 @@ export function Comparison({
         },
       )}
       <p>
-        All supported domestic spells. Incomplete metrics and undefined rates
-        are hidden. {mixed ? 'Different roles · shared metrics only. ' : ''}
+        Current shirts and roles · domestic matches in the selected period.
+        Incomplete metrics and undefined rates are hidden.{' '}
+        {mixed ? 'Different roles · shared metrics only. ' : ''}
         {[first, second].some(
           (g) => (summarize(g, 'minutes_played').value ?? 0) < 450,
         )

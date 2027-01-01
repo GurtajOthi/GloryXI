@@ -3,8 +3,17 @@ import { PGlite } from '@electric-sql/pglite';
 import { save } from '../pitch/client.mts';
 import { digest, stage } from '../performance/store.mts';
 import { pin, type processLeague, type Line } from './process.mts';
-import { root, leagues, cutoff, load } from './manifest.mts';
+import { root as seasonRoot, leagues, cutoff, load } from './manifest.mts';
 import { calculate } from './rules.mts';
+import {
+  root as previousRoot,
+  season as previousSeason,
+  priorFixtures,
+  cache,
+} from '../prior/plan.mts';
+const previous = process.argv.includes('--previous');
+const root = previous ? previousRoot : seasonRoot;
+const season = previous ? previousSeason : '2026/2027';
 const start = performance.now();
 const read = (f: string) =>
   JSON.parse(readFileSync(root + '/' + f + '.json', 'utf8'));
@@ -20,22 +29,44 @@ if (rollback && !/^[a-f0-9]{64}$/.test(rollback)) throw Error('Bad revision');
 const batches: string[] = rollback
   ? read(rollback + '/revision').batches
   : leagues.map((l) => read(l).key);
+let baseline: string | undefined;
 const rows: Line[] = [];
 const unlinked: Line[] = [];
 for (const [i, b] of batches.entries()) {
   const batch: ReturnType<typeof processLeague> = read('batches/' + b);
+  if (previous) {
+    if (
+      !('baseline' in batch) ||
+      typeof batch.baseline !== 'string' ||
+      (baseline && baseline !== batch.baseline)
+    )
+      throw Error('Mixed current snapshots');
+    baseline = batch.baseline;
+  }
   if (batch.league !== leagues[i] || digest(batch) !== b)
     throw Error('Bad checkpoint');
+  if (
+    previous &&
+    !rollback &&
+    (!('schedule' in batch) || batch.schedule !== digest(priorFixtures(i)))
+  )
+    throw Error('Schedule changed');
+  if (batch.rows.some((r) => r.season !== season || r.league !== batch.league))
+    throw Error('Scope mismatch');
   if (!rollback)
     for (const s of batch.sources)
-      if (digest(load(String(s.path)).data) !== s.hash)
+      if (
+        digest(load(String(s.path), previous ? cache : undefined).data) !==
+        s.hash
+      )
         throw Error('Resource changed ' + s.path);
   for (const r of batch.rows) (r.id ? rows : unlinked).push(r);
 }
 if (
   batches.length !== 5 ||
   new Set(rows.map((r) => r.match + r.id)).size !== rows.length ||
-  new Set(rows.map((r) => r.club)).size !== 96
+  new Set((previous ? rows.concat(unlinked) : rows).map((r) => r.club)).size !==
+    96
 )
   throw Error('Invalid season');
 const selection = rows.filter(
@@ -55,14 +86,15 @@ const byPlayer = Map.groupBy(rows, (r) => r.id!);
 const sums = [];
 for (const [player, games] of byPlayer) {
   for (const [league, lines] of Map.groupBy(games, (g) => g.league))
-    sums.push({ id: player, season: '2026/2027', league, ...calculate(lines) });
+    sums.push({ id: player, season, league, ...calculate(lines) });
 }
 const data = {
   pin,
-  version: 'season-1',
+  version: previous ? 'historical-1' : 'season-1',
   observed: new Date(cutoff).toISOString(),
   batches,
   rows,
+  ...(previous ? { held: unlinked } : {}),
   sums,
 };
 const key = digest(data);
@@ -99,6 +131,8 @@ try {
         readFileSync('db/migrations/006_season_indexes.sql', 'utf8'),
       );
     }
+    if (previous && !validate)
+      await db.exec(readFileSync('db/migrations/007_history.sql', 'utf8'));
     const path = root + '/' + key;
     if (!validate) mkdirSync(path + '/profiles', { recursive: true });
     const index: Record<string, unknown> = {};
@@ -153,7 +187,14 @@ try {
           ),
       };
     }
-    const revision = { key, batches, pin, index, observed: data.observed };
+    const revision = {
+      ...(previous ? { baseline } : {}),
+      key,
+      batches,
+      pin,
+      index,
+      observed: data.observed,
+    };
     if (validate) {
       if (digest(read(key + '/revision')) !== digest(revision))
         throw Error('Revision mismatch');
