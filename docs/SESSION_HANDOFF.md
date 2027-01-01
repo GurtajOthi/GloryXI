@@ -1,3 +1,7 @@
+# 4D.3 · feature/historical-form · #38
+
+Current revision verified against ccc9aca and copied alongside the reviewed roster under .private-data/prior. All five previous schedules agree with the club catalogue and ordered pairs. 140 match resources cached, 8,620 initially missing. Check fetch.log and access.ndjson before resuming. Run pnpm prior:fetch offline, then PITCH_BUDGET=150 pnpm prior:fetch eng-1 for outstanding items in one league at a time. No parallel jobs. Stop on quota or invalid cache warnings. Pending identity links, replay, form, UI and validation.
+
 # Active handoff · Section 4D.2
 
 All five leagues processed. Start with `pnpm season --validate` and [recovery instructions](SEASON_PERFORMANCE.md). Active 616eb42b00113ac7e9ac351abbaa00d303ec1d1f3888dd7814604be118e21dbe. Rollback tested to 715ad29f75e72744a8e7c70ad51424dad2871b74503640d518dbf1ece4886b4b and back. All 3,820 match resources present. Zero additional requests needed for this window. Remaining 988 fixtures were unplayed. Preserve private links and reports. Review 119 unmatched IDs, 17 clocks and shot discrepancies before extending evidence. No publication or 4D.3 authorized. Earlier acquisition notes below are historical.
