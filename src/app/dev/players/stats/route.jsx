@@ -3,7 +3,10 @@ export const dynamic = 'force-dynamic';
 export async function GET(request) {
   const query = new URL(request.url).searchParams;
   const id = query.get('player');
-  const root = '.private-data/season/';
+  const root =
+    query.get('season') === 'prior'
+      ? '.private-data/prior/'
+      : '.private-data/season/';
   if (!id || !/^[-a-zA-Z0-9_]{1,80}$/.test(id))
     return new Response(null, { status: 400 });
   try {

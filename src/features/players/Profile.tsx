@@ -1,6 +1,7 @@
 import { useState, type ReactNode } from 'react';
 import { recent, summarize, ratios, type Game } from './performance';
-import { findClub } from '../../data/clubs/catalogue';
+import { Timeline, Trend, WindowPicker, matchClub } from './Trend';
+import { selectWindow, type WindowKey, observedDay } from './form';
 import './profile.css';
 const sections: Record<string, Record<string, string>> = {
   Overview: {
@@ -70,15 +71,89 @@ const sections: Record<string, Record<string, string>> = {
 };
 const fmt = (n: number | null) =>
   n === null ? '—' : n.toLocaleString('en', { maximumFractionDigits: 2 });
-export function Profile({
-  games: appearances,
-  keeper,
-  hero,
-  details,
-}: {
+export function Profile(props: {
   games: Game[];
   keeper: boolean;
   hero: ReactNode;
+  details: ReactNode;
+}) {
+  const [mode, setMode] = useState<WindowKey | 'compare' | 'form'>(
+    props.games.some((g) => g.season === '2026/2027') ? 'current' : 'prior',
+  );
+  const [period, change] = useState<WindowKey>('last5');
+  const all = props.games;
+  const scope = (key: WindowKey) => selectWindow(all, key, observedDay);
+  const games = scope(
+    mode === 'compare' ? 'current' : mode === 'form' ? period : mode,
+  );
+  return (
+    <section className="statProfile">
+      <div className="statHero">{props.hero}</div>
+      <nav className="seasonTabs" aria-label="Season views">
+        {(['current', 'prior', 'compare', 'form'] as const).map((k, i) => (
+          <button key={k} aria-pressed={mode === k} onClick={() => setMode(k)}>
+            {['2026/27', '2025/26', 'Seasons', 'Recent form'][i]}
+          </button>
+        ))}
+      </nav>
+      {mode === 'compare' ? (
+        <Trend
+          a={scope('prior')}
+          b={scope('current')}
+          labels={['2025/26', '2026/27']}
+          keeper={props.keeper}
+        />
+      ) : (
+        <>
+          {mode === 'form' && (
+            <>
+              <div className="windowBar">
+                <span>Appearances through 1 Jan 2027</span>
+                <WindowPicker value={period} change={change} />
+              </div>
+              {games.length > 0 && (
+                <Timeline games={games} keeper={props.keeper} />
+              )}
+              {period === 'last5' && (
+                <details className="split">
+                  <summary>Compare last five with previous five</summary>
+                  <Trend
+                    a={scope('preceding')}
+                    b={games}
+                    keeper={props.keeper}
+                    labels={['Previous 5', 'Last 5']}
+                  />
+                </details>
+              )}
+            </>
+          )}
+          {games.length ? (
+            <PeriodStats
+              combine={mode === 'form'}
+              key={mode + period}
+              {...props}
+              games={games}
+            />
+          ) : (
+            <p className="periodNote">
+              No linked appearances for this period. Absence or unsupported
+              competition history does not indicate poor form.
+            </p>
+          )}
+        </>
+      )}
+    </section>
+  );
+}
+function PeriodStats({
+  games: appearances,
+  combine,
+  keeper,
+  details,
+}: {
+  combine: boolean;
+  games: Game[];
+  keeper: boolean;
   details: ReactNode;
 }) {
   const [tab, choose] = useState('Overview'),
@@ -86,7 +161,9 @@ export function Profile({
   const clubs = [
     ...new Set(recent(appearances, appearances.length).map((g) => g.club)),
   ];
-  const [selected, select] = useState(clubs[0]);
+  const [selected, select] = useState(
+    combine && clubs.length > 1 ? 'all' : clubs[0],
+  );
   const games = appearances.filter(
     (g) => selected === 'all' || selected === g.club || selected === g.league,
   );
@@ -109,9 +186,11 @@ export function Profile({
         }
       : (sections[tab] ?? {});
   return (
-    <section className="statProfile">
-      <div className="statHero">{hero}</div>
-      {(clubs.length > 1 || findClub(clubs[0] ?? '')) && (
+    <section>
+      {minutes != null && minutes < 450 && (
+        <p className="periodNote">Limited sample · {minutes} minutes</p>
+      )}
+      {clubs.length > 0 && (
         <div className="statSwitch spell">
           <b>Match club</b>
           {[
@@ -123,7 +202,7 @@ export function Profile({
               aria-pressed={id === selected}
               onClick={() => select(id)}
             >
-              {id === 'all' ? 'Combined' : (findClub(id)?.name ?? id)}
+              {id === 'all' ? 'Combined' : matchClub(id)}
             </button>
           ))}
         </div>
