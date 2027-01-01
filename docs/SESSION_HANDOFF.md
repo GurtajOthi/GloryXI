@@ -1,3 +1,7 @@
+# Section 4C.2 · private expansion
+
+Issue #30, feature/modern-squads. Original stores preserved in .private-data/pre-4c2. Work under .private-data/modern only. Five parallel source checkpoints are independent of publication. No 4D work. Reuse cached inputs. Do not publish player records.
+
 # Session handoff · Section 4C.1B
 
 [PR #29](https://github.com/GurtajOthi/GloryXI/pull/29) from feature/free-data-validation, base 8502330, code checkpoint 745e646. Check main CI and git status. Keep #28, #26 and #18 open. Read [coverage](PITCH_VALIDATION.md), [updated roles](PLAYER_PILOT.md), [permissions](DATA_LICENSING.md) and [GXR](GXR_PROPOSAL.md).

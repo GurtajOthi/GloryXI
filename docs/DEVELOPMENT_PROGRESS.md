@@ -56,3 +56,7 @@ Guest reference review complete. Working name changed to GloryXI. Repository and
 - Authorized key loaded privately. Authenticated sample completed across all five leagues and both seasons. 20 full and 15 additional lineup/stat checks. 150 cached resources after one parser retry. Last observed quota 14,849/15,000. Replay via `pnpm pitch --positions --dry-run` offline. No permissions inferred. Working PR #29. 131 tests passed.
 - 630 appearances across 20 complete samples. 20 reviewed mappings linked twice with no duplicates. Synthetic conflicting links rolled back. Additional 15 matches used only for role evidence. Private position decisions moved 46 holds to accepted, leaving five holds. Replayed pilot twice. Desktop and mobile Chrome passed 24 tests.
 - Completed upcoming check, 998 excluded. Final quota header 14,844. 155 cached resources. Code 745e646 passed frozen install, typecheck, lint, Prettier, 132 Vitest tests, build and isolation. 24 Playwright passes on the same UI. Production Chrome returned 200 for home and 404 for both development routes. [PR #29](https://github.com/GurtajOthi/GloryXI/pull/29) tracks merge. No public release or rollout.
+
+## Section 4C.2 · 1 January 2027 UTC
+
+- Verified 414ae01 and green main. Created issue #30 under #18 and compared private backups of the pilot, database and PitchAPI cache. Revisited the five holds and 13 extras. Senior listing plus new competitive evidence qualifies a youth player. A reserve-only listing cannot qualify them alone.
