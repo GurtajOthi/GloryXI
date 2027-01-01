@@ -109,10 +109,13 @@ def forecast(folder,rows):
                 if d<minimum:
                     continue
                 methods = predict(old,now,k,day,priors[role,k])
+                if methods:
+                    exposure=measure(now,k)[1]/SPECS[k][2]
+                    cohorts_for_metric=cohorts+['K band '+('under quarter' if exposure<.25 else 'quarter to one' if exposure<1 else 'one to two' if exposure<2 else 'two plus')]
                 for method,value in methods.items():
                     result = (pid,value-actual,methods['current']-actual)
                     errors[cut,k,'all',method].append(result)
-                    for c in cohorts:
+                    for c in cohorts_for_metric:
                         errors[phase,k,c,method].append(result)
                     if 'fixed' in methods:
                         errors[phase,k,'fixed overlap',method].append(result)

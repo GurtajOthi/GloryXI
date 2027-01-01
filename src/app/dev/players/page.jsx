@@ -36,8 +36,23 @@ export default async function Page() {
     } catch (error) {
       if (error.code !== 'ENOENT') throw error;
     }
+    let normalization;
+    try {
+      const path = '.private-data/normalization/';
+      const head = JSON.parse(await readFile(path + 'head.json', 'utf8'));
+      if (!/^[a-f0-9]{64}$/.test(head.key))
+        throw Error('Invalid normalization');
+      const { pins } = JSON.parse(
+        await readFile(path + head.key + '/manifest.json', 'utf8'),
+      );
+      if (pins.current === key && pins.previous === previous?.key)
+        normalization = head.key;
+    } catch (error) {
+      if (error.code !== 'ENOENT') throw error;
+    }
     return (
       <Explorer
+        normalization={normalization}
         reports={reports}
         index={index}
         revision={key}

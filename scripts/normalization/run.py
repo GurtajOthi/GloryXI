@@ -84,6 +84,9 @@ def run():
         shutil.rmtree(stage)
     else:
         stage.rename(ROOT/key)
+    with (ROOT/'runs.ndjson').open('a') as f:
+        print(json.dumps(dict(revision=key,calculatedUTC=time.strftime('%Y-%m-%dT%H:%M:%SZ',time.gmtime()),
+                              seconds=time.monotonic()-start)),file=f)
     if not args.build_only:
         activate(ROOT,key)
     print('Revision',key,'audit/context, normalize, forecast, total seconds',mid-start,end-mid,done-end,time.monotonic()-start)

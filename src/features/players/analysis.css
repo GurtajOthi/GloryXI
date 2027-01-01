@@ -1,0 +1,117 @@
+.peerLab {
+  margin: 12px 14px;
+  border: 1px solid #354967;
+  border-radius: 14px;
+  background: #101f37;
+  color: #f5f8ff;
+  font-size: 14px;
+  line-height: 1.45;
+  text-align: left;
+  font-variant-numeric: tabular-nums;
+}
+.peerLab summary {
+  padding: 14px;
+  cursor: pointer;
+  font-weight: 800;
+}
+.peerLab summary span {
+  float: right;
+  color: #bdff5a;
+  font-size: 12px;
+}
+.labContent {
+  padding: 0 14px 14px;
+}
+.labPeriod,
+.readings,
+.rankLine,
+.peerLab h4 {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 10px;
+}
+.labPeriod button {
+  flex: 1;
+  background: #223858;
+  color: #f1f5ff;
+  min-height: 44px;
+  border-radius: 8px;
+  cursor: pointer;
+  font-weight: 700;
+}
+.labPeriod button[aria-pressed='true'] {
+  background: #baff41;
+  color: #101f37;
+}
+.peerLab p,
+.peerLab .reading span,
+.peerLab h4 span,
+.peerLab small {
+  color: #bdcce1;
+  font-size: 13px;
+  font-weight: 400;
+}
+.peerLab p {
+  margin: 12px 0;
+}
+.readings > * {
+  flex: 1;
+  min-width: 0;
+  overflow-wrap: anywhere;
+}
+.peerLab h4 {
+  border-top: 1px solid #344761;
+  margin: 12px 0 5px;
+  padding-top: 10px;
+  text-transform: capitalize;
+  font-size: 15px;
+}
+.rankLine {
+  flex-wrap: wrap;
+  gap: 2px;
+}
+.rankLine strong {
+  font-size: 22px;
+  color: #bdff5a;
+}
+.track {
+  background: #314765;
+  height: 7px;
+  border-radius: 10px;
+  overflow: hidden;
+  margin: 4px 0 9px;
+}
+.track i {
+  display: block;
+  height: 100%;
+  background: #baff41;
+}
+.certainty {
+  color: #91d8ff;
+  font-weight: 700;
+  margin-top: 5px;
+  font-size: 13px;
+}
+.certainty[data-warn='true'] {
+  color: #ffda7d;
+}
+@media (max-width: 500px) {
+  .peerLab {
+    font-size: 12px;
+    margin: 8px;
+  }
+  .labContent {
+    padding: 0 10px 10px;
+  }
+  .peerLab summary {
+    padding: 12px 8px;
+  }
+  .peerLab .reading span,
+  .peerLab small {
+    font-size: 12px;
+  }
+  .peerLab h4 span {
+    max-width: 40%;
+  }
+}

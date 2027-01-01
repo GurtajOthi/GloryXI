@@ -104,3 +104,38 @@ it('separates historical totals, recent exposure and empty preceding windows', (
   });
   expect(screen.getByText(/No linked appearances/)).toBeDefined();
 });
+
+it('keeps peer ranks distinct from estimates and switches both profiles together', async () => {
+  const { Analysis } = await import('../../src/features/players/Analysis');
+  const m = {
+    raw: 0,
+    adjusted: 0.2,
+    rank: 25,
+    numerator: 0,
+    exposure: 500,
+    peer: 'ST',
+    n: 50,
+    confidence: 'low',
+    minutes: 500,
+    apps: 8,
+    coverage: 1,
+    reason: 'limited',
+    direction: 'higher',
+    unit: '/90',
+  };
+  render(
+    <Analysis
+      profiles={['ST', 'LW'].map((role) => ({
+        role,
+        name: role,
+        readiness: 'limited',
+        seasons: { '2026/2027': { metrics: { goals: { ...m, peer: role } } } },
+      }))}
+    />,
+  );
+  fireEvent.click(screen.getByText(/Position percentiles/));
+  expect(screen.getAllByText('P25.0')).toHaveLength(2);
+  expect(screen.getByText('LW · 50 peers')).toBeTruthy();
+  fireEvent.click(screen.getByText('Peers · 2025/26'));
+  expect(screen.getByText(/No comparable evidence/)).toBeTruthy();
+});

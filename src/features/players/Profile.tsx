@@ -1,3 +1,4 @@
+import { Analysis, type Evidence } from './Analysis';
 import { useState, type ReactNode } from 'react';
 import { recent, summarize, ratios, type Game } from './performance';
 import { Timeline, Trend, WindowPicker, matchClub } from './Trend';
@@ -72,6 +73,7 @@ const sections: Record<string, Record<string, string>> = {
 const fmt = (n: number | null) =>
   n === null ? '—' : n.toLocaleString('en', { maximumFractionDigits: 2 });
 export function Profile(props: {
+  evidence?: Evidence | undefined;
   games: Game[];
   keeper: boolean;
   hero: ReactNode;
@@ -89,6 +91,12 @@ export function Profile(props: {
   return (
     <section className="statProfile">
       <div className="statHero">{props.hero}</div>
+      {props.evidence && (
+        <Analysis
+          profiles={[props.evidence]}
+          prior={!props.games.some((g) => g.season === '2026/2027')}
+        />
+      )}
       <nav className="seasonTabs" aria-label="Season views">
         {(['current', 'prior', 'compare', 'form'] as const).map((k, i) => (
           <button key={k} aria-pressed={mode === k} onClick={() => setMode(k)}>

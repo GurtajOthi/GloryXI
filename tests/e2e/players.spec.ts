@@ -115,3 +115,26 @@ test('isolates prior evidence and appearance windows on narrow screens', async (
   await d.getByLabel('Performance period').selectOption('last3');
   expect(await d.locator('.recentLog time').count()).toBeLessThanOrEqual(3);
 });
+test('opens the private peer panel in both seasons when a revision exists', async ({
+  page,
+}) => {
+  await page.goto('/dev/players');
+  if (!(await page.locator('.showStats').count())) return;
+  await page.getByLabel('Evidence filter').selectOption('complete');
+  const cards = page.locator('.person');
+  if (!(await cards.count())) return;
+  await cards.first().click();
+  await page.locator('.statProfile').waitFor();
+  if (!(await page.locator('.peerLab').count())) return;
+  await page.locator('.peerLab summary').click();
+  await page.getByText('Peers · 2025/26').click();
+  await expect(page.getByText('Peers · 2025/26')).toHaveAttribute(
+    'aria-pressed',
+    'true',
+  );
+  expect(
+    await page
+      .locator('dialog')
+      .evaluate((el) => el.scrollWidth <= el.clientWidth),
+  ).toBe(true);
+});

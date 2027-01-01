@@ -17,6 +17,7 @@ import {
 import { positions, previewRoles, supports } from './compatibility';
 import './players.css';
 import { Comparison } from './Comparison';
+import type { Evidence } from './Analysis';
 import { Profile } from './Profile';
 import type { Game } from './performance';
 
@@ -110,6 +111,7 @@ export default function Explorer({
   index = {},
   revision,
   previous,
+  normalization,
 }: {
   reports: SquadReport[];
   profiles?: Record<string, Game[]>;
@@ -118,8 +120,10 @@ export default function Explorer({
     { apps: number; minutes: number | null; complete: boolean }
   >;
   revision?: string;
+  normalization?: string;
   previous?: { key: string; ids: string[] };
 }) {
+  const [evidence, cache] = useState<Record<string, Evidence>>({});
   const historic = new Set(previous?.ids);
   const [profiles, setProfiles] = useState(initial);
   const [failure, fail] = useState('');
@@ -132,6 +136,22 @@ export default function Explorer({
     fail('');
     modal.current?.showModal();
     if ((!index[p.id] && !historic.has(p.id)) || profiles[p.id]) return;
+    if (normalization)
+      void fetch(
+        '/dev/players/stats?' +
+          new URLSearchParams({
+            revision: normalization,
+            season: 'normalized',
+            player: p.id,
+          }),
+      )
+        .then(async (res) => {
+          if (res.ok) {
+            const data: Evidence = await res.json();
+            cache((old) => ({ ...old, [p.id]: data }));
+          }
+        })
+        .catch(() => undefined);
     try {
       async function read(key: string, season: string): Promise<Game[]> {
         const res = await fetch(
@@ -585,6 +605,7 @@ export default function Explorer({
             profiles[pinned.id] &&
             profiles[player.id] ? (
               <Comparison
+                evidence={[evidence[pinned.id], evidence[player.id]]}
                 a={pinned}
                 b={player}
                 first={profiles[pinned.id]!}
@@ -610,6 +631,7 @@ export default function Explorer({
                   )}
                 </div>
                 <Profile
+                  evidence={evidence[player.id]}
                   key={player.id}
                   games={profiles[player.id]!}
                   keeper={player.primary === 'GK'}
