@@ -1,3 +1,7 @@
+# Section 4D.1 · private performance pilot · 1 January 2027
+
+[Issue 34](https://github.com/GurtajOthi/GloryXI/issues/34) under #19. Branch feature/performance-pilot from ac29858. [Commands and findings](PERFORMANCE.md). Preserve .private-data/performance and the reviewed roster ef812f009a0c. Active snapshot da62d17c2b0f3ea035a7887fbcfd0d624d3500374746ba01d4254ba50c940f2d. Offline validation and rollback exercised. 125 people, 253 domestic fixtures, 1,496 appearances, one held exposure. 730 new requests, 12,786 remaining at last observation. No additional acquisition needed. Recheck the resumed match, keeper attribution, sparse denominators and rights. Keep #19 and #34 open. Wait for separate 4D.2 authorization.
+
 # Section 4D.1 · issue #34
 
 Private pilot on feature/performance-pilot. Frozen input copied under .private-data/performance. Plan saved for 125 players. Resume missing match endpoints with PITCH_BUDGET set to 1–150 and pnpm stats:fetch followed by players, advanced/players or shots. Do not refresh the reviewed roster.

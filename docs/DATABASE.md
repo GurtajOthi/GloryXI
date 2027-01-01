@@ -28,3 +28,7 @@ Stage privately, validate, mark verified, then set published_at in a single tran
 ## Modern review storage
 
 [Migration 004](../db/migrations/004_squad_reviews.sql) adds provider mappings, immutable private JSONB observations and a transactional season pointer to a separate local copy. It reuses canonical players and existing club membership. No speculative registration dates. A SHA-256 digest of sorted-key content identifies each review within that identity store. Preserve the database for UUID continuity. Historical review data stays pinned on rollback, including past club observations. Snapshot copies trade disk space for straightforward recovery. Read [commands and evidence](SQUADS.md).
+
+## Performance evidence
+
+[Migration 005](../db/migrations/005_performance.sql) applies in the isolated private performance PGlite store. A content digest pins source timestamps, reviewed roster, normalized lines and calculation revision. Composite foreign keys bind lines to player-competition seasons. One line per person and provider identity per fixture. Preserve local text IDs and match-time club. Transactional inserts, duplicate constraints and update/delete triggers protect prior revisions. SQL commits precede atomic file export. See [recovery](PERFORMANCE.md).
