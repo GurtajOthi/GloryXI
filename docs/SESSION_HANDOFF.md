@@ -80,3 +80,7 @@ Private performance snapshot b6c733a28dfa, 253 fixtures including prior-season e
 ### D · Bundesliga
 
 126/126, 3,937 appearances, 3,912 linked. Continue with pnpm season:batch fra-1 then pnpm season --dry-run and pnpm season.
+
+### E · Ligue 1
+
+126/126, 3,925 appearances, 3,768 linked. All five leagues cached. No further requests required. Run pnpm season --dry-run, pnpm season, pnpm season --validate. Verify profiles and private reports.
