@@ -9,6 +9,9 @@ for (const path of ['.next/static', '.next/server']) {
     const content = await readFile(join(path, name), 'utf8');
     if (
       [
+        'Performance pilot',
+        '.private-data/performance',
+        'Player performance',
         'Search clubs',
         'Squad room',
         'pilot/explorer.json',

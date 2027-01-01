@@ -16,6 +16,8 @@ import {
 } from './model';
 import { positions, previewRoles, supports } from './compatibility';
 import './players.css';
+import { Profile } from './Profile';
+import type { Game } from './performance';
 
 function Shirt({ p, size }: { p: PlayerRow; size: number }) {
   const club = findClub(p.clubId)!;
@@ -32,13 +34,17 @@ function Shirt({ p, size }: { p: PlayerRow; size: number }) {
 function info(p: PlayerRow) {
   return [p.primary || 'Role pending', ...p.secondary].join(' · ');
 }
-function details(p: PlayerRow, report: SquadReport) {
+function details(p: PlayerRow, report: SquadReport, compact = false) {
   return (
     <>
-      <Shirt p={p} size={184} />
-      <h2 id="person" className="display">
-        {p.name}
-      </h2>
+      {!compact && (
+        <>
+          <Shirt p={p} size={184} />
+          <h2 id="person" className="display">
+            {p.name}
+          </h2>
+        </>
+      )}
       <p>{p.full && p.full !== p.name ? p.full : null}</p>
       <p>
         {findClub(p.clubId)?.name} · {p.season.replace('-', '/')} ·{' '}
@@ -97,7 +103,13 @@ function details(p: PlayerRow, report: SquadReport) {
     </>
   );
 }
-export default function Explorer({ reports }: { reports: SquadReport[] }) {
+export default function Explorer({
+  reports,
+  profiles = {},
+}: {
+  reports: SquadReport[];
+  profiles?: Record<string, Game[]>;
+}) {
   const [club, select] = useState(''),
     [league, filter] = useState(''),
     [query, search] = useState(''),
@@ -127,6 +139,8 @@ export default function Explorer({ reports }: { reports: SquadReport[] }) {
   const shown = players
     .filter((p) => {
       switch (quality) {
+        case 'stats':
+          return !!profiles[p.id];
         case 'multi':
           return p.ready && p.secondary.length > 0;
         case 'pending':
@@ -312,6 +326,19 @@ export default function Explorer({ reports }: { reports: SquadReport[] }) {
               </select>
             </div>
             <div className="labControls">
+              {Object.keys(profiles).length > 0 && (
+                <button
+                  className="showStats"
+                  aria-pressed={quality === 'stats'}
+                  onClick={() => {
+                    reset();
+                    setQuality(quality === 'stats' ? '' : 'stats');
+                  }}
+                >
+                  Performance pilot ·{' '}
+                  {players.filter((p) => profiles[p.id]).length}
+                </button>
+              )}
               <select
                 aria-label="Evidence filter"
                 value={quality}
@@ -321,6 +348,7 @@ export default function Explorer({ reports }: { reports: SquadReport[] }) {
                 }}
               >
                 <option value="">All records</option>
+                <option value="stats">Performance pilot</option>
                 <option value="multi">Multi-position</option>
                 <option value="pending">All holds</option>
                 <option value="role">Role missing</option>
@@ -451,7 +479,11 @@ export default function Explorer({ reports }: { reports: SquadReport[] }) {
             </aside>
           </>
         )}
-        <dialog ref={modal} aria-labelledby="person">
+        <dialog
+          className={player && profiles[player.id] ? 'hasStats' : ''}
+          ref={modal}
+          aria-labelledby="person"
+        >
           <button
             className="dismiss"
             aria-label="Close"
@@ -459,7 +491,47 @@ export default function Explorer({ reports }: { reports: SquadReport[] }) {
           >
             <X size={18} />
           </button>
-          {player && report && details(player, report)}
+          {player &&
+            report &&
+            (profiles[player.id] ? (
+              <Profile
+                key={player.id}
+                games={profiles[player.id]!}
+                keeper={player.primary === 'GK'}
+                hero={
+                  <>
+                    <Shirt p={player} size={155} />
+                    <div>
+                      <b>
+                        {
+                          competitions.find(
+                            (c) => c.id === findClub(player.clubId)?.leagueId,
+                          )?.name
+                        }{' '}
+                        · 26/27
+                      </b>
+                      <h2 id="person" className="display">
+                        {player.name}
+                      </h2>
+                      <span>
+                        {findClub(player.clubId)?.name} ·{' '}
+                        {player.nations.map(nation).join(', ')}
+                      </span>
+                      <strong>
+                        {info(player)}{' '}
+                        {player.number != null ? ' · #' + player.number : ''}
+                      </strong>
+                    </div>
+                  </>
+                }
+                details={details(player, report, true)}
+              />
+            ) : (
+              <>
+                {details(player, report)}
+                <p>Performance statistics pending</p>
+              </>
+            ))}
         </dialog>
       </div>
     </div>

@@ -193,6 +193,27 @@ export function build() {
         .size
   )
     throw Error('Missing fixtures or players ' + seen.size);
+  const actual = new Set(
+    rows
+      .filter((r) => r.season === '2026/2027')
+      .map((r) => [r.match, r.pid, r.team].join('/')),
+  );
+  const expected = new Set<string>();
+  for (const league of new Set(rows.map((r) => r.league))) {
+    const ledger = list(
+      JSON.parse(
+        readFileSync('.private-data/modern/' + league + '.json', 'utf8'),
+      ),
+    );
+    for (const item of ledger)
+      if (item.appearance && players[String(item.player)])
+        expected.add([item.match, item.player, item.team].join('/'));
+  }
+  if (
+    actual.size !== expected.size ||
+    [...expected].some((k) => !actual.has(k))
+  )
+    throw Error('Appearance ledger mismatch');
   const groups = Map.groupBy(rows, (r) => [r.id, r.season, r.league].join('/'));
   const sums = Array.from(groups.values(), (games) => {
     const { id, season, league } = games[0]!;
@@ -210,6 +231,7 @@ export function build() {
         [...fields]
           .filter(
             (k) =>
+              k in ratios ||
               !/(rating|fantasy|physical_metrics|accuracy|_pct|avg_|claim_rate|adv.minutes)/.test(
                 k,
               ),
@@ -220,7 +242,7 @@ export function build() {
   });
   return {
     pin,
-    version: 'pilot-1',
+    version: 'pilot-2',
     players,
     evidence,
     rows,
