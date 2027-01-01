@@ -10,7 +10,8 @@ import {
 } from '../pitch/client.mts';
 import { targets } from '../pitch/targets.mts';
 import { completed } from '../pitch/fixtures.mts';
-import { lineup, gridRole } from '../pitch/measure.mts';
+import { observed } from './grid.mts';
+import { lineup } from '../pitch/measure.mts';
 import { findClub, catalogue } from '../../src/data/clubs/catalogue.ts';
 const dir = '.private-data/modern';
 mkdirSync(dir + '/pitch', { recursive: true });
@@ -26,9 +27,11 @@ function get(path: string) {
     ? cached(path)
     : fetchNew(path);
 }
-const schedule = await cached(
-  '/leagues/' + source + '/matches?season=2026%2F2027&status=played',
-);
+const schedule = await (
+  league === 'eng-1' && process.argv.includes('--new-results')
+    ? fetchNew
+    : cached
+)('/leagues/' + source + '/matches?season=2026%2F2027&status=played');
 const teams = new Map<string, string>();
 const history = new Map<string, string[]>();
 const games = list(schedule.matches)
@@ -56,7 +59,16 @@ if (
 )
   throw Error('Incomplete league');
 const requested = new Set(
-  [...history.values()].flatMap((ids) => ids.slice(0, 6)),
+  [...history.values()].flatMap((ids) =>
+    ids.slice(
+      0,
+      process.argv.includes('--season')
+        ? ids.length
+        : process.argv.includes('--extend')
+          ? 10
+          : 6,
+    ),
+  ),
 );
 const out = [],
   failures: string[] = [];
@@ -97,9 +109,11 @@ for (const m of games) {
         match,
         day: String(m.time_utc).slice(0, 10),
         starter: p.starter,
+        shape: p.formation,
+        slot: p.slot,
         role:
           p.starter && (!off || Number(off.minute) >= 45)
-            ? gridRole(p.formation, p.slot)
+            ? observed(p.formation, p.slot)
             : null,
       });
     }
