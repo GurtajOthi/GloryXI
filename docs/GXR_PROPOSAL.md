@@ -28,3 +28,31 @@ Use shot quality faced and saves together for keepers. Shrink goals prevented pe
 Start with a peer median prior. Discount prior-season minutes by half. Use effective minutes divided by effective minutes plus 900 as a trial reliability weight, with separate attempt and shot priors. A substitute with 90 effective minutes gets about 9% observed influence. Below 270 current minutes with no reliable history, withhold the rating. Flag low confidence until 900. Validate thresholds for young players. Test a capped 10% recent-form adjustment from the last five games without duplicating exposure. Hold out later matches and test stability by role and league before choosing a monotonic 1–99 calibration.
 
 Recompute weekly after corrections. Version inputs, cohort definitions, weights, calibration and confidence. Pin the snapshot at tournament start and at daily challenge creation if licensed. Never rewrite finished tournaments.
+
+## 4D.1 evidence update
+
+[Actual inputs](STATISTICS_DICTIONARY.md). No ratings generated. The earlier weights are hypotheses. Reliability below describes feasibility, pending holdout validation.
+
+| Attribute              | Candidate evidence                       | Decision and bias to test                                                    |
+| ---------------------- | ---------------------------------------- | ---------------------------------------------------------------------------- |
+| Shooting               | matched shots, target rate, xG per shot  | Partial. Compare forwards by chance quality and open-play exposure.          |
+| Finishing              | goals above matched xG                   | Weak on small samples. Remove penalties and shrink by shot count.            |
+| Passing                | completions, attempts, progression       | Strongest coverage. Adjust for role, pass difficulty and possession.         |
+| Creativity             | xA, key passes, SCA                      | Partial. Separate set pieces and avoid counting related actions twice.       |
+| Dribbling              | take-on outcomes, carries                | Conditional. Compare similar wide roles and require attempts.                |
+| Ball control           | miscontrols and dispossessions per touch | Proxy. Pressure and total loss data incomplete.                              |
+| Defending              | interceptions, clearances, tackle counts | Activity proxy. Adjust for opposition possession and deep blocks.            |
+| Physical effectiveness | aerial and ground contest outcomes       | Proxy for duel effectiveness only. No comparable speed, stamina or strength. |
+| Attacking movement     | box touches, xG chain                    | Weak involvement proxy. Off-ball runs unobserved.                            |
+| Tactical involvement   | actions, touches, progression            | Context only. Team style and instruction dominate.                           |
+| Discipline             | card events, fouls                       | Partial. Adjust for exposure, role and refereeing.                           |
+| Shot stopping          | reconciled saves and post-shot residual  | Conditional on keeper attribution, faced shot quality and sample size.       |
+| Distribution           | pass counts, long accuracy               | Supported with risk adjustment. Separate launches and short buildup.         |
+| Handling               | diving saves, claims, punches            | Weak. Secure holds and rebound outcomes missing.                             |
+| Aerial command         | high claims, advanced claims won         | Partial. Cross opportunities and comparable definitions needed.              |
+| Sweeping               | keeper sweeper events                    | Activity only. Adjust for line height and opportunity.                       |
+| Penalties              | linked attempts and saves                | Withhold. Sparse and incomplete including misses.                            |
+
+Current player-competition groups below 180, 180–449, 450–899, 900–1,799 and 1,800+ minutes numbered 26, 21, 26, 52 and 0, plus one withheld. Previous controls numbered 30, 1, 4, 1 and 3. Transfers create separate competition groups. Never use these incomplete controls as full-season baselines.
+
+For 4E test shrinkage by opportunities with held-out match splits. One additional success changes a fixed three-shot rate by 33.3 points, five keeper attempts by 20, ten aerials by 10 and 800 passes by 0.125. Treat the first three as exploratory. Estimate different stabilization curves by position and metric. Flag outliers for evidence review before capping. Fit opponent, league and team quality effects only with sufficient overlap. Split tactical spells, injuries and substitute usage, discount older evidence and back-test before Section 6. No automatic injury or youth penalty.

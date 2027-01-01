@@ -14,5 +14,13 @@ export default async function Page() {
       if (error.code !== 'ENOENT') throw error;
     }
   }
-  return <Explorer reports={reports} />;
+  let profiles = {};
+  try {
+    profiles = JSON.parse(
+      await readFile('.private-data/performance/explorer.json', 'utf8'),
+    ).profiles;
+  } catch (error) {
+    if (error.code !== 'ENOENT') throw error;
+  }
+  return <Explorer reports={reports} profiles={profiles} />;
 }

@@ -1,0 +1,245 @@
+.squadroom dialog.hasStats {
+  width: min(680px, 96vw);
+  padding: 0;
+  text-align: left;
+  color: #f8faff;
+  border: 1px solid #354663;
+  border-radius: 22px;
+  background: #0d172b;
+}
+.hasStats .dismiss {
+  z-index: 2;
+}
+.statHero {
+  display: flex;
+  align-items: center;
+  gap: 18px;
+  padding: 15px 30px;
+  background:
+    radial-gradient(circle at 20% 45%, #395784, transparent 43%),
+    repeating-linear-gradient(120deg, #ffffff04 0 22px, transparent 22px 52px),
+    #142544;
+}
+.statHero svg {
+  flex: none;
+  filter: drop-shadow(0 12px 9px #03091385);
+}
+.statHero b,
+.statSwitch b {
+  color: var(--lime, #b8ff43);
+  font-size: 12px;
+}
+.squadroom .statHero h2 {
+  font-size: clamp(30px, 5vw, 49px);
+  line-height: 1;
+  margin: 5px 0;
+  text-transform: uppercase;
+  overflow-wrap: anywhere;
+}
+.statHero span,
+.statHero strong {
+  display: block;
+  font-size: 14px;
+  margin-top: 6px;
+}
+.statHero strong {
+  color: #b8ff43;
+}
+.statTotals,
+.formStrip > div,
+.statSwitch,
+.statBody nav {
+  display: flex;
+  align-items: center;
+}
+.statTotals {
+  background: #162641;
+  padding: 12px 0;
+}
+.statTotals div {
+  flex: 1;
+  text-align: center;
+  color: #b3c2d9;
+  font-size: 12px;
+  border-right: 1px solid #ffffff18;
+}
+.statTotals strong {
+  display: block;
+  color: white;
+  font-size: 32px;
+  line-height: 1.1;
+}
+.statBody {
+  padding: 14px 22px 20px;
+}
+.statBody nav {
+  flex-wrap: wrap;
+  gap: 4px;
+  margin-bottom: 15px;
+}
+.statBody button,
+.squadroom .showStats {
+  font-size: 13px;
+  min-height: 40px;
+  padding: 0 11px;
+  border-radius: 9px;
+  background: #1a2b46;
+  color: white;
+  cursor: pointer;
+}
+.statBody button[aria-pressed='true'],
+.squadroom .showStats[aria-pressed='true'] {
+  background: #b8ff43;
+  color: #070e1d;
+  font-weight: 750;
+}
+.statSwitch {
+  margin: 14px 0 6px;
+  gap: 4px;
+}
+.statSwitch b {
+  margin-right: auto;
+}
+.formStrip {
+  background: #13223c;
+  padding: 13px;
+  border-radius: 12px;
+  font-size: 13px;
+}
+.formStrip > div {
+  gap: 12px;
+  margin-top: 10px;
+}
+.formStrip span {
+  flex: 1;
+  color: #cedcf2;
+  font-size: 12px;
+  font-variant-numeric: tabular-nums;
+}
+.formStrip i {
+  display: block;
+  height: 5px;
+  border-radius: 6px;
+  background: #b8ff43;
+  margin: 4px 0;
+}
+.statRow {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  border-bottom: 1px solid #ffffff14;
+  padding: 10px 0;
+  font-size: 14px;
+  font-variant-numeric: tabular-nums;
+}
+.statRow small {
+  margin-left: auto;
+  color: #b3c2d9;
+}
+.statRow b {
+  min-width: 68px;
+  text-align: right;
+  color: white;
+}
+.statRow > b:last-child:first-child {
+  margin-left: auto;
+}
+.squadroom .statBody p {
+  color: #b3c2d9;
+  font-size: 12px;
+  line-height: 1.5;
+  margin-top: 14px;
+}
+.statBody summary {
+  cursor: pointer;
+  font-size: 14px;
+  padding: 13px 0;
+  border-bottom: 1px solid #354663;
+}
+@media (max-width: 520px) {
+  .statHero {
+    padding: 24px 18px 14px 6px;
+    gap: 5px;
+  }
+  .statHero svg {
+    width: 31%;
+    height: auto;
+  }
+  .statHero span,
+  .statHero strong,
+  .statHero b {
+    font-size: 11px;
+  }
+  .statBody {
+    padding: 12px;
+  }
+  .statBody button {
+    font-size: 12px;
+    padding: 0 8px;
+  }
+  .statRow {
+    font-size: 13px;
+    gap: 4px;
+  }
+  .statRow small {
+    max-width: 85px;
+  }
+  .statRow b {
+    min-width: 49px;
+  }
+  .formStrip > div {
+    gap: 7px;
+  }
+  .statTotals strong {
+    font-size: 26px;
+  }
+}
+@media (min-width: 660px) {
+  .statBody nav button {
+    padding: 0 9px;
+    font-size: 12px;
+    flex: auto;
+  }
+}
+@media (max-width: 520px) {
+  .statBody nav {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+  }
+  .statBody nav button {
+    padding: 0 3px;
+    font-size: 11px;
+  }
+  .statRow small {
+    font-size: 10px;
+    letter-spacing: 0;
+  }
+}
+.statBody .statRow small {
+  text-transform: none;
+  letter-spacing: normal;
+  font-weight: 500;
+}
+.statBody .statRow b {
+  margin-left: auto;
+}
+.statBody .statRow small + b {
+  margin-left: 0;
+}
+.statBody nav button:focus-visible,
+.statSwitch button:focus-visible {
+  outline: 2px solid white;
+}
+.statProfile .spell {
+  padding: 0 14px 6px;
+}
+.statProfile .spell button {
+  font-size: 12px;
+  color: white;
+  min-height: 40px;
+  padding: 0 6px;
+}
+.statProfile .spell button[aria-pressed='true'] {
+  color: #b8ff43;
+  text-decoration: underline;
+}

@@ -1,3 +1,7 @@
+# Section 4D.1 · private performance pilot · 1 January 2027
+
+[Issue 34](https://github.com/GurtajOthi/GloryXI/issues/34) under #19. Branch feature/performance-pilot from ac29858. [Commands and findings](PERFORMANCE.md). Preserve .private-data/performance and the reviewed roster ef812f009a0c. Active snapshot da62d17c2b0f3ea035a7887fbcfd0d624d3500374746ba01d4254ba50c940f2d. Offline validation and rollback exercised. 125 people, 253 domestic fixtures, 1,496 appearances, one held exposure. 730 new requests, 12,786 remaining at last observation. No additional acquisition needed. Recheck the resumed match, keeper attribution, sparse denominators and rights. Keep #19 and #34 open. Wait for separate 4D.2 authorization.
+
 # 4C.3 · reconciliation and offline fit review
 
 [PR #33](https://github.com/GurtajOthi/GloryXI/pull/33) from feature/squad-reconciliation on 0a41aaf. [Current results and exact recovery commands](SQUAD_RECONCILIATION.md). Current local checkpoint ef812f009a0c, 2,641 identities, 2,593 supported members, 2,286 local fits. Dry run, staging replay and rollback checked. Keep #18, #26, #28, #30 and #32 open. Preserve ignored inputs. No production change. Wait for separate 4D authorization.

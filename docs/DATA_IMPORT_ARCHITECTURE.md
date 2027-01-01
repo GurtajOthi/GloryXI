@@ -46,3 +46,7 @@ Assume 2,880 players, 52 weekly versions and stat rows at 2 KB combined, 365 dai
 |     100,000 |                   30M |           3 TB |       11.60 |              25 base |
 
 Illustrative [Workers](https://developers.cloudflare.com/workers/platform/pricing/) cache layer at 10 dynamic calls/day/user, 2 ms each, 30 days. Free up to 100k/day, use paid at that boundary. $5 includes 10M calls and 30M CPU ms, then $0.30/M and $0.02/M respectively. [Static assets](https://developers.cloudflare.com/workers/static-assets/billing-and-limitations/) billed separately from function invocations where applicable. [Supabase](https://supabase.com/kb/faqs/platform/database-only-cost) free 500 MB may pause and cannot fit this full-season estimate. Pro base $25 with 8 GB assumes one small project and cached reads. Keep database private and populate the edge once per revision. These estimates exclude full Next.js hosting, cache misses, origin egress, taxes, monitoring, backups and scaling from future writes. Load-test before sizing production.
+
+## Section 4D.1
+
+[Private performance pipeline](PERFORMANCE.md) uses frozen player keys, match-addressed resources, explicit participation, source-specific fields, matched opportunities, immutable SQL and a separate local development projection. Acquisition is optional and offline by default. Corrections require preserved revisions. No gameplay calls.

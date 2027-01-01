@@ -54,3 +54,21 @@ test('browses and filters a private pilot without rating cues', async ({
   await page.keyboard.press('Escape');
   await expect(page.getByRole('dialog')).not.toBeVisible();
 });
+test('keeps private performance optional and navigable', async ({ page }) => {
+  await page.goto('/dev/players');
+  const pilot = page.locator('.showStats');
+  if (!(await pilot.count())) {
+    await expect(page.locator('.statProfile')).toHaveCount(0);
+    return;
+  }
+  await pilot.click();
+  await page.locator('.person').first().click();
+  const d = page.getByRole('dialog');
+  await expect(d.locator('.statProfile')).toBeVisible();
+  for (const section of ['Passing', 'Per 90', 'Matches', 'Evidence']) {
+    await d.getByRole('button', { name: section, exact: true }).click();
+    expect(await d.evaluate((el) => el.scrollWidth <= el.clientWidth)).toBe(
+      true,
+    );
+  }
+});
