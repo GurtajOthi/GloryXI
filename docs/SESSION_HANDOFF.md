@@ -22,3 +22,5 @@ Visit http://localhost:3000. Stop the server before running browser checks. Run 
 Use [the local preview](http://127.0.0.1:3000/?squad=lab) and choose Full XI. If the server is running on port 3000, use `TEST_EXISTING_DEV=1 PLAYWRIGHT_CHANNEL=chrome pnpm test:e2e`.
 
 Batch A · eng-1 · a122ae45fe · 554 observations, 514 supported memberships, 452 local role matches, 102 excluded or pending. Private only.
+
+Batch B · esp-1 · a93b5ba3d4 · 546 observations, 497 supported memberships, 444 local role matches, 102 excluded or pending. Private only.
