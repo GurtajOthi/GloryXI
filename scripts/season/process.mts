@@ -36,7 +36,7 @@ export type HistoricalInput = {
   season: string;
   directory: string;
   club: (name: string) => { id: string; leagueId: string } | undefined;
-  identify: (pid: string, name: string) => RecordData | undefined;
+  identify: (pid: string, name: string, club: string) => RecordData | undefined;
 };
 export function processLeague(i: number, prior?: HistoricalInput) {
   const schedule = prior?.matches ?? fixtures(i);
@@ -127,8 +127,10 @@ export function processLeague(i: number, prior?: HistoricalInput) {
     const shots = list(get('shots').periods).flatMap((p) => list(p.shots));
     const lines: Line[] = [];
     for (const [pid, p] of sheet) {
-      const person = prior ? prior.identify(pid, p.name) : byProvider.get(pid),
-        club = codes[teams.indexOf(p.team)]!.id;
+      const club = codes[teams.indexOf(p.team)]!.id,
+        person = prior
+          ? prior.identify(pid, p.name, club)
+          : byProvider.get(pid);
       clubs.add(club);
       const own = events.filter((e) => e.player && record(e.player).id === pid);
       const entry = events.find(

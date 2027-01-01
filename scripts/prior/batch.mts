@@ -1,3 +1,4 @@
+import { catalogue, relegated } from '../../src/data/clubs/catalogue.ts';
 import { existsSync, mkdirSync, readFileSync } from 'node:fs';
 import { createInterface } from 'node:readline';
 import { createReadStream } from 'node:fs';
@@ -25,17 +26,37 @@ if (
 )
   throw Error('Baseline mismatch');
 const { index, identify } = resolver(people, current);
+const reviews = existsSync(root + '/aliases.json')
+  ? list(JSON.parse(readFileSync(root + '/aliases.json', 'utf8')))
+  : [];
 const selected = process.argv[2];
 if (selected && !leagues.includes(selected)) throw Error('Unknown league');
 for (const [i, l] of leagues.entries()) {
   if (selected && selected !== l) continue;
   const matches = priorFixtures(i);
+  const aliases = reviews.filter(
+    (a) =>
+      relegated.some((c) => c.id === a.club && c.leagueId === l) ||
+      catalogue.some((c) => c.id === a.club && c.leagueId === l),
+  );
+  for (const a of aliases)
+    if (
+      !a.id ||
+      !a.checked ||
+      !String(a.url).startsWith('https://') ||
+      index.get(String(a.pid))?.id !== a.id
+    )
+      throw Error('Unsafe alias');
   const result = processLeague(i, {
     matches,
     season,
     directory: cache,
     club: historicalClub,
-    identify,
+    identify: (pid, name, club) =>
+      identify(pid, name) ??
+      (aliases.some((a) => a.pid === pid && a.name === name && a.club === club)
+        ? index.get(pid)
+        : undefined),
   });
   const ids = new Set();
   for (const r of result.rows) {
@@ -49,7 +70,13 @@ for (const [i, l] of leagues.entries()) {
       ids.add(key);
     }
   }
-  const payload = { ...result, baseline, pin, schedule: digest(matches) };
+  const payload = {
+    ...result,
+    ...(aliases.length ? { aliases } : {}),
+    baseline,
+    pin,
+    schedule: digest(matches),
+  };
   const key = digest(payload),
     dir = root + '/batches',
     file = dir + '/' + key + '.json';
