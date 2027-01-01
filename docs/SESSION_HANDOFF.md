@@ -108,3 +108,7 @@ Offline checkpoint 715ad29f75e7. 23,541 linked appearances and 383 held observat
 4D.3 ita-1 · 380 finals, 1900 resources, 11928 appearances, 8917 linked, 11886 advanced lines, 5844 unused and 23 shot holds. Private batch 15cae35289c0. Last quota 5514. Resume with pnpm prior:fetch, then pnpm prior:batch for fully cached leagues.
 
 4D.3 ita-1 · 380 finals, 1900 resources, 11928 appearances, 8938 linked, 11886 advanced lines, 5844 unused and 23 shot holds. Private batch cd851d6c9574. Last quota 5236. Resume with pnpm prior:fetch, then pnpm prior:batch for fully cached leagues.
+
+4D.3 deu-1 · 306 finals, 1530 resources, 9555 appearances, 7014 linked, 9498 advanced lines, 2663 unused and 21 shot holds. Private batch a5181befe06c. Last quota 3987. Resume with pnpm prior:fetch, then pnpm prior:batch for fully cached leagues.
+
+4D.3 deu-1 · 306 finals, 1530 resources, 9555 appearances, 7084 linked, 9498 advanced lines, 2663 unused and 21 shot holds. Private batch a6c4f30ea158. Last quota 3843. Resume with pnpm prior:fetch, then pnpm prior:batch for fully cached leagues.

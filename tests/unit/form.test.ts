@@ -78,3 +78,32 @@ it('uses exact calendar boundaries and metric-specific minutes', () => {
   expect(sample.metrics.goals?.value).toBe(0);
   expect(sample.metrics.assists?.value).toBeNull();
 });
+it('rejects cross-season sums while keeping different clubs in one recent window', async () => {
+  const { calculate } = await import('../../scripts/season/rules.mts');
+  const old = { ...games[0]!, date: '2026-05-10', season: priorSeason };
+  const latest = games.at(-1)!;
+  expect(() => calculate([latest, old])).toThrow();
+  expect(selectWindow([old, latest], 'last5')).toEqual([latest, old]);
+  expect(selectWindow([old, latest], 'days90')).toEqual([latest]);
+  expect(selectWindow([old, latest], 'last5', '2026-11-01')).toEqual([old]);
+});
+it('treats unverified clocks as incomplete exposure even with a real goal', () => {
+  const g = { ...games[0]!, stats: { goals: 1 } };
+  const w = evidence([g]);
+  expect(w.sample).toBe('Partial exposure');
+  expect(w.metrics.goals).toMatchObject({ value: 1, per90: null });
+});
+it('requires the known provider key before using transcribed names', () => {
+  const p = {
+    id: '1',
+    name: 'Jo',
+    full: 'José Maria Silva',
+    identity: true,
+    pitch: 'p_000001',
+    aliases: ['José Silva'],
+  };
+  const links = resolver([p], []);
+  expect(links.identify('p_000001', 'Jose Silva')).toBe(p);
+  expect(links.identify('p_000001', 'José Ramos')).toBeUndefined();
+  expect(links.identify('p_000002', 'Jose Silva')).toBeUndefined();
+});
