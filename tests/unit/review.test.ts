@@ -1,3 +1,4 @@
+import { validateInputs } from '../../scripts/review/evidence.mts';
 import { it, expect } from 'vitest';
 import { match, shortage } from '../../scripts/review/audit.mts';
 import { classify, supports, preview } from '@/features/players/compatibility';
@@ -105,4 +106,15 @@ it('requires precise evidence and repeated deployment for extra roles', () => {
   p.roleStarts.push({ day: '2026-12-10', role: 'LM', match: 'second' });
   assess(p, evidence, {});
   expect(p.secondary).toEqual(['LM']);
+});
+
+it('rejects missing evidence files and stale queue keys before touching the database', () => {
+  const base = [
+    { code: 'X', players: [{ member: true, external: 'Q1', primary: null }] },
+  ] as unknown as Squad[];
+  expect(() => validateInputs(base, {}, () => false)).toThrow(/Incomplete/);
+  expect(() => validateInputs(base, { 'X|stranger': {} }, () => true)).toThrow(
+    /Stale/,
+  );
+  expect(() => validateInputs(base, {}, () => true)).not.toThrow();
 });

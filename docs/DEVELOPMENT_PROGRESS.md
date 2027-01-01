@@ -1,3 +1,7 @@
+# 4C.3 · reconciliation and offline fit review
+
+[PR #33](https://github.com/GurtajOthi/GloryXI/pull/33) from feature/squad-reconciliation on 0a41aaf. [Current results and exact recovery commands](SQUAD_RECONCILIATION.md). Current local checkpoint ef812f009a0c, 2,641 identities, 2,593 supported members, 2,286 local fits. Dry run, staging replay and rollback checked. Keep #18, #26, #28, #30 and #32 open. Preserve ignored inputs. No production change. Wait for separate 4D authorization.
+
 # 4C.3 · 1 January 2027 UTC
 
 Issue #32 on feature/squad-reconciliation, base 0a41aaf. Original modern store copied and compared under .private-data/pre-4c3. Run pnpm review:squads to reproduce all baseline counts from SQL and cached files. No discrepancy. Shortage frequencies count formations containing a gap once per role.
@@ -78,3 +82,5 @@ Batch C · ita-1 · 50463fbb67 · 573 observations, 545 supported memberships, 4
 Batch D · deu-1 · eee6cdb9de · 514 observations, 462 supported memberships, 392 local role matches, 122 excluded or pending. Private only.
 
 Batch E · fra-1 · 97f53ecca7 · 481 observations, 435 supported memberships, 362 local role matches, 119 excluded or pending. Private only.
+
+Local verification · frozen install, types, lint, formatting, 141 Vitest and 24 Playwright tests passed. Production build and isolation passed. Both dev routes returned 404 in production.

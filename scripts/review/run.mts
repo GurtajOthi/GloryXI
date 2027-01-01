@@ -1,3 +1,4 @@
+import { existsSync } from 'node:fs';
 import { PGlite } from '@electric-sql/pglite';
 import { parseArgs } from 'node:util';
 import { equal } from 'node:assert/strict';
@@ -8,6 +9,7 @@ import { baseline, reproduce } from './baseline.mts';
 import {
   dir,
   memberships,
+  validateInputs,
   providerAudit,
   type Candidates,
   type Decision,
@@ -23,6 +25,7 @@ try {
   console.log('Baseline verified', baseline);
   if (v.stage || v['dry-run']) {
     const decisions = read<Record<string, Decision>>(dir + 'decisions.json');
+    validateInputs(a, decisions, (file) => existsSync(dir + file));
     const { clubs, queue } = memberships(
       a,
       games,

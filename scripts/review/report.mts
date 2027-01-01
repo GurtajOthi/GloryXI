@@ -75,3 +75,60 @@ const experiments = (Object.keys(preview) as (keyof typeof preview)[]).map(
   },
 );
 csv('sensitivity', experiments);
+
+const players = current.flatMap((c) => c.players);
+const context = new Map(
+  players.filter((p) => p.pitch).map((p) => [p.pitch, p]),
+);
+const mapping = read<{ player: string; club: string; status: string }[]>(
+  dir + 'provider.json',
+);
+csv(
+  'provider-context',
+  mapping.map((m) => ({
+    ...m,
+    canonical: context.get(m.player)?.id,
+    linkedClub: context.get(m.player)?.clubId,
+  })),
+);
+csv(
+  'readiness',
+  players.map((p) => ({
+    id: p.id,
+    name: p.name,
+    club: p.clubId,
+    season: p.season,
+    linked: p.providerLinked,
+    member: p.member,
+    appeared: p.senior,
+    role: p.primary,
+    tier: p.roleTier,
+    local: p.ready,
+    publication: p.publication,
+    candidateForMatchReview: !!(
+      p.ready &&
+      p.pitch &&
+      p.senior &&
+      !/Conflict|Provisional/.test(p.roleTier ?? '')
+    ),
+    reason: p.review,
+  })),
+);
+const cautious = structuredClone(current);
+for (const s of cautious)
+  for (const p of s.players)
+    if (/Conflict|Provisional/.test(p.roleTier ?? '')) p.ready = false;
+const conservative = audit(prior, cautious);
+csv(
+  'cautious',
+  conservative.layoutsReport.filter((r) => r.mode === 'strict'),
+);
+console.log(
+  'Excluding provisional or conflicting profiles',
+  conservative.layoutsReport.filter(
+    (r) => r.mode === 'strict' && r.baseline !== null && r.filled,
+  ).length,
+  conservative.layoutsReport.filter(
+    (r) => r.mode === 'strict' && r.baseline === null && r.filled,
+  ).length,
+);

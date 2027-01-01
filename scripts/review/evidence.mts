@@ -227,3 +227,30 @@ export function providerAudit(base: Squad[], clubs: Squad[], games: Sheet[]) {
         Number(a.status === 'earlier other club'),
     );
 }
+
+// Verify the archived input set before staging. New observation dates need a new review.
+export function validateInputs(
+  base: Squad[],
+  decisions: Record<string, Decision>,
+  exists: (relative: string) => boolean,
+) {
+  const pending = new Set<string>();
+  for (const s of base)
+    for (const p of s.players) {
+      if (!p.member && !p.departed) pending.add(s.code + '|' + p.name);
+      if (!p.external) continue;
+      if (
+        p.member &&
+        (!p.primary || p.confidence === 'repeated' || !p.secondary.length) &&
+        !exists(p.external + '.json')
+      )
+        throw Error('Incomplete French/German cache');
+      if (
+        (!p.primary || p.confidence === 'repeated') &&
+        !exists('extra/' + p.external + '.json')
+      )
+        throw Error('Incomplete Spanish/Dutch cache');
+    }
+  for (const k of Object.keys(decisions))
+    if (!pending.has(k)) throw Error('Stale review decision');
+}

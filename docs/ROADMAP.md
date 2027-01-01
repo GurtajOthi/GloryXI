@@ -12,6 +12,7 @@ Each section has a GitHub milestone and one initial issue. Split work only when 
      - [4C.1](https://github.com/GurtajOthi/GloryXI/issues/26) Five-club pilot. Compare evidence, normalize identities, test positions and inspect local candidates.
      - [4C.1B](https://github.com/GurtajOthi/GloryXI/issues/28) Verify free match coverage, pilot positions and rating feasibility.
      - [4C.2](https://github.com/GurtajOthi/GloryXI/issues/30) All 96 clubs staged in [private review](SQUADS.md). Membership, positions and publication checks remain open.
+     - [4C.3](https://github.com/GurtajOthi/GloryXI/issues/32) [Reconciliation and drafting readiness](SQUAD_RECONCILIATION.md). Offline comparisons delivered. Evidence exceptions remain open.
    - [4D](https://github.com/GurtajOthi/PerfectXI/issues/19) Player performance statistics. Collect permitted season metrics with explicit missing values.
    - [4E](https://github.com/GurtajOthi/PerfectXI/issues/20) Data quality, validation and normalization. Reconcile conflicts and enforce publication checks.
    - [4F](https://github.com/GurtajOthi/PerfectXI/issues/21) Integration with the interactive squad builder. Connect approved snapshot versions to the builder. Keep historical era filters out of Modern.
