@@ -97,3 +97,24 @@ export function enrich(
         s.goals_conceded;
   }
 }
+
+export function participation(
+  starter: boolean,
+  entry?: RecordData,
+  exit?: RecordData,
+) {
+  for (const change of [entry, exit]) {
+    if (
+      change &&
+      (!Number.isInteger(change.minute) || Number(change.minute) < 0)
+    )
+      throw Error('Invalid event clock');
+  }
+  if (!starter && !entry) return 'unused';
+  if (
+    (starter && entry) ||
+    (entry && exit && Number(exit.minute) < Number(entry.minute))
+  )
+    return 'review';
+  return 'played';
+}

@@ -41,6 +41,7 @@ console.log(
 );
 if (arg('player') || arg('club') || arg('league')) {
   if (!rows.length) throw Error('No rows');
+  if (args.includes('--dry-run')) process.exit(0);
   await save(root + '/selection.json', rows);
 } else {
   const dir = root + '/' + key,
@@ -63,6 +64,9 @@ if (arg('player') || arg('club') || arg('league')) {
         ).rows.length
       )
         throw Error('Missing checkpoint');
+      await stage(db, data, true);
+      if (JSON.parse(readFileSync(root + '/explorer.json', 'utf8')).key !== key)
+        throw Error('Explorer revision mismatch');
     } else {
       const dry = args.includes('--dry-run');
       await stage(db, data, dry);

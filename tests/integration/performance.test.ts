@@ -2,7 +2,11 @@
 import { it, expect } from 'vitest';
 import { PGlite } from '@electric-sql/pglite';
 import { stage, type Data } from '../../scripts/performance/store.mts';
-import { values, enrich } from '../../scripts/performance/normalize.mts';
+import {
+  values,
+  enrich,
+  participation,
+} from '../../scripts/performance/normalize.mts';
 import {
   summarize,
   weightedMean,
@@ -107,3 +111,18 @@ it('keeps prior club rows, rolls back conflicts and prevents rewriting snapshots
     await db.close();
   }
 }, 15000);
+it('separates unused, dismissed, late-entry and resumed-match clocks', () => {
+  expect(participation(false)).toBe('unused');
+  expect(
+    participation(true, undefined, { minute: 36, event_type: 'redcard' }),
+  ).toBe('played');
+  expect(participation(false, { minute: 90, minute_added: 4 })).toBe('played');
+  expect(participation(true, { minute: 82 }, { minute: 25 })).toBe('review');
+  expect(() => participation(false, { minute: -2 })).toThrow();
+  expect(
+    summarize(
+      [game({ goals: 1 }), game({ minutes_played: 30, goals: 0 })],
+      'goals',
+    ).per90,
+  ).toBeNull();
+});

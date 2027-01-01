@@ -33,6 +33,7 @@ for clubs in ['ARS AVL COV','BAR ALA RAY','UDI INT MON','BVB AUG BAY','LMS PSG M
  for code in clubs.split():
   add(sorted([i for i in pool if players[i]['code']==code],key=lambda i:sum(1+5*a['starter'] for a in apps[i])))
   add([i for i in pool if players[i]['code']==code and players[i]['role']=='GK'])
+ if len(pool)+len(chosen)<25: raise ValueError('Insufficient candidates')
  while len(chosen)<25:
   counts=collections.Counter(players[i]['code'] for i in chosen)
   add(sorted(pool,key=lambda i:(counts[players[i]['code']],abs(sum(a['starter'] for a in apps[i])-([2,8,16][len(chosen)%3])))))

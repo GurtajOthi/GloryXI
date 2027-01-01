@@ -1,5 +1,6 @@
 import { useState, type ReactNode } from 'react';
 import { recent, summarize, ratios, type Game } from './performance';
+import { findClub } from '../../data/clubs/catalogue';
 import './profile.css';
 const sections: Record<string, Record<string, string>> = {
   Overview: {
@@ -70,7 +71,7 @@ const sections: Record<string, Record<string, string>> = {
 const fmt = (n: number | null) =>
   n === null ? '—' : n.toLocaleString('en', { maximumFractionDigits: 2 });
 export function Profile({
-  games,
+  games: appearances,
   keeper,
   hero,
   details,
@@ -82,7 +83,13 @@ export function Profile({
 }) {
   const [tab, choose] = useState('Overview'),
     [rate, toggle] = useState(false);
-  const minutes = summarize(games, 'minutes_played').value;
+  const clubs = [
+    ...new Set(recent(appearances, appearances.length).map((g) => g.club)),
+  ];
+  const [selected, select] = useState(clubs[0]);
+  const games = appearances.filter((g) => g.club === selected);
+  const exposure = summarize(games, 'minutes_played');
+  const minutes = exposure.complete ? exposure.value : null;
   const history = recent(games, games.length);
   const keys = Object.keys(sections).filter((k) =>
     keeper ? !['Dribbling', 'Attacking'].includes(k) : k !== 'Goalkeeping',
@@ -101,6 +108,20 @@ export function Profile({
   return (
     <section className="statProfile">
       <div className="statHero">{hero}</div>
+      {clubs.length > 1 && (
+        <div className="statSwitch spell">
+          <b>Match club</b>
+          {clubs.map((id) => (
+            <button
+              key={id}
+              aria-pressed={id === selected}
+              onClick={() => select(id)}
+            >
+              {findClub(id)?.name ?? id}
+            </button>
+          ))}
+        </div>
+      )}
       <div className="statTotals">
         {[
           [games.length, 'Apps'],
@@ -115,6 +136,12 @@ export function Profile({
         ))}
       </div>
       <div className="statBody">
+        {!exposure.complete && (
+          <p>
+            Minutes under review · {exposure.count}/{games.length} appearances
+            timed. Full exposure withheld.
+          </p>
+        )}
         <nav aria-label="Player performance">
           {[...keys, 'Matches', 'Evidence'].map((k) => (
             <button key={k} aria-pressed={tab === k} onClick={() => choose(k)}>

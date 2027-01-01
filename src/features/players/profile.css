@@ -230,3 +230,16 @@
 .statSwitch button:focus-visible {
   outline: 2px solid white;
 }
+.statProfile .spell {
+  padding: 0 14px 6px;
+}
+.statProfile .spell button {
+  font-size: 12px;
+  color: white;
+  min-height: 40px;
+  padding: 0 6px;
+}
+.statProfile .spell button[aria-pressed='true'] {
+  color: #b8ff43;
+  text-decoration: underline;
+}

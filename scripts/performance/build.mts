@@ -5,7 +5,7 @@ import { completed } from '../pitch/fixtures.mts';
 import { targets } from '../pitch/targets.mts';
 import { findClub } from '../../src/data/clubs/catalogue.ts';
 import { plan, pathFor, read, root } from './cache.mts';
-import { flatten, values, enrich } from './normalize.mts';
+import { flatten, values, enrich, participation } from './normalize.mts';
 import {
   summarize,
   ratios,
@@ -126,7 +126,8 @@ export function build() {
               e.event_type === 'substitution' || e.event_type === 'redcard',
           );
           const s = values(b?.stats ?? []);
-          if (!p.starter && !entry) {
+          const status = participation(p.starter, entry, exit);
+          if (status === 'unused') {
             unused.push({ match, pid, minutes: s.minutes_played ?? null });
             if (s.minutes_played)
               issues.push({ match, pid, reason: 'minutes without entry' });
@@ -156,6 +157,15 @@ export function build() {
           const basicMinutes = s.minutes_played ?? null,
             advancedMinutes = s['adv.minutes_played'] ?? null;
           const full = p.starter && !exit && basicMinutes === 90;
+          const uncertain = status === 'review';
+          if (uncertain) {
+            issues.push({
+              match,
+              pid,
+              reason: 'Multiple stints or reversed clock. Withhold exposure.',
+            });
+            delete s.minutes_played;
+          }
           const clock = {
             pid,
             match,
@@ -169,9 +179,10 @@ export function build() {
             full,
             basicMinutes,
             advancedMinutes,
-            regulation:
-              Math.min(90, subTime(exit) ?? 90) -
-              Math.min(90, subTime(entry) ?? 0),
+            regulation: uncertain
+              ? null
+              : Math.min(90, subTime(exit) ?? 90) -
+                Math.min(90, subTime(entry) ?? 0),
           };
           clocks.push(clock);
           enrich(s, pid, p.team, shots, person.role === 'GK', full);
@@ -242,7 +253,7 @@ export function build() {
   });
   return {
     pin,
-    version: 'pilot-2',
+    version: 'pilot-3',
     players,
     evidence,
     rows,
