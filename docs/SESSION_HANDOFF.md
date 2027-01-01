@@ -1,3 +1,7 @@
+# 4C.3 · 1 January 2027 UTC
+
+Issue #32 on feature/squad-reconciliation, base 0a41aaf. Original modern store copied and compared under .private-data/pre-4c3. Run pnpm review:squads to reproduce all baseline counts from SQL and cached files. No discrepancy. Shortage frequencies count formations containing a gap once per role.
+
 # 4C.2 · batch F · 1 January 2027 UTC
 
 [PR #31](https://github.com/GurtajOthi/GloryXI/pull/31) against 414ae01. Run pnpm squads --validate then --report on the existing store. Final local checkpoint 3bc199f01014 supersedes batch estimates below. Repeated offline runs matched. 96 clubs, 2,426 supported memberships, 2,094 local roles, 287/1,056 layouts. No publication. See [evidence and recovery](SQUADS.md). Continue official checks for 239 membership and 332 role holds, audit derived positions and obtain rights. Keep #18, #26, #28 and #30 open. Preserve all caches and review decisions. No 4D without authorization.
