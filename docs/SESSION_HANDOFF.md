@@ -98,3 +98,5 @@ Private performance snapshot b6c733a28dfa, 253 fixtures including prior-season e
 Offline checkpoint 715ad29f75e7. 23,541 linked appearances and 383 held observations. Verified dry run and profile replay. Use pnpm season --validate. All 28 local browser tests passed. Preserve the separate earlier pilot and season stores.
 
 4D.3 eng-1 · 380 finals, 1900 resources, 11492 appearances, 9331 linked, 11438 advanced lines, 3697 unused and 37 shot holds. Private batch 0fd2e86769d6. Last quota 9273. Resume with pnpm prior:fetch, then pnpm prior:batch for fully cached leagues.
+
+4D.3 eng-1 · 380 finals, 1900 resources, 11492 appearances, 9379 linked, 11438 advanced lines, 3697 unused and 37 shot holds. Private batch 33dc5abca701. Last quota 8175. Resume with pnpm prior:fetch, then pnpm prior:batch for fully cached leagues.

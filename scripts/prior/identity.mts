@@ -1,6 +1,19 @@
 import { fold } from '../../src/data/clubs/catalogue.ts';
 import type { RecordData } from '../pitch/client.mts';
 
+const normalize = (s: string) => fold(s.replaceAll('ı', 'i'));
+function shorterForm(name: string, full: unknown) {
+  if (typeof full !== 'string') return false;
+  const words = (s: string) =>
+    s.trim().split(/\s+/).map(normalize).filter(Boolean);
+  const tokens = words(name),
+    all = words(full);
+  if (tokens.length < 2 || tokens[0] !== all[0] || tokens.length >= all.length)
+    return false;
+  let i = 0;
+  for (const token of all) if (tokens[i] === token) i++;
+  return i === tokens.length;
+}
 // A spelling can corroborate a stable identifier but never create a link.
 export function resolver(
   people: RecordData[],
@@ -22,8 +35,14 @@ export function resolver(
     index.set(pid, person);
     reverse.set(key, pid);
     const labels = names.get(pid) ?? new Set<string>();
-    for (const label of [name, person.name, person.full])
-      if (typeof label === 'string' && fold(label)) labels.add(fold(label));
+    for (const label of [
+      name,
+      person.name,
+      person.full,
+      ...(Array.isArray(person.aliases) ? person.aliases : []),
+    ])
+      if (typeof label === 'string' && normalize(label))
+        labels.add(normalize(label));
     names.set(pid, labels);
   }
   for (const p of roster.values())
@@ -37,6 +56,9 @@ export function resolver(
   return {
     index,
     identify: (pid: string, name: string) =>
-      names.get(pid)?.has(fold(name)) ? index.get(pid) : undefined,
+      names.get(pid)?.has(normalize(name)) ||
+      shorterForm(name, index.get(pid)?.full)
+        ? index.get(pid)
+        : undefined,
   };
 }
