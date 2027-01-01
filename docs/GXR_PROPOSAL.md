@@ -64,3 +64,29 @@ For 4E test shrinkage by opportunities with held-out match splits. One additiona
 ## 4D.3 · [Historical domestic evidence](HISTORICAL_PERFORMANCE.md)
 
 December holdout mean absolute errors for current only / 30-55-15 / lowest observed approach were 4.496 / 4.574 / 4.254 points for passing (adaptive, n=881), 0.189 / 0.186 / 0.181 goals per 90 (exposure, n=863), 11.647 / 12.343 / 10.863 points for saves (decay, n=67) and 11.715 / 11.473 / 11.255 points for conversion (partial pooling, n=473). Use matched opportunities, test recency per metric and shrink thin samples. A single month in a returning-player cohort cannot set final weights. Repeat across dates and transfer strata. Do not score a missing season, extended absence or unsupported competition as failure.
+
+## 4E input feasibility
+
+Use the [evidence policy](NORMALIZATION.md) for every row. K denotes prior exposure, rank floor K/4 plus minutes and completeness gates. Use measured current midranks in each reviewed role. Retain separate prior evidence only, with the named challenger for retesting. Missing or disputed measures stay unknown. Outfield means each non-GK role separately. No production weights.
+
+| Domain               | Field or paired inputs                                              | Role and K                 | History experiment and limit                      |
+| -------------------- | ------------------------------------------------------------------- | -------------------------- | ------------------------------------------------- |
+| Shooting             | total_shots /90, onTarget / attempts                                | Outfield 450 min, 25 shots | Decay, chance mix                                 |
+| Finishing            | shotGoals / attempts, nonPenaltyGoals /90                           | Outfield 30 shots, 900 min | Pool, sparse penalties and chance quality         |
+| Passing              | accurate_passes / accurate_passes_total                             | All 150 passes             | Decay, safe passes inflate totals                 |
+| Creativity           | expected_assists and adv.passing.key_passes /90                     | Outfield 450 min           | Separate seasons, model and set pieces            |
+| Dribbling            | dribbles_succeeded / dribbles_succeeded_total                       | Outfield 30 attempts       | Pool, opponent selection                          |
+| Ball control         | dispossessed /90 inverse                                            | Outfield 450 min           | Separate, touches confound losses                 |
+| Defending            | interceptions and defensive_actions /90                             | Outfield 450 min           | Separate, pressure dependent                      |
+| Duel effectiveness   | ground_duels_won or aerials_won / respective totals                 | Outfield 40 duels          | Pool, no physical strength inference              |
+| Attacking movement   | touches_opp_box /90                                                 | Outfield 450 min           | Separate, proxy for involvement only              |
+| Tactical involvement | touches /90, adv.passing.progressive_passes / passes from same feed | All 450 min, 150 passes    | Pool, system dependent                            |
+| Discipline           | yellow and fouls /90 inverse                                        | Outfield 900 and 450 min   | Separate, referee effects                         |
+| Shot stopping        | verifiedSaves / faced, prevented / faced                            | GK 50 shots                | Pool, missing shot attribution                    |
+| Distribution         | accurate_passes and long_balls_accurate / paired totals             | GK 150 and 50 attempts     | Decay, style and pressure                         |
+| Handling             | saves, punches                                                      | GK descriptive only        | No reliable catch difficulty or spill denominator |
+| Aerial command       | keeper_high_claim /90                                               | GK 450 min                 | Separate, no complete cross opportunities         |
+| Sweeping             | keeper_sweeper /90                                                  | GK 450 min                 | Separate, defensive line effects                  |
+| Penalties            | linkedPenalties and saved_penalties                                 | GK descriptive only        | Sparse, no validated rank threshold               |
+
+Prefer one signal per overlapping family. Current ST goals per 90 correlated 0.962 with non-penalty goals per 90 (153 pairs) and 0.894 with conversion (144). Avoid triple credit. Keep shot volume, passing involvement, chance creation, defensive actions and duel effectiveness distinct. Use save rate as a baseline, prevention as an experimental alternative. Tracking appears only in current English matches, with top speed on 5,355 of 5,550 observations. Avoid speed, stamina and strength scores. Carries and duels describe actions.

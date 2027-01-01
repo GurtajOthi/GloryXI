@@ -96,3 +96,7 @@ Local verification · frozen install, types, lint, formatting, 141 Vitest and 24
 ## 4D.3 · [Historical domestic evidence](HISTORICAL_PERFORMANCE.md)
 
 Completed private previous-season acquisition, alias review, immutable rollback, window exports and Squad Room comparisons under #38. 1,752 fixtures and 54,336 historical appearances. Local frozen install, typecheck, lint, format, 165 tests, build, production isolation and 30 browser cases passed. Verification and rights follow-up remain open.
+
+## Section 4E
+
+Section 4E · issue #20. [Offline analysis and recovery](NORMALIZATION.md). 1,896 distinct members with 63,776 midranks. Reviewed 149 fields, seven forecast targets and two seasons. Verified rollback and identical replay. Local frozen install, TypeScript, ESLint, Prettier, 166 Vitest, six Python, 32 desktop/mobile Playwright, build and production isolation passed. No acquisition, public data or GXR scores. 4F awaits instruction.
