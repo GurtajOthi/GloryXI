@@ -20,3 +20,5 @@ Run `pnpm clubs --fetch --dry-run` before approving a new revision. Validate bot
 ## Candidate review
 
 Use [the pilot comparison](PLAYER_PILOT.md) to distinguish listed players, role checks and formal registrations. Check private reports for missing shirt numbers, conflicts and unresolved roles. Publication remains blocked for all pilot batches.
+
+See [private season review](SQUADS.md) for the 4C.2 membership gates, youth policy, role tiers and reconciliation counts. A local eligibility flag authorizes diagnostics only. Verify official coverage, ambiguous sheet links and permission separately.

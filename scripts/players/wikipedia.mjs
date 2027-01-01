@@ -57,7 +57,7 @@ async function cached(path) {
     if (e.code !== 'ENOENT') throw e;
   }
 }
-async function roster(code) {
+export async function roster(code) {
   const { dom, d, source } = await page(findClub(code).reference);
   try {
     const first = d.querySelector('table.football-squad');

@@ -37,6 +37,10 @@ export interface Review {
   >;
 }
 export interface PlayerRow {
+  aliases?: string[];
+  confidence?: string;
+  senior?: boolean | null;
+  emerging?: boolean;
   id: string;
   name: string;
   full: string | null;
@@ -93,6 +97,75 @@ export function key(s: string) {
 }
 const countries: Record<string, string> = {
   ESP: 'ES',
+  ARG: 'AR',
+  WAL: 'GB',
+  MAR: 'MA',
+  HUN: 'HU',
+  CAN: 'CA',
+  URU: 'UY',
+  JPN: 'JP',
+  COD: 'CD',
+  JAM: 'JM',
+  UKR: 'UA',
+  BFA: 'BF',
+  ISL: 'IS',
+  MLI: 'ML',
+  KOR: 'KR',
+  GAM: 'GM',
+  GHA: 'GH',
+  TUR: 'TR',
+  PAR: 'PY',
+  CHI: 'CL',
+  ISR: 'IL',
+  NIR: 'GB',
+  AUS: 'AU',
+  ALB: 'AL',
+  BIH: 'BA',
+  BUL: 'BG',
+  CZE: 'CZ',
+  UZB: 'UZ',
+  NZL: 'NZ',
+  MOZ: 'MZ',
+  HAI: 'HT',
+  MTN: 'MR',
+  SVK: 'SK',
+  MEX: 'MX',
+  GNB: 'GW',
+  DOM: 'DO',
+  FIN: 'FI',
+  TOG: 'TG',
+  ROU: 'RO',
+  GAB: 'GA',
+  RUS: 'RU',
+  ANG: 'AO',
+  IDN: 'ID',
+  VEN: 'VE',
+  KEN: 'KE',
+  MKD: 'MK',
+  GLP: 'GP',
+  CPV: 'CV',
+  MNE: 'ME',
+  NIG: 'NE',
+  ZAM: 'ZM',
+  ARM: 'AM',
+  EQG: 'GQ',
+  LTU: 'LT',
+  SUR: 'SR',
+  TUN: 'TN',
+  PER: 'PE',
+  BEN: 'BJ',
+  SLE: 'SL',
+  COM: 'KM',
+  PHI: 'PH',
+  THA: 'TH',
+  EST: 'EE',
+  CGO: 'CG',
+  CHN: 'CN',
+  TAN: 'TZ',
+  BDI: 'BI',
+  CRC: 'CR',
+  KSA: 'SA',
+  JOR: 'JO',
   FRA: 'FR',
   ENG: 'GB',
   ECU: 'EC',
@@ -144,7 +217,15 @@ export function nation(code: string) {
   return (
     flag +
     ' ' +
-    (code === 'ENG' ? 'England' : code === 'SCO' ? 'Scotland' : display.of(iso))
+    (code === 'ENG'
+      ? 'England'
+      : code === 'SCO'
+        ? 'Scotland'
+        : code === 'WAL'
+          ? 'Wales'
+          : code === 'NIR'
+            ? 'Northern Ireland'
+            : display.of(iso))
   );
 }
 export function matches(
@@ -152,16 +233,22 @@ export function matches(
   query: string,
   role: string,
   country: string,
+  scope = 'any',
 ) {
   return (
     (!query.trim() ||
-      [p.name, p.full, p.short].some(
+      [p.name, p.full, p.short, ...(p.aliases ?? [])].some(
         (n) => n && key(n).includes(key(query)),
       )) &&
     (!role ||
       (role === 'review'
         ? !p.ready
-        : [p.primary, ...p.secondary].some((r) => r === role))) &&
+        : (scope === 'primary'
+            ? [p.primary]
+            : scope === 'secondary'
+              ? p.secondary
+              : [p.primary, ...p.secondary]
+          ).some((r) => r === role))) &&
     (!country || p.nations.includes(country))
   );
 }

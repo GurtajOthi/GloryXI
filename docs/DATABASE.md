@@ -24,3 +24,7 @@ Stage privately, validate, mark verified, then set published_at in a single tran
 ## Local squad observations
 
 [Migration 003](../db/migrations/003_pilot.sql) adds local candidate batches, observations and active review pointers. See [pilot recovery](PLAYER_PILOT.md) for transactional updates. These records do not supply registration dates or authorize gameplay.
+
+## Modern review storage
+
+[Migration 004](../db/migrations/004_squad_reviews.sql) adds provider mappings, immutable private JSONB observations and a transactional season pointer to a separate local copy. It reuses canonical players and existing club membership. No speculative registration dates. A SHA-256 digest of sorted-key content identifies each review within that identity store. Preserve the database for UUID continuity. Historical review data stays pinned on rollback, including past club observations. Snapshot copies trade disk space for straightforward recovery. Read [commands and evidence](SQUADS.md).
