@@ -1,3 +1,7 @@
+# Section 4D.1 · issue #34
+
+Private pilot on feature/performance-pilot. Frozen input copied under .private-data/performance. Plan saved for 125 players. Resume missing match endpoints with PITCH_BUDGET set to 1–150 and pnpm stats:fetch followed by players, advanced/players or shots. Do not refresh the reviewed roster.
+
 # 4C.3 · reconciliation and offline fit review
 
 [PR #33](https://github.com/GurtajOthi/GloryXI/pull/33) from feature/squad-reconciliation on 0a41aaf. [Current results and exact recovery commands](SQUAD_RECONCILIATION.md). Current local checkpoint ef812f009a0c, 2,641 identities, 2,593 supported members, 2,286 local fits. Dry run, staging replay and rollback checked. Keep #18, #26, #28, #30 and #32 open. Preserve ignored inputs. No production change. Wait for separate 4D authorization.

@@ -22,7 +22,9 @@
     "audit:squads": "node scripts/review/report.mts",
     "review:squads": "node scripts/review/run.mts",
     "squads": "node scripts/squads/run.mts",
-    "players": "node scripts/players/run.mjs"
+    "players": "node scripts/players/run.mjs",
+    "stats:fetch": "node --env-file-if-exists=.env.local scripts/performance/fetch.mts",
+    "stats": "node scripts/performance/run.mts"
   },
   "dependencies": {
     "@fontsource-variable/inter": "6.0.0",
