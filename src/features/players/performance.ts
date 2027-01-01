@@ -1,5 +1,7 @@
 export type Metrics = Record<string, number>;
 export type Game = {
+  flags?: string[];
+  source?: Record<string, string>;
   match: string;
   season: string;
   league: string;

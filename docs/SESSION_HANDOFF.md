@@ -84,3 +84,7 @@ Private performance snapshot b6c733a28dfa, 253 fixtures including prior-season e
 ### E · Ligue 1
 
 126/126, 3,925 appearances, 3,768 linked. All five leagues cached. No further requests required. Run pnpm season --dry-run, pnpm season, pnpm season --validate. Verify profiles and private reports.
+
+### F/G · all five leagues
+
+Offline checkpoint 715ad29f75e7. 23,541 linked appearances and 383 held observations. Verified dry run and profile replay. Use pnpm season --validate. All 28 local browser tests passed. Preserve the separate earlier pilot and season stores.

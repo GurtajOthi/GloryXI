@@ -72,3 +72,28 @@ test('keeps private performance optional and navigable', async ({ page }) => {
     );
   }
 });
+test('filters exposure and compares two privately loaded profiles', async ({
+  page,
+}) => {
+  await page.goto('/dev/players');
+  if (!(await page.locator('.showStats').count())) return;
+  await page.getByLabel('Playing time').selectOption('long');
+  await page.getByLabel('Evidence filter').selectOption('complete');
+  const cards = page.locator('.person');
+  if ((await cards.count()) < 2) return;
+  await cards.first().click();
+  await page.getByRole('button', { name: /Pin for comparison/ }).click();
+  await cards.nth(1).click();
+  await page.getByRole('button', { name: /Compare with/ }).click();
+  await expect(page.locator('.duoTop svg')).toHaveCount(2);
+  await page.getByRole('button', { name: 'Per 90' }).click();
+  await expect(page.getByRole('button', { name: 'Per 90' })).toHaveAttribute(
+    'aria-pressed',
+    'true',
+  );
+  expect(
+    await page
+      .locator('dialog')
+      .evaluate((el) => el.scrollWidth <= el.clientWidth),
+  ).toBe(true);
+});

@@ -1,6 +1,6 @@
 import { existsSync, readFileSync, appendFileSync, mkdirSync } from 'node:fs';
 import { setTimeout as sleep } from 'node:timers/promises';
-import { client, fileFor, save, list, record, id } from '../pitch/client.mts';
+import { client, fileFor, list, record, id } from '../pitch/client.mts';
 import { lookup } from '../performance/cache.mts';
 import { targets } from '../pitch/targets.mts';
 import { completed } from '../pitch/fixtures.mts';
