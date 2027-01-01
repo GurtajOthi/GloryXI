@@ -72,3 +72,7 @@ Private performance snapshot b6c733a28dfa, 253 fixtures including prior-season e
 ### B · La Liga
 
 172/172. 5,440 appearances, 5,300 linked. Preserve the resumed fixture holds and emergency keeper separately. Next node scripts/season/checkpoint.mts ita-1.
+
+### C · Serie A
+
+160/160. 5,072 appearances, 5,017 matched. Added chunked SQL inserts for full volume. Next node scripts/season/checkpoint.mts deu-1.
