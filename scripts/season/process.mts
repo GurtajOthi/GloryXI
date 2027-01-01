@@ -41,6 +41,49 @@ export function processLeague(i: number) {
       if (old && old.id !== p.id) throw Error('Ambiguous provider identity');
       byProvider.set(String(p.pitch), p);
     }
+  const links = existsSync(root + '/links.json')
+    ? list(JSON.parse(readFileSync(root + '/links.json', 'utf8'))).filter(
+        (link) => findClub(String(link.club))?.leagueId === league,
+      )
+    : [];
+  if (links.length) {
+    const ledger = list(
+      JSON.parse(
+        readFileSync('.private-data/modern/' + league + '.json', 'utf8'),
+      ),
+    );
+    const reviewed = new Set();
+    for (const link of links) {
+      const candidates = people.filter(
+        (p) => p.identity && p.name === link.name && p.clubId === link.club,
+      );
+      const person = candidates[0];
+      const pid = id(link.pid, 'p');
+      const observations = ledger.filter(
+        (x) => x.player === pid && x.appearance,
+      );
+      if (
+        !person ||
+        candidates.length !== 1 ||
+        person.pitch ||
+        person.id !== link.id ||
+        reviewed.has(person.id) ||
+        byProvider.has(pid) ||
+        !String(link.url).startsWith('https://') ||
+        !link.checked ||
+        observations.length < 2 ||
+        observations.some(
+          (x) =>
+            x.name !== link.name ||
+            x.number !== link.number ||
+            findClub(String(x.code))?.id !== link.club,
+        )
+      )
+        throw Error('Unconfirmed link');
+      reviewed.add(person.id);
+      byProvider.set(pid, person);
+    }
+  }
   const rows: Line[] = [],
     unused = [],
     sources: RecordData[] = [],
@@ -278,7 +321,14 @@ export function processLeague(i: number) {
     sources.length !== resources.length * fixtures(i).length
   )
     throw Error('Incomplete or duplicate');
-  return { league, rows, unused, sources, problems };
+  return {
+    league,
+    rows,
+    unused,
+    sources,
+    problems,
+    ...(links.length ? { links } : {}),
+  };
 }
 export async function checkpoint(i: number) {
   const result = processLeague(i);

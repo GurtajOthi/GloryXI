@@ -82,11 +82,25 @@ const dry = process.argv.includes('--dry-run'),
 const db = new PGlite(root + '/db');
 try {
   if (validate && read('head').key !== key) throw Error('Pointer mismatch');
+  if (
+    validate &&
+    !(
+      await db.query(
+        'SELECT digest FROM performance_snapshot WHERE digest=$1',
+        [key],
+      )
+    ).rows.length
+  )
+    throw Error('Missing stored revision');
   await stage(db, data, dry || validate);
-  if (!dry && !validate) {
-    await db.exec(readFileSync('db/migrations/006_season_indexes.sql', 'utf8'));
+  if (!dry || validate) {
+    if (!validate) {
+      await db.exec(
+        readFileSync('db/migrations/006_season_indexes.sql', 'utf8'),
+      );
+    }
     const path = root + '/' + key;
-    mkdirSync(path + '/profiles', { recursive: true });
+    if (!validate) mkdirSync(path + '/profiles', { recursive: true });
     const index: Record<string, unknown> = {};
     for (const [id, lines] of byPlayer) {
       if (!/^[a-zA-Z0-9_-]+$/.test(id)) throw Error('Invalid canonical ID');
@@ -123,7 +137,7 @@ try {
         }),
       );
       const file = path + '/profiles/' + id + '.json';
-      if (!existsSync(file)) await save(file, view);
+      if (!validate && !existsSync(file)) await save(file, view);
       if (digest(JSON.parse(readFileSync(file, 'utf8'))) !== digest(view))
         throw Error('Invalid profile');
       index[id] = {
@@ -139,25 +153,14 @@ try {
           ),
       };
     }
-    await save(path + '/revision.json', {
-      key,
-      batches,
-      pin,
-      index,
-      observed: data.observed,
-    });
-    await save(root + '/head.json', { key });
-  }
-  if (validate) {
-    const revision = read(key + '/revision');
-    if (
-      digest(revision.batches) !== digest(batches) ||
-      Object.keys(revision.index).length !== byPlayer.size
-    )
-      throw Error('Revision mismatch');
-    for (const [id, g] of byPlayer)
-      if (read(key + '/profiles/' + id).length !== g.length)
-        throw Error('Profile mismatch');
+    const revision = { key, batches, pin, index, observed: data.observed };
+    if (validate) {
+      if (digest(read(key + '/revision')) !== digest(revision))
+        throw Error('Revision mismatch');
+    } else {
+      await save(path + '/revision.json', revision);
+      await save(root + '/head.json', { key });
+    }
   }
 } finally {
   await db.close();
