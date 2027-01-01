@@ -1,3 +1,4 @@
+import { Analysis, type Evidence } from './Analysis';
 import { selectWindow, type WindowKey } from './form';
 import { WindowPicker, matchClub } from './Trend';
 import { competitions } from '@/data/clubs/leagues';
@@ -12,11 +13,13 @@ export function Comparison({
   first: left,
   second: right,
   back,
+  evidence,
 }: {
   a: PlayerRow;
   b: PlayerRow;
   first: Game[];
   second: Game[];
+  evidence?: (Evidence | undefined)[];
   back: () => void;
 }) {
   const [rate, toggle] = useState(false);
@@ -105,6 +108,9 @@ export function Comparison({
           );
         })}
       </div>
+      {evidence?.[0] && evidence[1] && (
+        <Analysis profiles={[evidence[0], evidence[1]]} />
+      )}
       <div className="statSwitch">
         <WindowPicker
           value={period}

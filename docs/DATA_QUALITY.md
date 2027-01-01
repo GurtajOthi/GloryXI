@@ -36,3 +36,7 @@ Require unique shots, valid attribution, matching goal events and score, compati
 ## 4D.3 · [Historical domestic evidence](HISTORICAL_PERFORMANCE.md)
 
 Provider ID plus spelling evidence is required across seasons. Retain reviewed aliases with source and historical club. No roster edits. All 96 former participants have evidence, even when none link. Preserve unknown exposure and hold non-comparable clocks in interrupted fixtures.
+
+## Section 4E
+
+[4E audit](NORMALIZATION.md) preserved 78,260 appearances. Do not add overlapping exception counts. 13,752 appearance rows lack permanent linkage, 41 lack valid exposure, 231 have shot discrepancies and 711 specialist rows lack a matched denominator. No automatic identity or time repairs. Exclude affected pairs, retain other evidence. Membership, positional readiness, statistical evidence, future gameplay, publication and commercial permissions remain independent. No public normalized export. Private data rights remain open.

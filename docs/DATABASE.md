@@ -40,3 +40,7 @@ Stage privately, validate, mark verified, then set published_at in a single tran
 ## 4D.3 · [Historical domestic evidence](HISTORICAL_PERFORMANCE.md)
 
 A second PGlite store keeps previous history independently recoverable. Migration 007 indexes player and competition dates. Migration 008 keeps unmatched observations by provider and match without a canonical player key. The linked and held partitions are inserted together and must be disjoint. Use the immutable pair of digests to join histories by permanent player ID.
+
+## Section 4E
+
+The private [normalization workspace](NORMALIZATION.md) adds a content-addressed derived file index beside existing database revisions. Only an atomic pointer changes. Keep the pinned PostgreSQL-compatible identities and migrations unchanged. No client database download.

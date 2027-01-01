@@ -12,6 +12,8 @@ for (const path of ['.next/static', '.next/server']) {
         'Performance pilot',
         'Compare last five with previous five',
         '.private-data/prior',
+        'Position percentiles',
+        '.private-data/normalization',
         'Performance period',
         'Pin for comparison',
         '.private-data/season',

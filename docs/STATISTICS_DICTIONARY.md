@@ -14,3 +14,7 @@ The [expanded audit](SEASON_PERFORMANCE.md) inventories 149 numeric keys observe
 ## 4D.3 · [Historical domestic evidence](HISTORICAL_PERFORMANCE.md)
 
 139 historical numeric keys also appear in the 149 current fields. Current-only keys include physical tracking, line-breaking passes, fantasy assists and errors leading to shots. Key overlap does not establish semantic stability. Compare regulation minutes, counts and matched attempts under shared parsing and domain checks. Advanced values retain model uncertainty. Non-penalty shot pricing and tactical starting slots live in separate diagnostic exports.
+
+## Section 4E
+
+The [4E methods](NORMALIZATION.md) extend both frozen dictionaries. reliability.csv covers 149 keys by season with direct, event, derived, corroborated-zero, missing and applicable counts. Absent schema fields are blank. Grades A standard exposure, B sample gate, C confidence adjustment, D supplementary, E display and F withheld are conservative triage. Pair definitions and K are in methods.csv. Exploratory descriptive comparisons do not upgrade field grades. See chronology.csv for the seven independently tested targets.
