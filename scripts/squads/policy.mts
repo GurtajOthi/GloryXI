@@ -20,6 +20,7 @@ export interface Sheet {
   role: Position | null;
 }
 export type Modern = PlayerRow & {
+  officialId?: string;
   departed: boolean;
   pitch: string | null;
   aliases: string[];
