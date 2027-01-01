@@ -1,3 +1,7 @@
+# Active handoff · 4D.3 · #38
+
+All five historical leagues complete. Start with `pnpm prior --validate` and `pnpm season --validate`. No further requests required. Final private history 501ce42273a9587212b81c39c39f2a9dd2ef925136105f63d0dfc2c9fe3aa80d. Tested rollback to 5dc8409a6a3a29647dc961348acd5842989fe4e92342c40a5a8d83eac7f63095 and replay. Preserve .private-data/prior including aliases.json, original caches, roster and current revision. [Report and replay](HISTORICAL_PERFORMANCE.md). Last quota 2,536. Resolve unmatched identities only with new evidence. Issues #19, #34, #36 and #38 remain open. No publication, scoring or 4E authorized. Earlier batch entries below are historical.
+
 # 4D.3 · feature/historical-form · #38
 
 Current revision verified against ccc9aca and copied alongside the reviewed roster under .private-data/prior. All five previous schedules agree with the club catalogue and ordered pairs. 140 match resources cached, 8,620 initially missing. Check fetch.log and access.ndjson before resuming. Run pnpm prior:fetch offline, then PITCH_BUDGET=150 pnpm prior:fetch eng-1 for outstanding items in one league at a time. No parallel jobs. Stop on quota or invalid cache warnings. Pending identity links, replay, form, UI and validation.

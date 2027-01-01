@@ -92,3 +92,7 @@ Local verification · frozen install, types, lint, formatting, 141 Vitest and 24
 ## Domestic season · 4D.2
 
 [4D.2 runbook](SEASON_PERFORMANCE.md) covers all five private batches. Restored the pre-overlay revision and reproduced the final head offline. Local checks passed including 155 tests and 28 browser cases. Keep #19, #34 and #36 open for evidence and permission follow-up.
+
+## 4D.3 · [Historical domestic evidence](HISTORICAL_PERFORMANCE.md)
+
+Completed private previous-season acquisition, alias review, immutable rollback, window exports and Squad Room comparisons under #38. 1,752 fixtures and 54,336 historical appearances. Local frozen install, typecheck, lint, format, 165 tests, build, production isolation and 30 browser cases passed. Verification and rights follow-up remain open.

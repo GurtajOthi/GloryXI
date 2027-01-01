@@ -57,3 +57,7 @@ At observed payload mix approximately 0.11 GiB for 764 matches and 0.26 GiB for 
 ## Domestic season · 4D.2
 
 Use the [season runbook](SEASON_PERFORMANCE.md) for all five leagues. Open /dev/players and select Season stats, then inspect one player and pin to compare with another. Compare like scopes and complete fields only. The pilot remains available independently.
+
+## 4D.3 · [Historical domestic evidence](HISTORICAL_PERFORMANCE.md)
+
+The dev Squad Room loads two profiles on demand when the pinned digests match. Current kit and registered role are identity context. Match clubs appear separately. Use the period control to compare seasons, recent games or calendar days. No API calls during play.

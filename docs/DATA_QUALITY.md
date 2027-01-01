@@ -32,3 +32,7 @@ See [private season review](SQUADS.md) for the 4C.2 membership gates, youth poli
 ## Domestic season · 4D.2
 
 Require unique shots, valid attribution, matching goal events and score, compatible shooter counts and non-own goals. For positive timed participation with passing evidence, explicit zero goals, no attempts and no contrary shooting value, mark omitted attempts and on-target counts as corroborated zeros. This uses related feeds and cannot detect common omissions. Outfield coverage rose from 11,523 to 21,096 of 22,382. Hold reconstruction for 89 matches. Flag 92 count disagreements. Preserve 17 exposure exceptions (11 larger disagreements, four missing and two resumed stints). Keep advanced clocks separate. Nine keeper boundary warnings require review. See [audit](SEASON_PERFORMANCE.md).
+
+## 4D.3 · [Historical domestic evidence](HISTORICAL_PERFORMANCE.md)
+
+Provider ID plus spelling evidence is required across seasons. Retain reviewed aliases with source and historical club. No roster edits. All 96 former participants have evidence, even when none link. Preserve unknown exposure and hold non-comparable clocks in interrupted fixtures.
