@@ -14,6 +14,17 @@ export default async function Page() {
       if (error.code !== 'ENOENT') throw error;
     }
   }
+  try {
+    const root = '.private-data/season/';
+    const { key } = JSON.parse(await readFile(root + 'head.json', 'utf8'));
+    if (!/^[a-f0-9]{64}$/.test(key)) throw Error('Invalid revision');
+    const { index } = JSON.parse(
+      await readFile(root + key + '/revision.json', 'utf8'),
+    );
+    return <Explorer reports={reports} index={index} revision={key} />;
+  } catch (error) {
+    if (error.code !== 'ENOENT') throw error;
+  }
   let profiles = {};
   try {
     profiles = JSON.parse(

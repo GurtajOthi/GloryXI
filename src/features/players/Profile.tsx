@@ -87,7 +87,10 @@ export function Profile({
     ...new Set(recent(appearances, appearances.length).map((g) => g.club)),
   ];
   const [selected, select] = useState(clubs[0]);
-  const games = appearances.filter((g) => g.club === selected);
+  const games = appearances.filter(
+    (g) => selected === 'all' || selected === g.club || selected === g.league,
+  );
+  const competitions = [...new Set(appearances.map((g) => g.league))];
   const exposure = summarize(games, 'minutes_played');
   const minutes = exposure.complete ? exposure.value : null;
   const history = recent(games, games.length);
@@ -108,16 +111,19 @@ export function Profile({
   return (
     <section className="statProfile">
       <div className="statHero">{hero}</div>
-      {clubs.length > 1 && (
+      {(clubs.length > 1 || findClub(clubs[0] ?? '')) && (
         <div className="statSwitch spell">
           <b>Match club</b>
-          {clubs.map((id) => (
+          {[
+            ...clubs,
+            ...(clubs.length > 1 ? ['all', ...competitions] : []),
+          ].map((id) => (
             <button
               key={id}
               aria-pressed={id === selected}
               onClick={() => select(id)}
             >
-              {findClub(id)?.name ?? id}
+              {id === 'all' ? 'Combined' : (findClub(id)?.name ?? id)}
             </button>
           ))}
         </div>
@@ -136,6 +142,18 @@ export function Profile({
         ))}
       </div>
       <div className="statBody">
+        {games.some((g) => g.flags?.length) && (
+          <p>
+            Review flags ·{' '}
+            {[...new Set(games.flatMap((g) => g.flags ?? []))].join(' · ')}
+          </p>
+        )}
+        {games.some((g) => g.source?.total_shots) && (
+          <p>
+            {games.filter((g) => g.source?.total_shots).length} zero-shot games
+            inferred from reconciled events.
+          </p>
+        )}
         {!exposure.complete && (
           <p>
             Minutes under review · {exposure.count}/{games.length} appearances
@@ -266,7 +284,7 @@ export function Profile({
             )}
           </>
         )}
-        <p>PitchAPI · Domestic league · 1 Jan 2027 · Private pilot</p>
+        <p>PitchAPI · Domestic league · 1 Jan 2027 · Private season</p>
       </div>
     </section>
   );

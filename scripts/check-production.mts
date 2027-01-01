@@ -10,6 +10,9 @@ for (const path of ['.next/static', '.next/server']) {
     if (
       [
         'Performance pilot',
+        'Pin for comparison',
+        '.private-data/season',
+        '/dev/players/stats',
         '.private-data/performance',
         'Player performance',
         'Search clubs',

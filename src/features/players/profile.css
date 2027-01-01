@@ -243,3 +243,112 @@
   color: #b8ff43;
   text-decoration: underline;
 }
+.statProfile .spell {
+  flex-wrap: wrap;
+}
+.compareButtons {
+  display: flex;
+  align-items: center;
+  padding: 9px 48px 9px 14px;
+  background: #101e35;
+}
+.compareButtons button {
+  color: #b8ff43;
+  min-height: 40px;
+  cursor: pointer;
+  font-weight: 700;
+  font-size: 14px;
+}
+.duo {
+  text-align: center;
+  background:
+    radial-gradient(ellipse at top, #253f69, transparent 55%), #0d172b;
+}
+.duo h2 {
+  font-size: 32px;
+  text-transform: uppercase;
+  margin-top: 12px;
+}
+.duoTop {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  padding: 8px;
+}
+.duoTop > div {
+  min-width: 0;
+}
+.duoTop svg {
+  margin: auto;
+  max-width: 92%;
+  height: auto;
+  filter: drop-shadow(0 8px 9px #050a15aa);
+}
+.duoTop strong {
+  display: block;
+  font-size: clamp(20px, 3vw, 31px);
+  line-height: 1.04;
+  text-transform: uppercase;
+  overflow-wrap: anywhere;
+}
+.duo span,
+.duo small {
+  color: #b3c2d9;
+  font-size: 13px;
+}
+.duo .statSwitch {
+  padding: 10px 14px;
+  background: #172a46;
+}
+.duoRow {
+  display: grid;
+  align-items: center;
+  grid-template-columns: 1fr 1.4fr 1fr;
+  margin: 0 12px;
+  padding: 8px 0;
+  border-bottom: 1px solid #ffffff17;
+  font-variant-numeric: tabular-nums;
+  font-weight: 750;
+}
+.duoRow small {
+  display: block;
+  font-weight: 400;
+  font-size: 11px;
+}
+.squadroom .duo p {
+  padding: 12px 18px;
+  color: #b3c2d9;
+}
+.duo .statSwitch button {
+  padding: 0 10px;
+  background: #243854;
+  border-radius: 9px;
+  color: white;
+  font-size: 13px;
+  cursor: pointer;
+  min-height: 44px;
+}
+.duo .statSwitch button[aria-pressed='true'] {
+  background: #b8ff43;
+  color: #071120;
+  font-weight: 800;
+}
+.squadroom .duoRow small {
+  font-weight: 500;
+  font-size: 11px;
+  letter-spacing: 0;
+  text-transform: none;
+}
+@media (max-width: 400px) {
+  .duo .statSwitch {
+    padding: 6px;
+  }
+  .duo .statSwitch button {
+    padding: 0 6px;
+  }
+  .duo .statSwitch b {
+    font-size: 11px;
+  }
+  .duoTop svg {
+    width: 105px;
+  }
+}

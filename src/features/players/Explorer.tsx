@@ -16,6 +16,7 @@ import {
 } from './model';
 import { positions, previewRoles, supports } from './compatibility';
 import './players.css';
+import { Comparison } from './Comparison';
 import { Profile } from './Profile';
 import type { Game } from './performance';
 
@@ -105,11 +106,43 @@ function details(p: PlayerRow, report: SquadReport, compact = false) {
 }
 export default function Explorer({
   reports,
-  profiles = {},
+  profiles: initial = {},
+  index = {},
+  revision,
 }: {
   reports: SquadReport[];
   profiles?: Record<string, Game[]>;
+  index?: Record<
+    string,
+    { apps: number; minutes: number | null; complete: boolean }
+  >;
+  revision?: string;
 }) {
+  const [profiles, setProfiles] = useState(initial);
+  const [failure, fail] = useState('');
+  const [pinned, pin] = useState<PlayerRow>();
+  const [comparing, compare] = useState(false);
+  const [volume, changeVolume] = useState('');
+  async function open(p: PlayerRow) {
+    inspect(p);
+    compare(false);
+    fail('');
+    modal.current?.showModal();
+    if (!index[p.id] || profiles[p.id]) return;
+    try {
+      const res = await fetch(
+        '/dev/players/stats?revision=' +
+          revision +
+          '&player=' +
+          encodeURIComponent(p.id),
+      );
+      if (!res.ok) throw Error();
+      const data = await res.json();
+      setProfiles((current) => ({ ...current, [p.id]: data }));
+    } catch {
+      fail(p.id);
+    }
+  }
   const [club, select] = useState(''),
     [league, filter] = useState(''),
     [query, search] = useState(''),
@@ -138,9 +171,26 @@ export default function Explorer({
   );
   const shown = players
     .filter((p) => {
+      const x = index[p.id];
+      if (!volume) return true;
+      if (!x) return false;
+      return volume === 'few'
+        ? x.apps <= 5
+        : volume === 'regular'
+          ? x.apps >= 10
+          : x.minutes != null &&
+            (volume === 'short' ? x.minutes < 180 : x.minutes >= 900);
+    })
+    .filter((p) => {
       switch (quality) {
         case 'stats':
-          return !!profiles[p.id];
+          return !!index[p.id] || !!profiles[p.id];
+        case 'complete':
+          return index[p.id]?.complete;
+        case 'partial':
+          return index[p.id] && !index[p.id]?.complete;
+        case 'absent':
+          return !index[p.id] && !profiles[p.id];
         case 'multi':
           return p.ready && p.secondary.length > 0;
         case 'pending':
@@ -168,6 +218,7 @@ export default function Explorer({
   const ready = players.filter((p) => p.ready).length;
   function reset() {
     setQuality('');
+    changeVolume('');
     setRole('');
     setScope('any');
     extend(36);
@@ -326,7 +377,28 @@ export default function Explorer({
               </select>
             </div>
             <div className="labControls">
-              {Object.keys(profiles).length > 0 && (
+              {pinned && (
+                <button className="showStats" onClick={() => pin(undefined)}>
+                  Comparing · {pinned.name} ×
+                </button>
+              )}
+              {revision && (
+                <select
+                  aria-label="Playing time"
+                  value={volume}
+                  onChange={(e) => {
+                    changeVolume(e.target.value);
+                    extend(36);
+                  }}
+                >
+                  <option value="">Any exposure</option>
+                  <option value="few">1–5 appearances</option>
+                  <option value="regular">10+ appearances</option>
+                  <option value="short">Under 180 min</option>
+                  <option value="long">900+ min</option>
+                </select>
+              )}
+              {(revision || Object.keys(profiles).length > 0) && (
                 <button
                   className="showStats"
                   aria-pressed={quality === 'stats'}
@@ -335,8 +407,8 @@ export default function Explorer({
                     setQuality(quality === 'stats' ? '' : 'stats');
                   }}
                 >
-                  Performance pilot ·{' '}
-                  {players.filter((p) => profiles[p.id]).length}
+                  Season stats ·{' '}
+                  {players.filter((p) => index[p.id] || profiles[p.id]).length}
                 </button>
               )}
               <select
@@ -348,7 +420,10 @@ export default function Explorer({
                 }}
               >
                 <option value="">All records</option>
-                <option value="stats">Performance pilot</option>
+                <option value="stats">Season stats</option>
+                <option value="complete">Core checks passed</option>
+                <option value="partial">Partial or flagged</option>
+                <option value="absent">No linked games</option>
                 <option value="multi">Multi-position</option>
                 <option value="pending">All holds</option>
                 <option value="role">Role missing</option>
@@ -410,8 +485,7 @@ export default function Explorer({
                       aria-label={'Inspect ' + p.name}
                       style={{ '--kit': c.primary } as CSSProperties}
                       onClick={() => {
-                        inspect(p);
-                        modal.current?.showModal();
+                        void open(p);
                       }}
                     >
                       <span className="roleTag">{info(p)}</span>
@@ -493,43 +567,80 @@ export default function Explorer({
           </button>
           {player &&
             report &&
-            (profiles[player.id] ? (
-              <Profile
-                key={player.id}
-                games={profiles[player.id]!}
-                keeper={player.primary === 'GK'}
-                hero={
-                  <>
-                    <Shirt p={player} size={155} />
-                    <div>
-                      <b>
-                        {
-                          competitions.find(
-                            (c) => c.id === findClub(player.clubId)?.leagueId,
-                          )?.name
-                        }{' '}
-                        · 26/27
-                      </b>
-                      <h2 id="person" className="display">
-                        {player.name}
-                      </h2>
-                      <span>
-                        {findClub(player.clubId)?.name} ·{' '}
-                        {player.nations.map(nation).join(', ')}
-                      </span>
-                      <strong>
-                        {info(player)}{' '}
-                        {player.number != null ? ' · #' + player.number : ''}
-                      </strong>
-                    </div>
-                  </>
-                }
-                details={details(player, report, true)}
+            (comparing &&
+            pinned &&
+            profiles[pinned.id] &&
+            profiles[player.id] ? (
+              <Comparison
+                a={pinned}
+                b={player}
+                first={profiles[pinned.id]!}
+                second={profiles[player.id]!}
+                back={() => compare(false)}
               />
+            ) : profiles[player.id] ? (
+              <>
+                <div className="compareButtons">
+                  {pinned && pinned.id !== player.id ? (
+                    <button onClick={() => compare(true)}>
+                      Compare with {pinned.name}
+                    </button>
+                  ) : (
+                    <button
+                      onClick={() => {
+                        pin(pinned ? undefined : player);
+                        modal.current?.close();
+                      }}
+                    >
+                      {pinned ? 'Clear comparison' : '＋ Pin for comparison'}
+                    </button>
+                  )}
+                </div>
+                <Profile
+                  key={player.id}
+                  games={profiles[player.id]!}
+                  keeper={player.primary === 'GK'}
+                  hero={
+                    <>
+                      <Shirt p={player} size={155} />
+                      <div>
+                        <b>
+                          {
+                            competitions.find(
+                              (c) => c.id === findClub(player.clubId)?.leagueId,
+                            )?.name
+                          }{' '}
+                          · 26/27
+                        </b>
+                        <h2 id="person" className="display">
+                          {player.name}
+                        </h2>
+                        <span>
+                          {findClub(player.clubId)?.name} ·{' '}
+                          {player.nations.map(nation).join(', ')}
+                        </span>
+                        <strong>
+                          {info(player)}{' '}
+                          {player.number != null ? ' · #' + player.number : ''}
+                        </strong>
+                      </div>
+                    </>
+                  }
+                  details={details(player, report, true)}
+                />
+              </>
             ) : (
               <>
                 {details(player, report)}
-                <p>Performance statistics pending</p>
+                <p>
+                  {failure === player.id
+                    ? 'Could not load this revision. Refresh and retry.'
+                    : index[player.id]
+                      ? 'Loading match history…'
+                      : player.providerLinked
+                        ? 'No confirmed appearance in this snapshot.'
+                        : 'No linked match history. Identity review pending.'}
+                </p>
               </>
             ))}
         </dialog>

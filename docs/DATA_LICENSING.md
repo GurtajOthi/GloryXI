@@ -27,3 +27,7 @@ Underlying competition, player, name, database, image and trademark rights are e
 ## 4D.1 review · 1 January 2027
 
 [PitchAPI terms](https://pitchapi.dev/terms) allow internal and commercial products at the service level while disclaiming underlying competition, third-party and media rights. No substitute API or bulk data resale. Keep pilot exports and the database private. Confirm upstream rights, retention, attribution, public display and commercial derivatives before release. No portrait or crest clearance.
+
+## Domestic season · 4D.2
+
+Keep matches, overlays, screenshots and report archives in private storage. Provider access alone does not resolve upstream rights, retention, attribution, public display or commercial reuse of derived metrics. No production clearance granted.
