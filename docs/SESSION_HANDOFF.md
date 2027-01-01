@@ -68,3 +68,7 @@ Private performance snapshot b6c733a28dfa, 253 fixtures including prior-season e
 ### A · Premier League
 
 180/180. 5,550 appearances, 5,544 linked observations. Private batch pointer eng-1.json. Continue with node scripts/season/checkpoint.mts esp-1 after acquisition.
+
+### B · La Liga
+
+172/172. 5,440 appearances, 5,300 linked. Preserve the resumed fixture holds and emergency keeper separately. Next node scripts/season/checkpoint.mts ita-1.

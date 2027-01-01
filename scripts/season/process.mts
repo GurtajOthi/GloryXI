@@ -1,3 +1,4 @@
+import { zeroSupported } from './rules.mts';
 import { readFileSync, existsSync, mkdirSync } from 'node:fs';
 import { list, record, save, id, type RecordData } from '../pitch/client.mts';
 import { lineup, statRows } from '../pitch/measure.mts';
@@ -211,15 +212,7 @@ export function processLeague(i: number) {
       const s = r.stats;
       const own = attributed.filter((x) => record(x.player).id === r.pid);
       r.shots = own.length;
-      if (
-        complete &&
-        !own.length &&
-        s.total_shots === undefined &&
-        s.minutes_played != null &&
-        s.minutes_played > 0 &&
-        s.accurate_passes != null &&
-        s.goals === 0
-      ) {
+      if (zeroSupported(complete, own.length, s)) {
         for (const k of ['total_shots', 'ShotsOnTarget'])
           if (s[k] == null) {
             s[k] = 0;
