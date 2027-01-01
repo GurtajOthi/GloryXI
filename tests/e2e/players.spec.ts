@@ -20,6 +20,16 @@ test('browses and filters a private pilot without rating cues', async ({
     ).toBe(true);
   }
   await page.getByRole('button', { name: 'All clubs' }).click();
+  expect(await cards.count()).toBeLessThanOrEqual(36);
+  const more = page.locator('.moreSquads');
+  if (await more.count()) {
+    await more.click();
+    expect(await cards.count()).toBeGreaterThan(36);
+  }
+  await page.getByRole('searchbox').fill('Arsenal');
+  await expect(cards.first()).toContainText('ARS');
+  await page.getByRole('searchbox').clear();
+  await page.getByLabel('Role scope').selectOption('primary');
   await page.getByLabel('League', { exact: true }).selectOption('esp-1');
   await page.getByLabel('Club', { exact: true }).selectOption('BAR');
   await expect(cards.first()).toContainText('BAR');

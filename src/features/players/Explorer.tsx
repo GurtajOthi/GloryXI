@@ -142,7 +142,7 @@ export default function Explorer({ reports }: { reports: SquadReport[] }) {
             </h1>
             <p>
               2026/27 · Local review · {reports.length} clubs ·{' '}
-              {reports.reduce((sum, r) => sum + r.sourceCount, 0)} candidates
+              {reports.reduce((sum, r) => sum + r.players.length, 0)} candidates
             </p>
           </div>
           <select

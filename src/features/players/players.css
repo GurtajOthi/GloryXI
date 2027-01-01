@@ -427,3 +427,8 @@
 .squadroom .teamTabs select {
   flex: 1;
 }
+@media (max-width: 1050px) {
+  .playerTools label {
+    grid-column: 1/-1;
+  }
+}
