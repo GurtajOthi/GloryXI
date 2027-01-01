@@ -40,3 +40,5 @@ Batch D · deu-1 · eee6cdb9de · 514 observations, 462 supported memberships, 3
 Batch E · fra-1 · 97f53ecca7 · 481 observations, 435 supported memberships, 362 local role matches, 119 excluded or pending. Private only.
 
 4C.3 evidence checkpoint · offline membership and provider queues in .private-data/reconciliation. 31 of 57 identities corroborated, 167 of 239 memberships supported. 70 earlier club links and 14 same-club aliases across 476 sheet pairs. Historical schedules preserved. Position audit and transactional staging follow.
+
+Position review staged under ef812f009a0c. Replayed twice and rolled the SQL head to 3bc199f01014 and back. Recovery uses pnpm review:squads --stage then pnpm squads --report with the ignored reconciliation inputs. Keep 4C.2 caches and both checkpoints.

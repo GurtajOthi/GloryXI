@@ -37,6 +37,8 @@ export interface Review {
   >;
 }
 export interface PlayerRow {
+  roleTier?: string;
+  providerLinked?: boolean;
   aliases?: string[];
   confidence?: string;
   senior?: boolean | null;
