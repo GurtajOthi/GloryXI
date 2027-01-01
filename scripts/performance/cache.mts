@@ -19,7 +19,7 @@ export function pathFor(match: string, key: string) {
   return '/matches/' + id(match, 'm') + '/' + key;
 }
 export const plan = () =>
-  JSON.parse(readFileSync(root + '/plan.json', 'utf8')) as {
+  JSON.parse(readFileSync(root + '/exposure.json', 'utf8')) as {
     pin: string;
     matches: string[];
     players: Record<
@@ -35,7 +35,9 @@ export const plan = () =>
     >;
   };
 export async function acquire(key: string, budget: number) {
-  if (!['players', 'advanced/players', 'shots'].includes(key))
+  if (
+    !['players', 'advanced/players', 'shots', 'events', 'lineups'].includes(key)
+  )
     throw Error('Unknown resource');
   const get = client(budget, cache);
   const missing = [...new Set(plan().matches)]

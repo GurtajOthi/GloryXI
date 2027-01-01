@@ -52,3 +52,7 @@ Batch E · fra-1 · 97f53ecca7 · 481 observations, 435 supported memberships, 3
 Position review staged under ef812f009a0c. Replayed twice and rolled the SQL head to 3bc199f01014 and back. Recovery uses pnpm review:squads --stage then pnpm squads --report with the ignored reconciliation inputs. Keep 4C.2 caches and both checkpoints.
 
 Offline comparisons · pnpm audit:squads. 131 natural, 341 strict and 659 experimental layouts. Of 1,452 strict partial cases, 373 include at least one club without a legal choice. No production rule changes.
+
+## 4D.1 checkpoint
+
+Private performance snapshot b6c733a28dfa, 253 fixtures including prior-season exposure control. Replay with pnpm stats and pnpm stats --validate. No further acquisition required.

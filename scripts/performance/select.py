@@ -43,3 +43,10 @@ dest=root/'plan.json'
 if dest.exists(): assert dest.read_text()==plan
 else: dest.write_text(plan)
 print(len(matches),len(sample),collections.Counter(p['role'] for p in sample.values()),len(set(sample)&set(past)))
+# Prior-season exposure control, 24 fixtures from one club plus four league checks.
+previous=resource('/leagues/l_4WFCIZ/matches?season=2025%2F2026&status=played')
+control=sorted([m for m in previous['matches'] if m['status']=='finished' and 't_1gkhxH' in (m['home_team']['id'],m['away_team']['id'])],key=lambda m:m['date'])[-24:]
+extended=json.dumps(dict(pin=pin,players=sample,matches=sorted(set(matches)|{m['id'] for m in control})))
+dest=root/'exposure.json'
+if dest.exists(): assert dest.read_text()==extended
+else: dest.write_text(extended)
