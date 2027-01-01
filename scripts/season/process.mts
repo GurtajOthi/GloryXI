@@ -1,3 +1,4 @@
+import { ratifiedEnd } from '../prior/plan.mts';
 import { zeroSupported } from './rules.mts';
 import { readFileSync, existsSync, mkdirSync } from 'node:fs';
 import { list, record, save, id, type RecordData } from '../pitch/client.mts';
@@ -112,6 +113,14 @@ export function processLeague(i: number, prior?: HistoricalInput) {
     );
     if (codes.some((c) => !c || c.leagueId !== league))
       throw Error('Club mapping');
+    const end = prior
+      ? ratifiedEnd(
+          String(m.date),
+          codes.map((c) => c!.id),
+          m.score_home,
+          m.score_away,
+        )
+      : undefined;
     const get = (k: string) => {
       const path = '/matches/' + match + '/' + k;
       const { data, at } = load(path, prior?.directory);
@@ -160,11 +169,12 @@ export function processLeague(i: number, prior?: HistoricalInput) {
         continue;
       }
       const flags: string[] = [];
+      if (end) flags.push('ratified early finish · advanced clock excluded');
       const minutes = stats.minutes_played ?? null;
       const clock =
         state === 'review'
           ? null
-          : Math.min(90, Number(exit?.minute ?? 90)) -
+          : Math.min(end ?? 90, Number(exit?.minute ?? 90)) -
             Math.min(90, Number(entry?.minute ?? 0));
       if (clock === null || minutes === null || Math.abs(clock - minutes) > 1) {
         flags.push(
@@ -176,8 +186,9 @@ export function processLeague(i: number, prior?: HistoricalInput) {
         );
         delete stats.minutes_played;
       }
-      if (a) flatten(a, stats);
-      else flags.push('advanced missing');
+      if (a) {
+        if (!end) flatten(a, stats);
+      } else flags.push('advanced missing');
       stats.yellow = own.filter((e) => e.event_type === 'yellowcard').length;
       stats.red = own.filter((e) => e.event_type === 'redcard').length;
       const role = String(person?.primary ?? 'unknown');

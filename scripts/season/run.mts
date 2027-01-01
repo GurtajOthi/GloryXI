@@ -65,7 +65,8 @@ for (const [i, b] of batches.entries()) {
 if (
   batches.length !== 5 ||
   new Set(rows.map((r) => r.match + r.id)).size !== rows.length ||
-  new Set(rows.map((r) => r.club)).size !== 96
+  new Set((previous ? rows.concat(unlinked) : rows).map((r) => r.club)).size !==
+    96
 )
   throw Error('Invalid season');
 const selection = rows.filter(
@@ -93,6 +94,7 @@ const data = {
   observed: new Date(cutoff).toISOString(),
   batches,
   rows,
+  ...(previous ? { held: unlinked } : {}),
   sums,
 };
 const key = digest(data);

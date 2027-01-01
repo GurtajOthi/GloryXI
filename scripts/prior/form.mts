@@ -22,10 +22,7 @@ const read = (path: string) =>
 const { key } = read('head');
 const { baseline, index } = read(key + '/revision');
 const current = read(baseline + '/revision').index;
-const ids = new Set([
-  ...Object.keys(index),
-  ...Object.keys(read(baseline + '/revision').index),
-]);
+const ids = new Set([...Object.keys(index), ...Object.keys(current)]);
 const asOf = process.argv[2] ?? observedDay;
 if (asOf > observedDay || !/^\d{4}-\d\d-\d\d$/.test(asOf))
   throw Error('Unsupported observation');
@@ -34,7 +31,7 @@ mkdirSync(directory, { recursive: true });
 const dest = directory + '/form-' + asOf + '.ndjson';
 const file = createWriteStream(dest + '.' + process.pid, { mode: 0o600 });
 for (const id of ids) {
-  if (!/^[a-f0-9-]{36}$/.test(id)) throw Error('Invalid ID');
+  if (!/^[-a-zA-Z0-9_]{1,80}$/.test(id)) throw Error('Invalid ID');
   const games: Game[] = [baseline, key].flatMap((k) => {
     const path = k + '/profiles/' + id;
     if (!existsSync(root + '/' + path + '.json')) {

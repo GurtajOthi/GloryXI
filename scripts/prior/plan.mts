@@ -89,3 +89,15 @@ export function paths(i: number) {
     resources.map((k) => '/matches/' + id(m.id, 'm') + '/' + k),
   );
 }
+
+// The competition ratified the score at abandonment. No extrapolation to 90.
+export function ratifiedEnd(
+  date: string,
+  clubs: string[],
+  home: unknown,
+  away: unknown,
+) {
+  if (date !== '2026-05-17' || clubs.join('/') !== 'c110/c096') return;
+  if (home !== 0 || away !== 0) throw Error('Recheck ratified result');
+  return 22;
+}

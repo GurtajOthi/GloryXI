@@ -107,3 +107,9 @@ it('requires the known provider key before using transcribed names', () => {
   expect(links.identify('p_000001', 'José Ramos')).toBeUndefined();
   expect(links.identify('p_000002', 'Jose Silva')).toBeUndefined();
 });
+it('limits a ratified early finish to the reviewed clubs, day and result', async () => {
+  const { ratifiedEnd } = await import('../../scripts/prior/plan.mts');
+  expect(ratifiedEnd('2026-05-17', ['c110', 'c096'], 0, 0)).toBe(22);
+  expect(ratifiedEnd('2026-05-16', ['c110', 'c096'], 0, 0)).toBeUndefined();
+  expect(() => ratifiedEnd('2026-05-17', ['c110', 'c096'], 1, 0)).toThrow();
+});
