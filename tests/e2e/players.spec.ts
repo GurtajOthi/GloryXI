@@ -21,6 +21,7 @@ test('browses and filters a private pilot without rating cues', async ({
   }
   await page.getByRole('button', { name: 'All clubs' }).click();
   await page.getByLabel('League', { exact: true }).selectOption('esp-1');
+  await page.getByLabel('Club', { exact: true }).selectOption('BAR');
   await expect(cards.first()).toContainText('BAR');
   await page.getByLabel('Position', { exact: true }).selectOption('GK');
   await expect(cards.first()).toContainText('GK');

@@ -24,3 +24,5 @@ Use [the local preview](http://127.0.0.1:3000/?squad=lab) and choose Full XI. If
 Batch A · eng-1 · a122ae45fe · 554 observations, 514 supported memberships, 452 local role matches, 102 excluded or pending. Private only.
 
 Batch B · esp-1 · a93b5ba3d4 · 546 observations, 497 supported memberships, 444 local role matches, 102 excluded or pending. Private only.
+
+Batch C · ita-1 · 50463fbb67 · 573 observations, 545 supported memberships, 475 local role matches, 98 excluded or pending. Private only.

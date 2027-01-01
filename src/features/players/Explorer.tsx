@@ -7,7 +7,13 @@ import { ClubJersey, ClubMonogram } from '../clubs/Art';
 import { findClub } from '@/data/clubs/catalogue';
 import { competitions } from '@/data/clubs/leagues';
 import { roles } from '@/engine/formations';
-import { nation, matches, type PlayerRow, type SquadReport } from './model';
+import {
+  key,
+  nation,
+  matches,
+  type PlayerRow,
+  type SquadReport,
+} from './model';
 import './players.css';
 
 function Shirt({ p, size }: { p: PlayerRow; size: number }) {
@@ -35,13 +41,15 @@ function details(p: PlayerRow, report: SquadReport) {
       <p>{p.full && p.full !== p.name ? p.full : null}</p>
       <p>
         {findClub(p.clubId)?.name} · {p.season.replace('-', '/')} ·{' '}
-        {p.nations.map(nation).join(', ')}
+        {p.nations.map(nation).join(', ') || 'Unknown'}
       </p>
       <dl>
         {[
           ['Position', info(p)],
           ['Profile role', p.positionLabel || 'Unspecified'],
           ['Squad listing', p.member ? 'Matched' : 'Review'],
+          ['Role evidence', p.confidence ?? 'Pilot review'],
+          ['Competitive appearance', p.senior ? 'Supported' : 'Unknown'],
           ['Shirt', p.number ?? 'Unconfirmed'],
           ['Born', p.born ?? 'Unconfirmed'],
           ['Loan', p.parent ? 'From ' + p.parent : 'Unconfirmed'],
@@ -72,11 +80,13 @@ function details(p: PlayerRow, report: SquadReport) {
   );
 }
 export default function Explorer({ reports }: { reports: SquadReport[] }) {
-  const [club, select] = useState(reports[0]?.code ?? ''),
+  const [club, select] = useState(''),
     [league, filter] = useState(''),
     [query, search] = useState(''),
     [role, setRole] = useState(''),
     [country, setCountry] = useState(''),
+    [scope, setScope] = useState('any'),
+    [limit, extend] = useState(36),
     [sort, order] = useState('shirt'),
     [player, inspect] = useState<PlayerRow>();
   const modal = useRef<HTMLDialogElement>(null);
@@ -85,8 +95,20 @@ export default function Explorer({ reports }: { reports: SquadReport[] }) {
   );
   const chosen = pool.filter((r) => !club || club === r.code);
   const players = chosen.flatMap((r) => r.players);
+  const clubs = new Set(
+    chosen
+      .filter((r) => {
+        const c = findClub(r.code)!;
+        return [c.name, c.code, c.shortName, ...c.aliases].some((n) =>
+          key(n).includes(key(query)),
+        );
+      })
+      .map((r) => findClub(r.code)!.id),
+  );
   const shown = players
-    .filter((p) => matches(p, query, role, country))
+    .filter((p) =>
+      matches(p, clubs.has(p.clubId) ? '' : query, role, country, scope),
+    )
     .sort(
       (a, b) =>
         (sort === 'shirt' ? (a.number ?? 1000) - (b.number ?? 1000) : 0) ||
@@ -95,6 +117,8 @@ export default function Explorer({ reports }: { reports: SquadReport[] }) {
   const ready = players.filter((p) => p.ready).length;
   function reset() {
     setRole('');
+    setScope('any');
+    extend(36);
     setCountry('');
     search('');
   }
@@ -117,7 +141,7 @@ export default function Explorer({ reports }: { reports: SquadReport[] }) {
               Squad <em>room</em>
             </h1>
             <p>
-              2026/27 · Local pilot ·{' '}
+              2026/27 · Local review · {reports.length} clubs ·{' '}
               {reports.reduce((sum, r) => sum + r.sourceCount, 0)} candidates
             </p>
           </div>
@@ -139,7 +163,10 @@ export default function Explorer({ reports }: { reports: SquadReport[] }) {
           </select>
         </div>
         {!reports.length ? (
-          <p>Run pnpm players --pilot locally to load reviewed candidates.</p>
+          <p>
+            Run pnpm players --pilot or pnpm squads --all locally to load
+            reviewed candidates.
+          </p>
         ) : (
           <>
             <div className="teamTabs">
@@ -153,24 +180,24 @@ export default function Explorer({ reports }: { reports: SquadReport[] }) {
               >
                 All clubs
               </button>
-              {reports.map((r) => {
-                const c = findClub(r.code)!;
-                return (
-                  <button
-                    key={c.id}
-                    aria-pressed={club === r.code || league === c.leagueId}
-                    onClick={() => {
-                      select(c.code);
-                      filter('');
-                      reset();
-                    }}
-                  >
-                    <ClubMonogram club={c} size={32} />
-                    {c.shortName}
-                    <small>{r.sourceCount}</small>
-                  </button>
-                );
-              })}
+              <select
+                aria-label="Club"
+                value={club}
+                onChange={(e) => {
+                  select(e.target.value);
+                  reset();
+                }}
+              >
+                <option value="">All {pool.length} clubs in view</option>
+                {pool.map((r) => (
+                  <option key={r.code} value={r.code}>
+                    {findClub(r.code)!.name} · {r.code}
+                  </option>
+                ))}
+              </select>
+              {current && (
+                <ClubMonogram club={findClub(current.code)!} size={42} />
+              )}
             </div>
             <section className="playerStatus">
               <div>
@@ -190,13 +217,13 @@ export default function Explorer({ reports }: { reports: SquadReport[] }) {
                 Primary roles
               </div>
             </section>
-            <div className="playerTools">
+            <div className="playerTools" onChange={() => extend(36)}>
               <label>
                 <Search size={18} />
                 <input
                   type="search"
                   aria-label="Search players"
-                  placeholder="Search players"
+                  placeholder="Player or club"
                   value={query}
                   onChange={(e) => search(e.target.value)}
                 />
@@ -213,6 +240,15 @@ export default function Explorer({ reports }: { reports: SquadReport[] }) {
                     {k} · {name}
                   </option>
                 ))}
+              </select>
+              <select
+                aria-label="Role scope"
+                value={scope}
+                onChange={(e) => setScope(e.target.value)}
+              >
+                <option value="any">Either role</option>
+                <option value="primary">Primary only</option>
+                <option value="secondary">Secondary only</option>
               </select>
               <select
                 aria-label="Nationality"
@@ -252,7 +288,7 @@ export default function Explorer({ reports }: { reports: SquadReport[] }) {
               <button onClick={reset}>No matches · Clear filters</button>
             ) : (
               <div className="people">
-                {shown.map((p) => {
+                {shown.slice(0, limit).map((p) => {
                   const c = findClub(p.clubId)!;
                   return (
                     <button
@@ -272,7 +308,8 @@ export default function Explorer({ reports }: { reports: SquadReport[] }) {
                       <Shirt p={p} size={138} />
                       <strong>{p.name}</strong>
                       <span>
-                        {p.nations.map(nation).join(', ')} · {c.code}
+                        {p.nations.map(nation).join(', ') || 'Unknown'} ·{' '}
+                        {c.code}
                       </span>
                       {p.ready ? (
                         <small>
@@ -288,6 +325,11 @@ export default function Explorer({ reports }: { reports: SquadReport[] }) {
                 })}
               </div>
             )}
+            {shown.length > limit && (
+              <button className="moreSquads" onClick={() => extend(limit + 36)}>
+                Show more · {limit} of {shown.length}
+              </button>
+            )}
             <aside>
               <h2>Source review</h2>
               <p>
@@ -295,17 +337,18 @@ export default function Explorer({ reports }: { reports: SquadReport[] }) {
                 dates remain unverified. Flags show sporting nationality. No
                 gameplay publication.
               </p>
-              {chosen.map((r) => (
-                <div key={r.code}>
-                  <b>{r.code}</b> · {r.sourceCount} candidates / {r.listed}{' '}
-                  listed · {r.formations.length}/11 formations ·{' '}
-                  <a href={r.source.url}>Squad revision</a>{' '}
-                  {r.official && <a href={r.official}>Official check</a>}
-                  {r.extra.length > 0 && (
-                    <p>Outside sample — {r.extra.join(', ')}</p>
-                  )}
-                </div>
-              ))}
+              {current &&
+                chosen.map((r) => (
+                  <div key={r.code}>
+                    <b>{r.code}</b> · {r.sourceCount} observations ·{' '}
+                    {r.formations.length}/11 formations ·{' '}
+                    <a href={r.source.url}>Squad revision</a>{' '}
+                    {r.official && <a href={r.official}>Official check</a>}
+                    {r.extra.length > 0 && (
+                      <p>Unlinked team sheets — {r.extra.join(', ')}</p>
+                    )}
+                  </div>
+                ))}
               <p>
                 Adapted squad and biography facts from Wikipedia contributors,
                 normalized and cross-checked under{' '}

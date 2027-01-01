@@ -394,3 +394,36 @@
     gap: 5px;
   }
 }
+.squadroom .teamTabs {
+  display: flex;
+  flex-wrap: wrap;
+}
+.teamTabs select {
+  min-width: 0;
+  max-width: 100%;
+}
+.squadroom .moreSquads {
+  display: block;
+  margin: 24px auto;
+  padding: 14px 22px;
+  border-radius: 10px;
+  background: var(--lime, #b8ff3d);
+  color: #080d1a;
+  font-weight: 700;
+}
+@media (max-width: 620px) {
+  .squadroom .teamTabs select {
+    flex: 1;
+  }
+  .teamTabs > svg {
+    display: none;
+  }
+}
+.squadroom .teamTabs button {
+  flex: none;
+  min-height: 46px;
+  padding: 0 16px;
+}
+.squadroom .teamTabs select {
+  flex: 1;
+}
