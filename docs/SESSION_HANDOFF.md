@@ -64,3 +64,7 @@ Offline comparisons · pnpm audit:squads. 131 natural, 341 strict and 659 experi
 ## 4D.1 checkpoint
 
 Private performance snapshot b6c733a28dfa, 253 fixtures including prior-season exposure control. Replay with pnpm stats and pnpm stats --validate. No further acquisition required.
+
+### A · Premier League
+
+180/180. 5,550 appearances, 5,544 linked observations. Private batch pointer eng-1.json. Continue with node scripts/season/checkpoint.mts esp-1 after acquisition.
