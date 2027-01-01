@@ -14,6 +14,7 @@ import {
   type PlayerRow,
   type SquadReport,
 } from './model';
+import { positions, previewRoles, supports } from './compatibility';
 import './players.css';
 
 function Shirt({ p, size }: { p: PlayerRow; size: number }) {
@@ -45,10 +46,21 @@ function details(p: PlayerRow, report: SquadReport) {
       </p>
       <dl>
         {[
-          ['Position', info(p)],
+          ['Primary', p.primary ?? 'Unresolved'],
+          ['Secondary', p.secondary.join(' · ') || 'None supported'],
+          ['Evidence', p.roleTier ?? p.confidence ?? 'Pilot review'],
+          [
+            'PitchAPI',
+            p.providerLinked === undefined
+              ? 'Unknown'
+              : p.providerLinked
+                ? 'Matched'
+                : 'Not linked',
+          ],
+          ['Review', p.ready ? 'Local checks only' : 'Held for review'],
           ['Profile role', p.positionLabel || 'Unspecified'],
           ['Squad listing', p.member ? 'Matched' : 'Review'],
-          ['Role evidence', p.confidence ?? 'Pilot review'],
+
           ['Competitive appearance', p.senior ? 'Supported' : 'Unknown'],
           ['Shirt', p.number ?? 'Unconfirmed'],
           ['Born', p.born ?? 'Unconfirmed'],
@@ -61,6 +73,12 @@ function details(p: PlayerRow, report: SquadReport) {
           </div>
         ))}
       </dl>
+      {p.ready && previewRoles(p).length > 0 && (
+        <div className="labPreview">
+          <b>Experimental fit · {previewRoles(p).join(' · ')}</b>
+          <p>Preview only. These roles do not change the player record.</p>
+        </div>
+      )}
       {[...p.review, ...p.notes].map((note) => (
         <p className="notice" key={note}>
           {note}
@@ -85,6 +103,7 @@ export default function Explorer({ reports }: { reports: SquadReport[] }) {
     [query, search] = useState(''),
     [role, setRole] = useState(''),
     [country, setCountry] = useState(''),
+    [quality, setQuality] = useState(''),
     [scope, setScope] = useState('any'),
     [limit, extend] = useState(36),
     [sort, order] = useState('shirt'),
@@ -106,6 +125,24 @@ export default function Explorer({ reports }: { reports: SquadReport[] }) {
       .map((r) => findClub(r.code)!.id),
   );
   const shown = players
+    .filter((p) => {
+      switch (quality) {
+        case 'multi':
+          return p.ready && p.secondary.length > 0;
+        case 'pending':
+          return !p.ready;
+        case 'provider':
+          return p.providerLinked === false;
+        case 'role':
+          return p.member && !p.primary;
+        case 'membership':
+          return !p.member;
+        case 'provisional':
+          return p.roleTier?.match(/Conflict|Provisional|Strong repeated/);
+        default:
+          return true;
+      }
+    })
     .filter((p) =>
       matches(p, clubs.has(p.clubId) ? '' : query, role, country, scope),
     )
@@ -116,6 +153,7 @@ export default function Explorer({ reports }: { reports: SquadReport[] }) {
     );
   const ready = players.filter((p) => p.ready).length;
   function reset() {
+    setQuality('');
     setRole('');
     setScope('any');
     extend(36);
@@ -141,7 +179,7 @@ export default function Explorer({ reports }: { reports: SquadReport[] }) {
               Squad <em>room</em>
             </h1>
             <p>
-              2026/27 · Local review · {reports.length} clubs ·{' '}
+              2026/27 · Review · {reports.length} clubs ·{' '}
               {reports.reduce((sum, r) => sum + r.players.length, 0)} candidates
             </p>
           </div>
@@ -205,7 +243,7 @@ export default function Explorer({ reports }: { reports: SquadReport[] }) {
                 Matched
               </div>
               <div>
-                <strong>{ready}</strong> Role checked
+                <strong>{ready}</strong> Local fit
               </div>
               <div>
                 <strong>{players.length - ready}</strong> In review
@@ -273,6 +311,53 @@ export default function Explorer({ reports }: { reports: SquadReport[] }) {
                 <option value="name">Name A–Z</option>
               </select>
             </div>
+            <div className="labControls">
+              <select
+                aria-label="Evidence filter"
+                value={quality}
+                onChange={(e) => {
+                  setQuality(e.target.value);
+                  extend(36);
+                }}
+              >
+                <option value="">All records</option>
+                <option value="multi">Multi-position</option>
+                <option value="pending">All holds</option>
+                <option value="role">Role missing</option>
+                <option value="membership">Membership pending</option>
+                <option value="provider">PitchAPI unlinked</option>
+                <option value="provisional">Inferred or disputed</option>
+              </select>
+              {current && (
+                <details className="labCounts">
+                  <summary>
+                    Role coverage · {current.formations.length}/11 layouts
+                  </summary>
+                  <p>
+                    Local role counts • Select a position to filter this squad.
+                  </p>
+                  <div>
+                    {positions.map((r) => {
+                      const count = players.filter(
+                        (p) => p.ready && supports(p, r),
+                      ).length;
+                      return (
+                        <button
+                          key={r}
+                          aria-pressed={role === r}
+                          onClick={() => {
+                            reset();
+                            setRole(r);
+                          }}
+                        >
+                          {r} <b>{count}</b>
+                        </button>
+                      );
+                    })}
+                  </div>
+                </details>
+              )}
+            </div>
             <div className="asOf">
               <span aria-live="polite">
                 {shown.length} of {players.length} players
@@ -313,7 +398,12 @@ export default function Explorer({ reports }: { reports: SquadReport[] }) {
                       </span>
                       {p.ready ? (
                         <small>
-                          <CheckCircle2 size={13} /> Role checked
+                          <CheckCircle2 size={13} />{' '}
+                          {/Conflict|Provisional|Strong repeated/.test(
+                            p.roleTier ?? '',
+                          )
+                            ? 'Provisional'
+                            : 'Local fit'}
                         </small>
                       ) : (
                         <small className="notice">

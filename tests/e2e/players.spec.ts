@@ -33,6 +33,12 @@ test('browses and filters a private pilot without rating cues', async ({
   await page.getByLabel('League', { exact: true }).selectOption('esp-1');
   await page.getByLabel('Club', { exact: true }).selectOption('BAR');
   await expect(cards.first()).toContainText('BAR');
+  await page.locator('.labCounts summary').click();
+  await expect(page.locator('.labCounts button')).toHaveCount(15);
+  await page.locator('.labCounts summary').click();
+  await page.getByLabel('Evidence filter').selectOption('multi');
+  await expect(cards.first()).toBeVisible();
+  await page.getByLabel('Evidence filter').selectOption('');
   await page.getByLabel('Position', { exact: true }).selectOption('GK');
   await expect(cards.first()).toContainText('GK');
   await page.getByLabel('Nationality', { exact: true }).selectOption('ESP');
