@@ -25,7 +25,9 @@
     "players": "node scripts/players/run.mjs",
     "stats:fetch": "node --env-file-if-exists=.env.local scripts/performance/fetch.mts",
     "stats": "node scripts/performance/run.mts",
-    "season:fetch": "node --env-file-if-exists=.env.local scripts/season/acquire.mts"
+    "season:fetch": "node --env-file-if-exists=.env.local scripts/season/acquire.mts",
+    "season": "node scripts/season/run.mts",
+    "season:batch": "node scripts/season/checkpoint.mts"
   },
   "dependencies": {
     "@fontsource-variable/inter": "6.0.0",
