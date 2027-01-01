@@ -1,5 +1,7 @@
 # Import checks
 
+See [4C.3 recovery and evidence](SQUAD_RECONCILIATION.md) before replaying the earlier importer.
+
 The [TypeScript boundary](../src/server/data/normalize.ts) and [database](DATABASE.md) provide initial safeguards. Keep failed batches private and retain the previous approved snapshot.
 
 | Condition                                                                  | Handling                                                                                                                                                                                                    |

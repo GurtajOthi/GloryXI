@@ -1,5 +1,7 @@
 # Private squad review · 2026/27
 
+See [4C.3 recovery and evidence](SQUAD_RECONCILIATION.md) before replaying the earlier importer.
+
 [Issue 30](https://github.com/GurtajOthi/GloryXI/issues/30) tracks coverage independently of code delivery. No production publication or live gameplay calls. Keep the original pilot and Pitch cache intact. The private 4C.2 working directory is `.private-data/modern/`. The original stores have a separate pre-4c2 backup. Use one writer at a time.
 
 ## Offline review

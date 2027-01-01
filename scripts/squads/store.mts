@@ -96,13 +96,19 @@ export async function commit(
         const refs = [
           ['wikidata', p.external],
           ['pitchapi', p.pitch],
+          ['profile', p.officialId ?? null],
         ].filter((v): v is [string, string] => !!v[1]);
         const ids = new Set(
           refs
             .map(([provider, value]) => known.get(provider + value))
             .filter(Boolean),
         );
-        if (!p.id.startsWith('wd-') && !p.id.startsWith('pa-')) ids.add(p.id);
+        if (
+          !p.id.startsWith('profile-') &&
+          !p.id.startsWith('wd-') &&
+          !p.id.startsWith('pa-')
+        )
+          ids.add(p.id);
         const id = [...ids][0] ?? randomUUID();
         if (
           ids.size > 1 ||

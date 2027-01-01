@@ -1,3 +1,11 @@
+# 4C.3 · reconciliation and offline fit review
+
+[PR #33](https://github.com/GurtajOthi/GloryXI/pull/33) from feature/squad-reconciliation on 0a41aaf. [Current results and exact recovery commands](SQUAD_RECONCILIATION.md). Current local checkpoint ef812f009a0c, 2,641 identities, 2,593 supported members, 2,286 local fits. Dry run, staging replay and rollback checked. Keep #18, #26, #28, #30 and #32 open. Preserve ignored inputs. No production change. Wait for separate 4D authorization.
+
+# 4C.3 · 1 January 2027 UTC
+
+Issue #32 on feature/squad-reconciliation, base 0a41aaf. Original modern store copied and compared under .private-data/pre-4c3. Run pnpm review:squads to reproduce all baseline counts from SQL and cached files. No discrepancy. Shortage frequencies count formations containing a gap once per role.
+
 # 4C.2 · batch F · 1 January 2027 UTC
 
 [PR #31](https://github.com/GurtajOthi/GloryXI/pull/31) against 414ae01. Run pnpm squads --validate then --report on the existing store. Final local checkpoint 3bc199f01014 supersedes batch estimates below. Repeated offline runs matched. 96 clubs, 2,426 supported memberships, 2,094 local roles, 287/1,056 layouts. No publication. See [evidence and recovery](SQUADS.md). Continue official checks for 239 membership and 332 role holds, audit derived positions and obtain rights. Keep #18, #26, #28 and #30 open. Preserve all caches and review decisions. No 4D without authorization.
@@ -34,3 +42,9 @@ Batch C · ita-1 · 50463fbb67 · 573 observations, 545 supported memberships, 4
 Batch D · deu-1 · eee6cdb9de · 514 observations, 462 supported memberships, 392 local role matches, 122 excluded or pending. Private only.
 
 Batch E · fra-1 · 97f53ecca7 · 481 observations, 435 supported memberships, 362 local role matches, 119 excluded or pending. Private only.
+
+4C.3 evidence checkpoint · offline membership and provider queues in .private-data/reconciliation. 31 of 57 identities corroborated, 167 of 239 memberships supported. 70 earlier club links and 14 same-club aliases across 476 sheet pairs. Historical schedules preserved. Position audit and transactional staging follow.
+
+Position review staged under ef812f009a0c. Replayed twice and rolled the SQL head to 3bc199f01014 and back. Recovery uses pnpm review:squads --stage then pnpm squads --report with the ignored reconciliation inputs. Keep 4C.2 caches and both checkpoints.
+
+Offline comparisons · pnpm audit:squads. 131 natural, 341 strict and 659 experimental layouts. Of 1,452 strict partial cases, 373 include at least one club without a legal choice. No production rule changes.

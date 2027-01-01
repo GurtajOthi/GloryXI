@@ -432,3 +432,70 @@
     grid-column: 1/-1;
   }
 }
+.labControls {
+  display: flex;
+  gap: 12px;
+  margin-top: 12px;
+  flex-wrap: wrap;
+  align-items: flex-start;
+}
+.labControls select {
+  flex: 1;
+}
+.labCounts {
+  flex: 3;
+  min-width: min(240px, 100%);
+  background: #0e1a30f5;
+  color: white;
+  border: 1px solid #c2d9ff3b;
+  border-radius: 10px;
+  font-size: 14px;
+}
+.labCounts summary {
+  padding: 0 14px;
+  line-height: 44px;
+  cursor: pointer;
+}
+.labCounts div {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(78px, 1fr));
+  gap: 6px;
+  padding: 12px;
+}
+.labCounts p {
+  margin: 0 14px;
+  color: var(--muted);
+}
+.labCounts button {
+  background: #192945;
+  min-height: 44px;
+  border-radius: 8px;
+}
+.labCounts button[aria-pressed='true'] {
+  outline: 1px solid var(--lime);
+}
+.labCounts b {
+  color: var(--lime);
+  margin-left: 4px;
+}
+.labPreview {
+  background: #162950;
+  border: 1px solid #4869ac;
+  color: #d2e2ff;
+  padding: 12px;
+  border-radius: 12px;
+  font-size: 14px;
+  margin: 10px auto;
+}
+@media (max-width: 620px) {
+  .labControls {
+    gap: 7px;
+    margin-top: 7px;
+  }
+  .labCounts {
+    font-size: 12px;
+  }
+  .labControls select {
+    min-width: 100%;
+  }
+}
