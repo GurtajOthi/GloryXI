@@ -1,6 +1,6 @@
 # Active handoff · 4E · #20
 
-Offline source checkpoint in .private-data/normalization/sources. Preserve this directory. Revalidate with pnpm prior --validate and pnpm season --validate. Only on a fresh workspace run node --experimental-strip-types scripts/normalization/prepare.mts. The two season boundaries reproduce 78,260 distinct observations. Pending normalization, forecasting, UI and tests. See git log -1 on feature/statistical-normalization. Older entries below are historical.
+Offline source checkpoint in .private-data/normalization/sources. Preserve this directory. Revalidate with pnpm prior --validate and pnpm season --validate. Only on a fresh workspace run node --experimental-strip-types scripts/normalization/prepare.mts. The two season boundaries reproduce 78,260 distinct observations. Run python3 -B scripts/normalization/run.py to rebuild private distributions and chronological forecasts. Pending UI, tests and review. See git log -1 on feature/statistical-normalization. Older entries below are historical.
 
 # Active handoff · 4D.3 · #38
 

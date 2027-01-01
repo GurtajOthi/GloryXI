@@ -79,3 +79,42 @@ def audit(folder, rows):
               unlinked=sum(not r['id'] for r in g),minutes=sum(r['stats'].get(MIN,0) for r in g),
               starts=sum(r['starter'] for r in g)) for key,g in groups.items()))
     return zeros
+
+
+def fields(folder, zeros, specs):
+    pins = json.loads((SOURCE/'pins.json').read_text())
+    tables = []
+    tracking = []
+    for season,root,version in zip(SEASONS,('prior','season'),('previous','current')):
+        directory = ROOT.parent/root/pins[version]/'reports'
+        def read(name):
+            with (directory/(name+'.csv')).open(encoding='utf-8-sig') as f:
+                return list(csv.DictReader(f))
+        tables.append({r['key']:r for r in read('dictionary')})
+        tracking.extend(dict(season=season,**r) for r in read('coverage') if r['key'].startswith('physical_') and '-1' in r['scope'])
+    save(folder,'tracking',tracking)
+    result = []
+    for k in sorted(set.union(*(set(t) for t in tables))):
+        uses = [name for name,(a,b,_) in specs.items() if k in (a,b)]
+        rates = [float(t[k]['after']) if k in t else 0 for t in tables]
+        if k.startswith(('physical_','fantasy')) or min(rates)<30:
+            grade,reason='F','tracking gaps, proprietary composite or <30% floor'
+        elif not uses or min(rates)<70:
+            grade,reason='E','unvalidated for ranking or <70% floor'
+        elif k.startswith('adv.') or abs(rates[1]-rates[0])>5 or min(rates)<85:
+            grade,reason='D','secondary model, >5pp drift or <85% floor'
+        elif min(rates)<95 or k in ('goals','assists','yellow','prevented','cleanSheet'):
+            grade,reason='C','partial or sparse outcome'
+        elif k in ('touches',MIN,'accurate_passes','accurate_passes_total'):
+            grade,reason='A','high coverage volume or exposure'
+        else:
+            grade,reason='B','high coverage, sample dependent'
+        for season,t in zip(SEASONS,tables):
+            r=t.get(k,{})
+            scope='specialist' if k.startswith(('keeper_','saves','adv.goalkeeping.')) or k in 'verifiedSaves cleanSheet faced prevented linkedPenalties saved_penalties goals_prevented goals_conceded punches player_throws expected_goals_on_target_faced'.split() else 'outfield' if k in 'total_shots ShotsOnTarget ShotsOffTarget expected_goals goals assists attempts shotGoals shotXg aboveExpected nonPenaltyGoals penaltyAttempts penaltyGoals onTarget'.split() else 'all'
+            result.append(dict(season=season,key=k,scope=scope,grade=grade,reason=reason,
+                directZeros=zeros[season,k,'direct'],eventZeros=zeros[season,k,'events'],derivedZeros=zeros[season,k,'derived'],
+                driftPP=rates[1]-rates[0],uses=' '.join(uses),denominators=' '.join(sorted({specs[u][1] for u in uses})),
+                risk='opportunity and defence' if scope=='specialist' else 'shot selection and tactics' if scope=='outfield' else 'role, team and feed selection',
+                **{col:r.get(col) for col in tables[0][next(iter(tables[0]))] if col not in ('scope','key')}))
+    save(folder,'reliability',result)

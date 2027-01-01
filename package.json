@@ -16,6 +16,7 @@
     "format:check": "prettier --check .",
     "test": "vitest run",
     "test:e2e": "playwright test",
+    "normalize": "python3 -B scripts/normalization/run.py",
     "clubs": "node scripts/clubs.mts",
     "check:production": "node scripts/check-production.mts",
     "pitch": "node --env-file-if-exists=.env.local scripts/pitch/run.mts",
