@@ -1,3 +1,7 @@
+# 4D.2 · current domestic season · #36
+
+feature/season-performance from c0727d8. Frozen 07:00 UTC January 1. Live played and upcoming recheck matched 764 completed fixtures. Preserved roster and pilot under .private-data/season. Review batches.log and access.ndjson. Run pnpm season:fetch offline, then PITCH_BUDGET=140 pnpm season:fetch eng-1 (or esp-1, ita-1, deu-1, fra-1) for remaining resources, one command at a time. No prior season reads.
+
 # Section 4D.1 · private performance pilot · 1 January 2027
 
 [Issue 34](https://github.com/GurtajOthi/GloryXI/issues/34) under #19. Branch feature/performance-pilot from ac29858. [Commands and findings](PERFORMANCE.md). Preserve .private-data/performance and the reviewed roster ef812f009a0c. Active snapshot da62d17c2b0f3ea035a7887fbcfd0d624d3500374746ba01d4254ba50c940f2d. Offline validation and rollback exercised. 125 people, 253 domestic fixtures, 1,496 appearances, one held exposure. 730 new requests, 12,786 remaining at last observation. No additional acquisition needed. Recheck the resumed match, keeper attribution, sparse denominators and rights. Keep #19 and #34 open. Wait for separate 4D.2 authorization.
