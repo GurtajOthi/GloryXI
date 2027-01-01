@@ -1,7 +1,7 @@
 import { zeroSupported } from './rules.mts';
 import { readFileSync, existsSync, mkdirSync } from 'node:fs';
 import { list, record, save, id, type RecordData } from '../pitch/client.mts';
-import { lineup, statRows } from '../pitch/measure.mts';
+import { gridRole, lineup, statRows } from '../pitch/measure.mts';
 import {
   participation,
   enrich,
@@ -31,9 +31,17 @@ export type Line = Game & {
   keeper: string;
   shots: number;
 };
-export function processLeague(i: number) {
+export type HistoricalInput = {
+  matches: RecordData[];
+  season: string;
+  directory: string;
+  club: (name: string) => { id: string; leagueId: string } | undefined;
+  identify: (pid: string, name: string) => RecordData | undefined;
+};
+export function processLeague(i: number, prior?: HistoricalInput) {
+  const schedule = prior?.matches ?? fixtures(i);
   const league = leagues[i]!;
-  const people = roster(),
+  const people = prior ? [] : roster(),
     byProvider = new Map<string, RecordData>();
   for (const p of people)
     if (p.pitch && p.identity) {
@@ -41,11 +49,12 @@ export function processLeague(i: number) {
       if (old && old.id !== p.id) throw Error('Ambiguous provider identity');
       byProvider.set(String(p.pitch), p);
     }
-  const links = existsSync(root + '/links.json')
-    ? list(JSON.parse(readFileSync(root + '/links.json', 'utf8'))).filter(
-        (link) => findClub(String(link.club))?.leagueId === league,
-      )
-    : [];
+  const links =
+    !prior && existsSync(root + '/links.json')
+      ? list(JSON.parse(readFileSync(root + '/links.json', 'utf8'))).filter(
+          (link) => findClub(String(link.club))?.leagueId === league,
+        )
+      : [];
   if (links.length) {
     const ledger = list(
       JSON.parse(
@@ -89,7 +98,7 @@ export function processLeague(i: number) {
     sources: RecordData[] = [],
     problems = [];
   const clubs = new Set();
-  for (const m of fixtures(i)) {
+  for (const m of schedule) {
     const match = id(m.id, 'm'),
       home = record(m.home_team),
       away = record(m.away_team);
@@ -97,13 +106,15 @@ export function processLeague(i: number) {
       home.name + ' ' + m.score_home + '–' + m.score_away + ' ' + away.name;
     const teams = [home, away].map((t) => id(t.id, 't'));
     const codes = [home, away].map((t) =>
-      findClub(t.name === 'Deportivo A Coruña' ? 'DEP' : String(t.name)),
+      prior
+        ? prior.club(String(t.name))
+        : findClub(t.name === 'Deportivo A Coruña' ? 'DEP' : String(t.name)),
     );
     if (codes.some((c) => !c || c.leagueId !== league))
       throw Error('Club mapping');
     const get = (k: string) => {
       const path = '/matches/' + match + '/' + k;
-      const { data, at } = load(path);
+      const { data, at } = load(path, prior?.directory);
       if (k !== 'players' && data.match_id !== match)
         throw Error('Fixture mismatch');
       sources.push({ path, at, hash: digest(data) });
@@ -116,7 +127,7 @@ export function processLeague(i: number) {
     const shots = list(get('shots').periods).flatMap((p) => list(p.shots));
     const lines: Line[] = [];
     for (const [pid, p] of sheet) {
-      const person = byProvider.get(pid),
+      const person = prior ? prior.identify(pid, p.name) : byProvider.get(pid),
         club = codes[teams.indexOf(p.team)]!.id;
       clubs.add(club);
       const own = events.filter((e) => e.player && record(e.player).id === pid);
@@ -189,7 +200,10 @@ export function processLeague(i: number) {
         role,
         club,
         league,
-        season: '2026/2027',
+        season: prior?.season ?? '2026/2027',
+        ...(prior
+          ? { observedRole: p.starter ? gridRole(p.formation, p.slot) : null }
+          : {}),
         match,
         fixture,
         date: String(m.date),
@@ -199,15 +213,21 @@ export function processLeague(i: number) {
         flags,
         source: { yellow: 'events', red: 'events' },
         shots: 0,
-        state: !person
-          ? 'unmatched'
-          : person.clubId !== club
-            ? 'historical'
-            : !person.member
-              ? 'membership review'
-              : !person.ready
-                ? 'position review'
-                : 'linked',
+        state: prior
+          ? !person
+            ? 'unmatched'
+            : person.clubId === club
+              ? 'same club'
+              : 'different club'
+          : !person
+            ? 'unmatched'
+            : person.clubId !== club
+              ? 'historical'
+              : !person.member
+                ? 'membership review'
+                : !person.ready
+                  ? 'position review'
+                  : 'linked',
         clock: {
           minutes,
           clock,
@@ -318,7 +338,7 @@ export function processLeague(i: number) {
   if (
     clubs.size !== (i < 3 ? 20 : 18) ||
     new Set(rows.map((r) => r.match + r.pid)).size !== rows.length ||
-    sources.length !== resources.length * fixtures(i).length
+    sources.length !== resources.length * schedule.length
   )
     throw Error('Incomplete or duplicate');
   return {
