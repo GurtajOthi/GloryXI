@@ -32,7 +32,10 @@ export type Modern = PlayerRow & {
   gameplay: boolean;
   publication: false;
   matches: string[];
+  latestSheet: string | null;
   sheets: string[];
+  roleStarts: Pick<Sheet, 'match' | 'day' | 'role'>[];
+  membershipBasis: string;
   sources: string[];
   verifiedOn: string;
   conflict: boolean;
@@ -102,6 +105,11 @@ export function roleEvidence(
   ];
   const conflict = positions.some((p) => (p === 'GK') !== keeper);
   return {
+    explicit: !!labels[0] || keeper,
+    tied:
+      !labels[0] &&
+      recurring.length > 1 &&
+      slots.get(recurring[0]!)!.size === slots.get(recurring[1]!)!.size,
     primary: conflict ? null : primary,
     secondary:
       !primary || conflict ? [] : positions.filter((p) => p !== primary),
@@ -134,9 +142,32 @@ export function reconcile(squads: Squad[]) {
         if (!p.review.includes('Conflicting identity or club'))
           p.review.push('Conflicting identity or club');
       }
+  const otherSheets = new Map<string, Sheet>();
+  for (const s of squads)
+    for (const row of s.unmatched ?? []) {
+      const latest = otherSheets.get(row.player);
+      if (!latest || row.day > latest.day) otherSheets.set(row.player, row);
+    }
+  for (const s of squads)
+    for (const p of s.players) {
+      const other = p.pitch && otherSheets.get(p.pitch);
+      if (
+        p.member &&
+        other &&
+        other.code !== s.code &&
+        p.latestSheet &&
+        other.day >= p.latestSheet
+      ) {
+        p.conflict = true;
+        p.member = p.ready = p.gameplay = false;
+        p.review.push('Check newer team sheet at ' + other.code);
+      }
+    }
   for (const s of squads) {
     s.formations = fillable(s.players);
-    s.duplicates = s.players.filter((p) => p.conflict).length;
+    s.duplicates = s.players.filter((p) =>
+      p.review.includes('Conflicting identity or club'),
+    ).length;
   }
   return squads;
 }

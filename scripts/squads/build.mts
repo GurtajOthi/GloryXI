@@ -151,7 +151,8 @@ export function build(c: Club): Squad {
       !!d.departed ||
       /on loan to|retired|released|departed/i.test(r.note ?? '');
     const conflict = !!team && !same && !reserve && !d.official;
-    const independent = linked.length > 0 || official;
+    const independent =
+      involvement || official || (same && !!q && linked.length > 0);
     const identity = !!q || !!old || !!pitch;
     const member = eligible({
       identity,
@@ -187,7 +188,7 @@ export function build(c: Club): Squad {
       selected?.some((p) => !position(p) || (p === 'GK') !== (r.group === 'GK'))
     )
       throw Error('Invalid role review');
-    const hold = !!old?.member && !old.ready && !selected;
+    const hold = !selected && ((!!old?.member && !old.ready) || role.tied);
     const primary = hold ? null : (selected?.[0] ?? role.primary);
     const secondary = primary ? (selected?.slice(1) ?? role.secondary) : [];
     if (!primary)
@@ -228,7 +229,8 @@ export function build(c: Club): Squad {
       throw Error('Invalid evidence');
     const ready = member && !!primary;
     const matches = linked.filter((x) => x.appearance).map((x) => x.match);
-    const repeated = !!primary && role.recurring.includes(primary);
+    const repeated =
+      !role.explicit && !!primary && role.recurring.includes(primary);
     players.push({
       id,
       departed,
@@ -237,7 +239,7 @@ export function build(c: Club): Squad {
       season: c.season,
       group: r.group,
       name: r.name,
-      short: r.name.split(' ').at(-1)!,
+      short: old?.short ?? r.name.split(' ').at(-1)!,
       full: normalized(bio?.full) ?? old?.full ?? null,
       nations: r.nation ? [r.nation] : [],
       number,
@@ -284,6 +286,21 @@ export function build(c: Club): Squad {
       gameplay: ready,
       publication: false,
       matches,
+      roleStarts: linked
+        .filter((x) => x.appearance && x.starter && x.role)
+        .map(({ match, day, role }) => ({ match, day, role })),
+      membershipBasis: official
+        ? 'official'
+        : involvement
+          ? 'list and appearance'
+          : independent
+            ? 'list, profile and bench'
+            : 'unconfirmed',
+      latestSheet:
+        linked
+          .map((x) => x.day)
+          .sort()
+          .at(-1) ?? null,
       sheets: linked.map((x) => x.match),
       sources,
       verifiedOn: batch.source.at.slice(0, 10),
@@ -294,7 +311,10 @@ export function build(c: Club): Squad {
   const used = new Set(players.map((p) => p.pitch));
   const unmatched = [
     ...new Map(
-      rows.filter((r) => !used.has(r.player)).map((r) => [r.player, r]),
+      rows
+        .filter((r) => !used.has(r.player))
+        .sort((a, b) => a.day.localeCompare(b.day))
+        .map((r) => [r.player, r]),
     ).values(),
   ];
   return {

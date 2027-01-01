@@ -117,6 +117,10 @@ async function report(id: string, data: Squad[], all: Modern[]) {
       FW: group('FW'),
       eligible: count((p) => p.ready),
       secondary: count((p) => p.ready && !!p.secondary.length),
+      officialBasis: count((p) => p.member && p.membershipBasis === 'official'),
+      inferredPrimary: count((p) => p.ready && p.confidence === 'repeated'),
+      pendingMembership: count((p) => !p.member && !p.departed),
+      pendingRole: count((p) => p.member && !p.primary),
       missingNumber: count((p) => !p.number),
       unresolvedIdentity: count((p) => !p.identity),
       conflicts: count((p) => p.conflict),
@@ -143,6 +147,23 @@ async function report(id: string, data: Squad[], all: Modern[]) {
       })),
   );
   csv('clubs', coverage);
+  const byProvider = new Map(
+    all.filter((p) => p.pitch).map((p) => [p.pitch, p]),
+  );
+  csv(
+    'sheet-review',
+    data.flatMap((s) =>
+      s.unmatched.map((x) => ({
+        code: s.code,
+        name: x.name,
+        player: x.player,
+        latest: x.day,
+        otherListing: byProvider.get(x.player)?.clubId,
+        canonical: byProvider.get(x.player)?.id,
+      })),
+    ),
+  );
+
   csv(
     'formations',
     pools.flatMap(({ code, players }) =>
@@ -187,6 +208,7 @@ async function report(id: string, data: Squad[], all: Modern[]) {
           ...p,
           sources: undefined,
           sheets: undefined,
+          roleStarts: undefined,
           matches: undefined,
           pitch: undefined,
         })),

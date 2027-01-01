@@ -8,6 +8,7 @@ import {
   eligible,
   roleEvidence,
   chooseMatch,
+  reconcile,
   type Sheet,
   type Squad,
 } from '../../scripts/squads/policy.mts';
@@ -134,4 +135,19 @@ it('counts separate starts and resists ambiguous or numberless matches', () => {
   expect(
     chooseMatch(['Jose'], 9, [...rows, { ...rows[0]!, player: 'two' }]),
   ).toBeNull();
+});
+
+it('holds a newer conflicting sheet without transferring the player automatically', () => {
+  const first = sample(0),
+    second = sample(1);
+  Object.assign(first.players[0]!, {
+    pitch: 'p_abcdef',
+    latestSheet: '2026-09-01',
+  });
+  second.unmatched = [
+    { code: second.code, player: 'p_abcdef', day: '2026-10-01' } as Sheet,
+  ];
+  reconcile([first, second]);
+  expect(first.players[0]?.ready).toBe(false);
+  expect(second.players).toHaveLength(1);
 });
