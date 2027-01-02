@@ -1,0 +1,588 @@
+.builder {
+  min-height: 100svh;
+  background:
+    linear-gradient(180deg, #050c1877, #060e1c4f 38%, #070e1dea 92%),
+    url('/stadium.jpg') center top/cover fixed;
+  padding-bottom: 32px;
+}
+.builder.boot {
+  display: grid;
+  place-content: center;
+  gap: 20px;
+  text-align: center;
+}
+.bWrap {
+  width: min(94%, 1160px);
+  margin: auto;
+}
+.builder header .bWrap,
+.bLead,
+.bTools,
+.bProgress,
+.bBench > div,
+.bTitle,
+.bFooter,
+.bSort,
+.bRow,
+.bClub,
+.bProgress strong {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+.builder header .bWrap,
+.bLead,
+.bProgress,
+.bSort {
+  justify-content: space-between;
+}
+.builder header .bWrap {
+  height: 66px;
+}
+.builder header a:last-child {
+  font-weight: 700;
+  color: var(--muted);
+  font-size: 14px;
+}
+.bLead {
+  margin: 25px 0 22px;
+}
+.bLead small,
+.bTitle small {
+  color: var(--lime);
+  font-size: 11px;
+  font-weight: 800;
+  letter-spacing: 1.5px;
+  text-transform: uppercase;
+}
+.bLead h1.display {
+  font-size: clamp(44px, 5vw, 68px);
+  margin: 3px 0;
+}
+.bTools button,
+.bTools select,
+.bSelect .bFilters select,
+.bFilters button,
+.bSort select,
+.bFooter button,
+.bCancel,
+.bConfirm button {
+  border: 1px solid #ffffff29;
+  border-radius: 10px;
+  background: #10203a;
+  min-height: 44px;
+  padding: 0 14px;
+  font-size: 14px;
+  font-weight: 700;
+  gap: 7px;
+  min-width: 0;
+}
+.builder button:disabled {
+  opacity: 0.52;
+  cursor: default;
+}
+.bTools select {
+  font-size: 18px;
+  color: var(--lime);
+}
+.bGrid {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(318px, 34%);
+  gap: 4%;
+}
+.bField.squad {
+  grid-area: auto;
+  width: 100%;
+  margin: 0;
+  position: relative;
+  align-self: start;
+}
+.bProgress {
+  margin: 0 auto 8px;
+  width: 93%;
+  text-shadow: 0 1px 5px #000;
+}
+.bProgress .ticks {
+  margin-left: auto;
+}
+.bProgress b,
+.bProgress svg,
+.bBench > div svg,
+.bBench button b,
+.bSort button,
+.bMore {
+  color: var(--lime);
+}
+.bBench {
+  background: #0b1529f5;
+  border: 1px solid #d3e6ff2e;
+  border-radius: 20px;
+  overflow: hidden;
+  align-self: start;
+  box-shadow: 0 20px 55px #02061266;
+}
+.bBench > div {
+  padding: 17px 20px;
+  background: linear-gradient(100deg, #1a3051, #12213b);
+}
+.bBench h2 {
+  font-size: 26px;
+}
+.bBench > div span {
+  margin-left: auto;
+  font-weight: 800;
+}
+.bBench button {
+  display: flex;
+  width: 100%;
+  min-height: clamp(44px, 5.45vh, 57px);
+  padding: 0 18px;
+  border-top: 1px solid #b3c2d918;
+  gap: 10px;
+  text-align: left;
+  font-size: 14px;
+}
+.bBench button span,
+.bBench p {
+  color: var(--muted);
+}
+.bBench button svg:last-child {
+  margin-left: auto;
+}
+.bBench button b {
+  width: 35px;
+  font-size: 12px;
+}
+.bBench button strong {
+  flex: 1;
+}
+.bBench button:hover,
+.bRow:hover {
+  background: #152942;
+}
+.bBench p,
+.bWarning {
+  padding: 15px 18px;
+  font-size: 13px;
+  background: #152641;
+}
+.bWarning button {
+  color: var(--lime);
+  margin-left: 10px;
+}
+.builder .bField.squad .pitch[data-rows] {
+  aspect-ratio: 1.16;
+  overflow-clip-margin: 10px;
+}
+.builder .bField.squad .pitch[data-rows='6'][data-filled] {
+  aspect-ratio: 1;
+  max-width: 650px;
+  margin: auto;
+}
+.bField button.position[data-card='true'] {
+  width: 15.4cqw;
+  height: 16cqh;
+  min-width: 44px;
+}
+.bKit {
+  inset: 0;
+  grid-template-columns: minmax(0, 1fr);
+  display: grid;
+  justify-items: center;
+  align-content: center;
+  width: 100%;
+  height: 100%;
+  position: absolute;
+  animation: card-in 0.2s ease-out;
+}
+.bKit > svg {
+  width: min(13cqw, 12cqh);
+  height: auto;
+  filter: drop-shadow(0 5px 4px #0005);
+}
+.bKit > span {
+  padding: 3px 5px;
+  background: #061226f2;
+  color: white;
+  border-radius: 5px;
+  font-weight: 750;
+  margin-top: -0.4cqw;
+  max-width: 100%;
+  font-size: clamp(10px, 1.75cqw, 14px);
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+.bKit > span b {
+  font-size: 0.87em;
+  color: var(--lime);
+}
+.ghost .bKit svg {
+  width: 72px;
+}
+.bCancel {
+  position: absolute;
+  bottom: 5%;
+  left: 6%;
+  z-index: 1;
+}
+.bConfirm {
+  padding: 24px;
+}
+.bConfirm p {
+  margin: 14px 0;
+}
+.bConfirm button {
+  margin-right: 6px;
+}
+.builder .bAction,
+.bFilters button[aria-expanded='true'],
+.bAdd:not(:disabled):hover {
+  color: var(--navy);
+  background: var(--lime);
+}
+.bSelect {
+  width: min(96vw, 650px);
+  max-height: 94dvh;
+  box-shadow: 0 20px 100px #0009;
+}
+.bWindow,
+.bBrowse {
+  display: flex;
+  flex-direction: column;
+  min-height: 0;
+}
+.bWindow {
+  height: min(840px, 91dvh);
+}
+.bBrowse[hidden] {
+  display: none;
+}
+.bTitle {
+  padding: 16px 20px;
+  background: linear-gradient(120deg, #1c3152, #101e37);
+}
+.bTitle > span {
+  background: var(--lime);
+  color: #091425;
+  padding: 9px 12px;
+  font: italic 800 25px var(--display);
+  border-radius: 10px;
+}
+.bTitle > div {
+  flex: 1;
+}
+.bTitle small {
+  font-size: 10px;
+  letter-spacing: 1px;
+  color: #c5d8ef;
+}
+.bTitle button {
+  min-width: 44px;
+  border-radius: 22px;
+  gap: 4px;
+}
+.bTitle button:last-child {
+  border: 1px solid var(--edge);
+}
+.bFilters {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 9px;
+  padding: 14px 18px 0;
+}
+.bFilters label {
+  grid-column: 1/-1;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  border: 1px solid #ffffff38;
+  background: #060e1e;
+  border-radius: 10px;
+  padding: 0 11px;
+}
+.bFilters label:focus-within {
+  border-color: var(--lime);
+}
+.bFilters input {
+  width: 100%;
+  min-width: 0;
+  font-size: 16px;
+  height: 46px;
+  outline: none;
+}
+.bFilters button {
+  grid-column: 1/-1;
+  grid-row: 3;
+}
+.bSort {
+  padding: 6px 18px;
+  border-bottom: 1px solid var(--edge);
+  font-size: 13px;
+}
+.bSort select {
+  background: transparent;
+  border: 0;
+  color: #d4e0f6;
+}
+.bRows,
+.bBio {
+  overflow: auto;
+  overscroll-behavior: contain;
+  scrollbar-color: #344867 transparent;
+}
+.bBio {
+  flex: 1;
+}
+.bRow {
+  padding: 6px 18px;
+  border-bottom: 1px solid #ffffff17;
+}
+.bInspect {
+  min-width: 0;
+  flex: 1;
+  justify-content: flex-start;
+  gap: 16px;
+  text-align: left;
+}
+.bInspect svg {
+  flex: none;
+}
+.bInspect strong,
+.bInspect small {
+  display: block;
+  overflow-wrap: anywhere;
+}
+.bInspect strong {
+  font-size: 17px;
+}
+.bInspect small {
+  color: var(--muted);
+  margin-top: 3px;
+}
+.bAdd {
+  width: 44px;
+  border-radius: 50%;
+  background: #b8ff4315;
+  color: var(--lime);
+  border: 1px solid #b8ff434a;
+  font-size: 12px;
+  flex: none;
+}
+.bMore {
+  width: 100%;
+}
+.bFooter {
+  padding: 12px 15px max(12px, env(safe-area-inset-bottom));
+  border-top: 1px solid var(--edge);
+}
+.bFooter button {
+  flex: 1;
+}
+.bClub svg {
+  width: 30px;
+}
+.bBio .statHero h2 {
+  font-size: clamp(27px, 5vw, 43px);
+  margin: 6px 0;
+  overflow-wrap: anywhere;
+}
+.bBio .statHero > div {
+  min-width: 0;
+}
+@media (max-width: 900px) {
+  .bGrid {
+    display: block;
+  }
+  .bWrap {
+    max-width: 690px;
+  }
+  .bBench {
+    margin: 12px auto;
+  }
+  .bBench button {
+    min-height: 49px;
+  }
+}
+@media (max-width: 620px) {
+  .builder header .bWrap {
+    height: 55px;
+  }
+  .bLead {
+    align-items: flex-start;
+    flex-direction: column;
+    margin: 15px 0;
+  }
+  .bTools {
+    width: 100%;
+    gap: 7px;
+  }
+  .bTools select {
+    flex: 1;
+  }
+  .bTools button {
+    padding: 0 10px;
+    font-size: 13px;
+  }
+  .bProgress {
+    font-size: 13px;
+    width: 98%;
+  }
+  .builder .bField.squad .pitch[data-rows] {
+    aspect-ratio: 0.89;
+  }
+  .builder .bField.squad .pitch[data-rows='6'][data-filled] {
+    aspect-ratio: 0.77;
+  }
+  .bField .position i {
+    width: 10cqw;
+  }
+  .bKit > svg {
+    width: min(14cqw, 12cqh);
+  }
+  .bKit > span {
+    padding: 3px;
+    white-space: normal;
+    overflow-wrap: anywhere;
+    line-height: 1.06;
+  }
+  .bKit > span b {
+    display: none;
+  }
+  .bSelect {
+    width: 100%;
+    max-width: 100%;
+    margin: auto 0 0;
+    border-radius: 20px 20px 0 0;
+  }
+  .bTitle,
+  .bRow,
+  .bFilters,
+  .bSort {
+    padding-left: 12px;
+    padding-right: 12px;
+  }
+  .bTitle {
+    gap: 6px;
+    padding-block: 10px;
+  }
+  .bTitle .display {
+    font-size: 24px;
+  }
+  .bTitle small {
+    font-size: 9px;
+    letter-spacing: 0;
+  }
+  .bInspect {
+    gap: 9px;
+  }
+  .bInspect strong {
+    font-size: 15px;
+  }
+  .bInspect small {
+    font-size: 11px;
+  }
+  .bFilters {
+    gap: 6px;
+    padding-top: 9px;
+  }
+  .bSelect .bFilters select,
+  .bFooter button,
+  .bSort select {
+    font-size: 12px;
+    padding: 0 5px;
+  }
+  .bClub {
+    flex-wrap: wrap;
+    gap: 2px;
+  }
+  .bClub svg {
+    width: 22px;
+  }
+  .bBio .statHero {
+    padding: 12px;
+    gap: 9px;
+  }
+}
+@media (max-height: 660px) {
+  .bBrowse {
+    overflow: auto;
+  }
+  .bRows {
+    overflow: visible;
+  }
+  .bWindow {
+    height: 92dvh;
+  }
+  .bTitle {
+    padding-block: 5px;
+  }
+}
+
+.builder select {
+  appearance: auto;
+}
+.bFilters select {
+  width: 100%;
+}
+.bTools select {
+  width: auto;
+}
+.builder .ticks {
+  display: flex;
+}
+.bFilters {
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+}
+.bInspect small {
+  letter-spacing: 0.25px;
+  text-transform: none;
+  font-weight: 500;
+}
+.bField button.position[data-card='true'] {
+  height: 16cqh;
+}
+.bKit > span {
+  font-family: var(--display);
+  font-size: clamp(12px, 2.2cqw, 17px);
+  font-weight: 700;
+}
+.bField [data-rows='6'] button.position[data-card='true'] {
+  height: 14cqh;
+}
+.bField [data-rows='6'] .bKit > svg {
+  width: 10cqh;
+}
+@media (max-width: 620px) {
+  .bKit > span {
+    width: max-content;
+    max-width: 126%;
+    font-size: 12px;
+    line-height: 1;
+    white-space: nowrap;
+  }
+  .bField [data-rows='6'] .bKit > span {
+    font-size: 11px;
+  }
+  .bField [data-rows='6'] .position i {
+    width: min(9cqw, 8cqh);
+  }
+  .bTools select {
+    width: 0;
+    flex: 1 1 0;
+    padding: 0 4px;
+    font-size: 14px;
+  }
+  .bSelect .bFilters select {
+    width: 100%;
+  }
+  .bField [data-rows='6'] .bKit > svg {
+    width: 10cqh;
+  }
+  .bProgress .ticks i {
+    width: 4px;
+  }
+  .bProgress {
+    gap: 5px;
+  }
+}

@@ -13,7 +13,8 @@ async function checked(path, hash) {
     throw Error('Checkpoint mismatch');
   return JSON.parse(bytes);
 }
-export async function GET() {
+let cached;
+async function prepare() {
   try {
     const { inputs, pins } = await checked(
       'normalization/' + normalized + '/manifest.json',
@@ -37,11 +38,46 @@ export async function GET() {
       index,
     );
     if (players.length !== 2286) throw Error();
-    return Response.json(
-      { revision, current: key, prior: pins.previous, normalized, players },
-      { headers: { 'Cache-Control': 'private, no-store' } },
-    );
+    const stats = players.filter((p) => p.apps);
+    for (let i = 0; i < stats.length; i += 32) {
+      await Promise.all(
+        stats.slice(i, i + 32).map(async (p) => {
+          const games = await readFile(
+            '.private-data/season/' + key + '/profiles/' + p.id + '.json',
+            'utf8',
+          )
+            .then(JSON.parse)
+            .catch(() => null);
+          if (!Array.isArray(games)) return;
+          for (const stat of ['goals', 'assists']) {
+            p[stat] =
+              games.length === p.apps &&
+              games.every((g) => Number.isFinite(g.stats[stat]))
+                ? games.reduce((n, g) => n + g.stats[stat], 0)
+                : null;
+          }
+        }),
+      );
+    }
+    return {
+      revision,
+      current: key,
+      prior: pins.previous,
+      normalized,
+      players,
+    };
   } catch {
+    return null;
+  }
+}
+export async function GET() {
+  cached ??= prepare();
+  const data = await cached;
+  if (!data) {
+    cached = undefined;
     return new Response(null, { status: 503 });
   }
+  return Response.json(data, {
+    headers: { 'Cache-Control': 'private, no-store' },
+  });
 }

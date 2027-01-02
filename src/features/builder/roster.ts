@@ -14,6 +14,8 @@ export type Entry = PlayerVersion & {
   terms: string;
   minutes: number | null;
   apps: number | null;
+  goals?: number | null;
+  assists?: number | null;
 };
 export type Pool = {
   revision: string;
@@ -50,10 +52,12 @@ export function evaluateRoster(
       throw Error('Review roster identities and positions');
     seen.add(p.id);
     const shirt =
-      p.name.match(
-        /\b(?:van der|van de|van|von|de la|de|da|dos|di|del) \S+$/i,
-      )?.[0] ??
-      (p.short || p.name);
+      /^(j[uú]nior|jr\.?|filho)$/i.test(p.short) && p.name.includes(' ')
+        ? p.name.split(' ').at(-2)!
+        : (p.name.match(
+            /\b(?:van der|van de|van|von|de la|de|da|dos|di|del) \S+$/i,
+          )?.[0] ??
+          (p.short || p.name));
     players.push({
       id: p.id,
       versionId: revision + '/' + p.id,
@@ -102,6 +106,17 @@ export const defaults = {
   sort: 'Name',
 };
 export type Filters = typeof defaults;
+export const sortKeys = {
+  Minutes: 'minutes',
+  Appearances: 'apps',
+  Goals: 'goals',
+  Assists: 'assists',
+} as const;
+export function measure(p: Entry, sort: string) {
+  return Object.hasOwn(sortKeys, sort)
+    ? p[sortKeys[sort as keyof typeof sortKeys]]
+    : undefined;
+}
 export function candidates(
   players: Entry[],
   slot: FormationSlot,
@@ -124,10 +139,10 @@ export function candidates(
     );
   });
   if (f.sort === 'Club') rows.sort((a, b) => a.club!.localeCompare(b.club!));
-  else if (f.sort === 'Minutes' || f.sort === 'Appearances') {
-    const k = f.sort === 'Minutes' ? 'minutes' : 'apps';
-    rows.sort((a, b) => (b[k] ?? -1) - (a[k] ?? -1));
-  }
+  else if (Object.hasOwn(sortKeys, f.sort))
+    rows.sort(
+      (a, b) => (measure(b, f.sort) ?? -1) - (measure(a, f.sort) ?? -1),
+    );
   return rows;
 }
 export const storage = 'glory.private-xi.v1';
