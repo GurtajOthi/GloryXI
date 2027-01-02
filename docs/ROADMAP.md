@@ -17,8 +17,8 @@ Each section has a GitHub milestone and one initial issue. Split work only when 
      - [4D.1](PERFORMANCE.md) Private performance pilot and explorer.
      - [4D.2](SEASON_PERFORMANCE.md) Current domestic coverage across 96 clubs. Hold unresolved identities and individual exceptions.
      - [4D.3](HISTORICAL_PERFORMANCE.md) Previous-season enrichment and recent form completed privately.
-   - [4E](https://github.com/GurtajOthi/PerfectXI/issues/20) Data quality, validation and normalization. [Private analysis completed](NORMALIZATION.md). Publication blocked. 4F requires owner authorization.
-   - [4F](https://github.com/GurtajOthi/PerfectXI/issues/21) Integration with the interactive squad builder. Connect approved snapshot versions to the builder. Keep historical era filters out of Modern.
+   - [4E](https://github.com/GurtajOthi/PerfectXI/issues/20) Data quality, validation and normalization. [Private analysis completed](NORMALIZATION.md). Publication blocked. Private evaluation only.
+   - [4F](https://github.com/GurtajOthi/PerfectXI/issues/21) [Private manual squad builder](PRIVATE_BUILDER.md) delivered with reviewed versions, strict positions and profiles. 4G requires separate authorization.
    - [4G](https://github.com/GurtajOthi/PerfectXI/issues/22) Automated roster and seasonal updates. Schedule permitted updates, validate changes and retain reproducible snapshots.
 5. **Club randomizer and drafting engine** — Reproduce draws from a seed and reject duplicate or ineligible picks.
 6. **Player ratings, chemistry and tactics** — Document rating inputs and test bounded outcomes for contrasting lineups.

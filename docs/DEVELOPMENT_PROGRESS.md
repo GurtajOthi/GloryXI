@@ -100,3 +100,7 @@ Completed private previous-season acquisition, alias review, immutable rollback,
 ## Section 4E
 
 Section 4E · issue #20. [Offline analysis and recovery](NORMALIZATION.md). 1,896 distinct members with 63,776 midranks. Reviewed 149 fields, seven forecast targets and two seasons. Verified rollback and identical replay. Local frozen install, TypeScript, ESLint, Prettier, 166 Vitest, six Python, 32 desktop/mobile Playwright, build and production isolation passed. No acquisition, public data or GXR scores. 4F awaits instruction.
+
+## Section 4F
+
+Section 4F · #21. [Private manual XI](PRIVATE_BUILDER.md). Reviewed versions across all 96 clubs. Verified strict formation completion, individual profiles, recovery and production isolation. No publication, live provider calls or automated updates.

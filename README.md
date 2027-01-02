@@ -45,3 +45,7 @@ See [the five-club pilot](docs/PLAYER_PILOT.md) for offline import commands, evi
 [Free match-data pilot](docs/PITCH_VALIDATION.md) covers offline replay and limits. See [GXR proposal](docs/GXR_PROPOSAL.md) for future rating research. No production player feed is enabled.
 
 [Modern squad review](docs/SQUADS.md) covers the development-only 96-club workflow, evidence tiers, private reports and rollback. Public CI uses synthetic inputs.
+
+## Section 4F
+
+Try the [private manual XI](http://127.0.0.1:3000/dev/squad) with the reviewed local checkpoints. [Controls, recovery and isolation](docs/PRIVATE_BUILDER.md).

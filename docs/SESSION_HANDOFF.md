@@ -1,6 +1,6 @@
 # Section 4F · private builder · #21
 
-Branch feature/private-squad-builder. Verified the pinned private sources and strict roster projection (2,286 eligible). Preserve all 4E inputs below. Manual selection, player profiles and recovery implemented. All eleven strict formations and each league completed in Chrome. Pending final regression checks and delivery. Use pnpm dev --hostname 127.0.0.1. No external football calls.
+Branch feature/private-squad-builder. Verified the pinned private sources and strict roster projection (2,286 eligible). Preserve all 4E inputs below. Manual selection, player profiles and recovery implemented. All eleven strict formations and each league completed in Chrome. Local checks passed with 169 Vitest, six Python and 40 browser tests. See [commands and recovery](PRIVATE_BUILDER.md). Last test milestone e9cb736. Check the linked PR for merge and CI. Branch remains recoverable. Next section 4G requires explicit authorization. Older entries follow. Use pnpm dev --hostname 127.0.0.1. No external football calls.
 
 # Active handoff · 4E · #20
 
