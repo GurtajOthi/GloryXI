@@ -21,3 +21,7 @@ Settings use `road-to-glory.setup.v1`. Squad keys are `glory.lab.v1` for the pre
 Section 4F should provide a trusted version lookup with stable canonical IDs, season-specific positions, provenance and licensed portrait references. Replace the empty non-preview catalogue passed to recovery. Define migration behaviour for retired IDs. Never trust ratings or eligibility supplied by browser storage. An account service can consume the same snapshot after independent server validation.
 
 Section 5 should gate ASSIGN_PLAYER behind an eligible draw and enforce draw consumption. No general release or replacement action is exposed. Keep official data, scoring, chemistry and tournament progression separate from this UI.
+
+## Section 4F
+
+See [real-player evaluation](PRIVATE_BUILDER.md) for private saves, role filtering and swaps. The fictional preview and public storage remain independent.
