@@ -1,7 +1,11 @@
 import { readFile, readdir } from 'node:fs/promises';
 import { join } from 'node:path';
 const routes = await readFile('.next/server/app-paths-manifest.json', 'utf8');
-if (routes.includes('/dev/clubs') || routes.includes('/dev/players'))
+if (
+  routes.includes('/dev/squad') ||
+  routes.includes('/dev/clubs') ||
+  routes.includes('/dev/players')
+)
   throw Error('Development route in production');
 for (const path of ['.next/static', '.next/server']) {
   for (const name of await readdir(path, { recursive: true })) {
@@ -9,6 +13,8 @@ for (const path of ['.next/static', '.next/server']) {
     const content = await readFile(join(path, name), 'utf8');
     if (
       [
+        'glory.private-xi.v1',
+        '/dev/squad/pool',
         'Performance pilot',
         'Compare last five with previous five',
         '.private-data/prior',

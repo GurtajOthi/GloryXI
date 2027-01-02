@@ -66,9 +66,16 @@ export function Pitch({
   formation,
   manager,
   ratings = true,
+  renderPlayer,
+  onSlot,
 }: {
   formation: string;
   manager?: Manager;
+  renderPlayer?: (
+    player: NonNullable<SquadSlot['player']>,
+    slot: SquadSlot,
+  ) => React.ReactNode;
+  onSlot?: (slot: SquadSlot) => void;
   ratings?: boolean;
 }) {
   const squad = manager?.squad ?? empty(formation);
@@ -122,6 +129,7 @@ export function Pitch({
   }
   function select(slot: SquadSlot) {
     if (origin) return move(origin.id, slot);
+    if (onSlot) return onSlot(slot);
     if (active === slot) return cancel();
     send?.({ type: 'SELECT_POSITION', slot: slot.id });
     if (slot.player) setPanel('details');
@@ -145,7 +153,9 @@ export function Pitch({
           const { player, id, label, x, y } = slot;
           const style = { left: x * 100 + '%', top: y * 100 + '%' };
           const content = player ? (
-            <Card player={player} ratings={ratings} role={label} />
+            (renderPlayer?.(player, slot) ?? (
+              <Card player={player} ratings={ratings} role={label} />
+            ))
           ) : (
             <>
               <i>
@@ -233,10 +243,12 @@ export function Pitch({
         <>
           {drag?.slot.player && (
             <span className="ghost" style={{ left: drag.x, top: drag.y }}>
-              <Card player={drag.slot.player} ratings={ratings} />
+              {renderPlayer?.(drag.slot.player, drag.slot) ?? (
+                <Card player={drag.slot.player} ratings={ratings} />
+              )}
             </span>
           )}
-          {active && !panel && (
+          {active && !onSlot && !panel && (
             <div className="context">
               <div>
                 <strong>

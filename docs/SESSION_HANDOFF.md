@@ -1,3 +1,7 @@
+# Section 4F · private builder · #21
+
+Branch feature/private-squad-builder. Verified the pinned private sources and strict roster projection (2,286 eligible). Preserve all 4E inputs below. Pending manual selection UI, private browser verification and delivery. Use pnpm dev --hostname 127.0.0.1. No external football calls.
+
 # Active handoff · 4E · #20
 
 Offline source checkpoint in .private-data/normalization/sources. Preserve this directory. Revalidate with pnpm prior --validate and pnpm season --validate. Only on a fresh workspace run node --experimental-strip-types scripts/normalization/prepare.mts. The two season boundaries reproduce 78,260 distinct observations. Run python3 -B scripts/normalization/run.py to rebuild private distributions and chronological forecasts. Private UI, rollback, replay and local QA verified at 0931f17efe53. [Method and commands](NORMALIZATION.md). Private revision 0931f17efe533660f27c0fce139746c56fb7dcd51aaaaa35577291538f254c91. Verified rollback to 1778e3a8a15f and identical replay. Local QA complete. Check PR and main CI on GitHub. Preserve source and output directories. Prior source rights, ambiguous IDs, sparse peers and prospective validation remain open. Do not start 4F without instruction. See git log -1 on feature/statistical-normalization. Older entries below are historical.
